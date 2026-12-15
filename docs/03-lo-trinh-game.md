@@ -6,7 +6,7 @@
 | 01 | **Đập bong bóng / hứng trái cây** | Vung tay chạm vật | Dễ | ⏳ Chờ duyệt |
 | 02 | **Boxing** | Đấm thẳng, đấm móc, né. 1 người đấm mục tiêu, 2 người đối kháng | Trung bình | Chưa làm |
 | 03 | **Chạy vượt chướng ngại** (giống video mẫu) | Nhảy, ngồi xổm, nghiêng trái phải | Trung bình | 🧪 Đã làm bản 3D, chờ test iPad |
-| 04 | **Bóng bàn** | Tay làm vợt, đỡ bóng | Trung bình | Chưa làm |
+| 04 | **Bóng bàn** | Vung tay đánh bóng, 2 bạn cùng phe | Trung bình | 🧪 Đã làm bản 3D, chờ test iPad |
 | 05 | **Tennis** | Vung thuận/trái tay đúng lúc | Khó hơn (webcam không đo được chiều sâu) | Chưa làm |
 | 06 | Bắt chước tư thế (lỗ trên tường) | Tạo dáng khớp hình | Trung bình | Ý tưởng |
 | 07 | Chạy tại chỗ / nhảy dây ảo | Nâng gối, bật nhảy | Dễ | Ý tưởng |

@@ -17,3 +17,8 @@ Cột "Xác nhận": **iPad** = đã thấy trên iPad thật; **Máy** = đã k
 | 10 | Camera và AI có độ trễ, bé nhảy đúng vẫn bị tính trượt | Chờ thêm 0,18 giây (bé 6 tuổi) hoặc 0,32 giây (bé 4 tuổi) rồi mới tính va | Phòng ngừa |
 | 11 | Giơ tay làm vai nhích lên, dễ nhầm là nhảy | Chỉ tính nhảy khi cả vai và hông cùng lên | Phòng ngừa |
 | 12 | `git add -A` khi thiếu `index.html` gốc sẽ xóa trang đang chạy | Xem `git status` trước khi commit | Máy |
+| 13 | `kit3d.js` uốn cong mặt đất cho mọi vật 3D, làm bàn bóng bàn bị cong | Vật liệu nào cần thẳng thì đặt `defines.KHONG_CONG` | Máy |
+| 14 | Nhân vật nhìn từ sau lưng che mất bóng | Vẽ mờ khoảng 20%, viền rõ hơn, vợt vẫn đặc; vẽ lượt độ sâu trước để các khối không chồng nhau | Máy |
+| 15 | Khán giả đông dễ làm nặng | Gộp 1 lần vẽ (InstancedMesh), con ít cạnh, nhún bằng GPU: cả nhà thi đấu khoảng 68 nghìn tam giác | Máy, chưa đo iPad |
+| 16 | Bé vung tay hơi sớm hoặc muộn, AI lại trễ | Cho sớm 0,5–0,8 giây, muộn 0,36–0,55 giây; bóng bay tiếp qua người rồi mới tính trượt | Phòng ngừa |
+| 17 | Video, hình xem thử nặng hàng chục MB lọt vào repo | Để trong `xem-thu/`, đã chặn bằng `.gitignore` | Máy |

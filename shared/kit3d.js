@@ -3,9 +3,10 @@ import * as THREE from 'three';
 import { stage } from './stage.js';
 import { perf } from './perf.js';
 
+// Vật liệu có defines.KHONG_CONG thì giữ thẳng (game bóng bàn).
 // Mọi vật ở xa cong xuống như quả địa cầu: đẹp và giấu được chỗ vật xuất hiện
 THREE.ShaderChunk.project_vertex = THREE.ShaderChunk.project_vertex.replace('gl_Position = projectionMatrix * mvPosition;',
-  'mvPosition.y -= mvPosition.z * mvPosition.z * 0.0017;\ngl_Position = projectionMatrix * mvPosition;');
+  '#ifndef KHONG_CONG\nmvPosition.y -= mvPosition.z * mvPosition.z * 0.0017;\n#endif\ngl_Position = projectionMatrix * mvPosition;');
 
 let renderer = null;
 export function getRenderer(canvas) {

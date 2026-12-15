@@ -108,12 +108,12 @@ function tick(now) {
 }
 requestAnimationFrame(tick);
 
-// ---- Người giả để thử trên máy tính, mở bằng ?gialap=1 (phím mũi tên = P1, WASD = P2, chuột = tay) ----
+// ---- Người giả để thử trên máy tính, mở bằng ?gialap=1 (phím mũi tên = P1, WASD = P2; vung tay: Enter = P1, E = P2) ----
 export const fake = [{ dx: 0, squat: 0, jumpAt: -1e9, hand: null, off: false }, { dx: 0, squat: 0, jumpAt: -1e9, hand: null, off: false }];
 function useFake() {
   pose.mode = 'fake'; pose.backend = 'giả lập'; loading = Promise.resolve();
   const K = { ArrowLeft: [0, 'l'], ArrowRight: [0, 'r'], ArrowUp: [0, 'u'], ArrowDown: [0, 'd'], a: [1, 'l'], d: [1, 'r'], w: [1, 'u'], s: [1, 'd'] };
-  const set = (e, on) => { const k = K[e.key]; if (!k || e.repeat) return; const f = fake[k[0]];
+  const set = (e, on) => { const v = { Enter: 0, e: 1 }[e.key]; if (v != null && on && !e.repeat) fake[v].swingAt = performance.now(); const k = K[e.key]; if (!k || e.repeat) return; const f = fake[k[0]];
     if (k[1] === 'l') f.dx = on ? -0.8 : 0; if (k[1] === 'r') f.dx = on ? 0.8 : 0;
     if (k[1] === 'd') f.squat = on ? 1 : 0; if (k[1] === 'u' && on) f.jumpAt = performance.now(); };
   addEventListener('keydown', e => set(e, true)); addEventListener('keyup', e => set(e, false));
@@ -128,6 +128,8 @@ function fakePoses(now) {
     const p = [P(0, sy - .5*T), P(-.08, sy - .55*T), P(.08, sy - .55*T), P(-.15, sy - .5*T), P(.15, sy - .5*T), P(-.35, sy + n), P(.35, sy + n),
       P(-.45, sy + .45*T), P(.45, sy + .45*T), P(-.45, sy + .9*T), P(.45, sy + .9*T), P(-.22, hy), P(.22, hy), P(-.24, .76), P(.24, .76), P(-.24, .93), P(.24, .93)];
     if (f.hand) { p[10] = { x: cx + f.hand.x * T / A, y: sy + f.hand.y * T, s: 1 }; p[8] = P(.5, sy); }
+    const v = (now - (f.swingAt ?? -1e9)) / 280; // vung tay phải từ ngoài vào trong
+    if (v > 0 && v < 1) { p[10] = P(1.2 - 1.5 * v, sy + (.5 - .9 * v) * T); p[8] = P(.6 - .3 * v, sy + .2 * T); }
     out.push(p);
   }
   return out;

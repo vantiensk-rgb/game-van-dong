@@ -56,7 +56,8 @@ Game/
 │  ├─ 00-test-camera/      ← bản test camera + FPS (đã chạy trên iPad)
 │  ├─ list.js              ← danh sách game trên menu
 │  ├─ 01-dap-bong-bong/    ← đặc tả, chưa làm
-│  └─ 03-chay-vuot-chuong-ngai/ ← game 3D đầu tiên
+│  ├─ 03-chay-vuot-chuong-ngai/ ← game 3D đầu tiên
+│  └─ 04-bong-ban/         ← bóng bàn 3D, 2 bạn cùng phe
 └─ .claude/skills/
    ├─ new-motion-game/     ← quy trình tạo game mới
    ├─ deploy-pages/        ← quy trình đưa lên GitHub Pages

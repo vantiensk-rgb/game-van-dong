@@ -5,6 +5,7 @@
 | `app.js` | Trang gốc: bật camera/AI/tiếng một lần, menu, mở và đóng game |
 | `pose.js`, `pose-worker.js` | Camera + MediaPipe ở luồng riêng, trả về 17 điểm COCO đã lật gương; người giả `?gialap` |
 | `players.js` | Gán P1/P2 theo vị trí, nhận đổi làn / nhảy / ngồi, mức theo tuổi |
+| `swing.js` | Nhận cú vung tay: tốc độ cổ tay so với vai, tay trái hoặc phải |
 | `hand-ui.js` | Bấm nút `[data-hand]` bằng cách giơ tay giữ khoảng 1 giây |
 | `kit3d.js` | Three.js: mặt đường cong, gộp hình, vẽ theo lô, tự chỉnh độ nét |
 | `stage.js` | Khung 16:9 cho TV full hoặc khung 4:3 |

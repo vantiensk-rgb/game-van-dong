@@ -31,3 +31,5 @@
 
 - Khung 1080×608 trong cửa sổ 1080×740: mở bằng Safari, chưa mở từ Màn hình chính.
 - Báo cáo chưa ghi loại chướng ngại bị trượt và thời điểm khựng, nên chưa biết trượt do bé hay do nhận dạng.
+- Lượt này do **người lớn** chơi thử, nhìn màn hình iPad nhỏ nên nhiều lúc không rõ → 17/23 **không dùng để chỉnh độ khó** cho các bé.
+- Test thật với 2 bé: chờ có adapter lên TV.
