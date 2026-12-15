@@ -1,0 +1,39 @@
+---
+name: new-motion-game
+description: Quy trình tạo một game vận động mới (camera + nhận dạng tư thế) trong dự án D:\Dev\Game, từ đề xuất đến deploy và test trên iPad. Dùng khi người dùng muốn làm game mới hoặc sửa lớn một game.
+---
+
+# Tạo game vận động mới
+
+Đọc `CLAUDE.md` và `docs/03-lo-trinh-game.md` trước.
+
+## 1. Đề xuất (chưa viết code)
+Trình bày bằng tiếng Việt, dạng bảng/gạch đầu dòng:
+- Tên game, động tác chính, chế độ 1 người / 2 người chơi thế nào.
+- Luồng màn hình: chờ → chọn số người bằng tay → đếm ngược → chơi (60–90 giây) → kết quả.
+- Cách nhận động tác từ các điểm COCO-17 (ví dụ đấm = cổ tay ra xa vai nhanh; nhảy = hông lên cao so với mức đứng; ngồi = hông xuống gần gối).
+- Rủi ro: động tác cần chiều sâu thì webcam không đo chính xác, phải ước lượng.
+Kết thúc bằng: **"Bạn nói 'duyệt' thì mình làm."** Không viết code trước khi người dùng duyệt.
+
+## 2. Làm
+- Tạo `games/NN-ten-game/index.html` (NN là số thứ tự tiếp theo, tên không dấu, nối bằng gạch ngang) và `README.md` mô tả luật chơi.
+- Import code chung từ `../../shared/`. Hàm cần dùng mà chưa có thì thêm vào `shared/`, không chép riêng vào game.
+- Bắt buộc:
+  - Vòng vẽ tách khỏi vòng AI.
+  - Gán P1/P2 theo nửa màn hình.
+  - Hình camera lật gương, khung ngang.
+  - Menu bằng giơ tay giữ khoảng 1 giây.
+  - Chữ to, màu P1 `#2ec4ff`, P2 `#ff8a2b`.
+  - Âm thanh mở sau lần chạm đầu.
+  - Điểm cao lưu trong localStorage (bọc try/catch).
+  - Nhắc nghỉ sau mỗi vài lượt.
+- Thêm game vào menu `index.html` gốc.
+- Cập nhật trạng thái trong `docs/03-lo-trinh-game.md`.
+
+## 3. Tự kiểm tra trước khi giao
+- Mở trang bằng trình duyệt headless với camera giả (Chrome `--use-fake-device-for-media-stream --use-fake-ui-for-media-stream`): không có lỗi JavaScript, các màn hình chuyển được.
+- Không kiểm được AI thật khi không có mạng tới CDN: nói rõ với người dùng.
+
+## 4. Deploy và nhờ test
+- Theo skill `deploy-pages`.
+- Theo skill `ipad-test` để hướng dẫn test và đọc kết quả.
