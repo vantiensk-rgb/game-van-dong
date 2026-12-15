@@ -15,3 +15,19 @@
 2. **Gán người chơi sai**: ở chế độ 2 người mà chỉ có 1 người, người đó luôn thành P1 dù đứng nửa phải, nên không trúng bóng của P2 → gán P1/P2 theo **nửa màn hình** đang đứng.
 3. **Khung camera nhỏ**, có lúc ra khung dọc → yêu cầu khung ngang, phóng to toàn màn hình, camera chỉ là nền mờ hoặc khung nhỏ ở góc.
 4. Chưa test 2 người thật đứng cùng lúc.
+
+# Kết quả test game 03 – Chạy cầu vồng
+
+## iPad Gen 9, Safari 18.7.5 (15/12/2026, commit `65bd2b4`)
+| Chỉ số | 1 người, mức `lon` | 2 người |
+|---|---|---|
+| FPS hình (trung bình / thấp nhất) | **56.6 / 50.2** | chưa test |
+| Khung chậm nhất | 319 ms (chưa rõ lúc nào) | |
+| AI (trung bình / thấp nhất) | **18.8 / 16.5 lần/giây**, 28.6 ms/lần | |
+| AI chạy ở | luồng riêng, GPU | |
+| Độ nét | 1600×900, không phải tự hạ | |
+| Chơi | 900 điểm, 53 xu, vượt 17/23, nhảy 9, ngồi 11 | |
+| Lỗi | không | |
+
+- Khung 1080×608 trong cửa sổ 1080×740: mở bằng Safari, chưa mở từ Màn hình chính.
+- Báo cáo chưa ghi loại chướng ngại bị trượt và thời điểm khựng, nên chưa biết trượt do bé hay do nhận dạng.

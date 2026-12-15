@@ -100,7 +100,7 @@ export async function mount(app) {
     }; step();
   }
   function play() {
-    state = 'play'; t = 0; dist = 0; man = 0; cueI = 0; lostAt = 0; paused = false; newRuns(); level = makeLevel(); perf.startLog();
+    state = 'play'; t = 0; dist = 0; man = 0; cueI = 0; lostAt = 0; paused = false; newRuns(); level = makeLevel(); perf.startLog(() => state === 'play' && !paused ? t : null);
     const now = performance.now(); P.list.forEach(p => p.seen(now) && p.calibrate(now));
     for (const R of runs) R.obs = level.filter(o => !(o.extra && ages[R.i] === 'nho')).map(o => ({ ...o, done: 0 })); // bé nhỏ: bớt trụ
     view.innerHTML = `<div class="hud f"><div class="top"><span id="mn"></span><i><u id="pb"></u></i></div>
@@ -123,7 +123,8 @@ export async function mount(app) {
     const stars = R => { const k = R.ok / Math.max(1, R.all); return k >= .75 ? 3 : k >= .4 ? 2 : 1; };
     rest = rounds % 3 === 0 ? 20 : 0;
     const tie = n === 2 && runs[0].pts === runs[1].pts;
-    app.lastResult = `Game 03, ${n} người, điểm ${runs.map(R => `P${R.i + 1}=${R.pts} (xu ${R.coins}, vượt ${R.ok}/${R.all}, nhảy ${P.list[R.i].jumps}, ngồi ${P.list[R.i].ducks}, ${ages[R.i]})`).join(' · ')}`;
+    const misses = R => [['hurdle', 'nhảy'], ['bar', 'ngồi'], ['drum', 'né']].map(([k, ten]) => { const a = R.obs.filter(o => o.type === k && (o.done === 1 || o.done === 3)), m = a.filter(o => o.done === 3); return `${ten} ${m.length}/${a.length}${m.length ? ` (giây ${m.map(o => o.missAt.toFixed(0)).join(', ')})` : ''}`; }).join(' · ');
+    app.lastResult = `Game 03, ${n} người, điểm ${runs.map(R => `P${R.i + 1}=${R.pts} (xu ${R.coins}, vượt ${R.ok}/${R.all}, nhảy ${P.list[R.i].jumps}, ngồi ${P.list[R.i].ducks}, ${ages[R.i]})`).join(' · ')}${runs.map(R => `\nTrượt P${R.i + 1}: ${misses(R)}`).join('')}`;
     view.innerHTML = `<div class="scr col"><h1 class="title">${n === 1 ? 'Giỏi quá!' : tie ? 'Hai bạn giỏi như nhau!' : `${THU[runs[0].pts > runs[1].pts ? 0 : 1].ten} về nhất!`}</h1>
       <div class="res f">${runs.map(R => `<div class="rc" style="--c:${COLORS[R.i]}"><div class="st">${[1, 2, 3].map(k => k <= stars(R) ? '⭐' : '<s>⭐</s>').join('')}</div><strong>${R.pts}</strong>${XU} ${R.coins} &nbsp; Vượt ${R.ok}/${R.all}</div>`).join('')}</div>
       <div class="rest f" id="rs">${rest ? '' : rec ? '🏆 Kỷ lục mới!' : `Kỷ lục: ${Math.max(best, top)}`}</div>
@@ -157,7 +158,7 @@ export async function mount(app) {
         const ok = solve(R, o, now);
         if (ok && dz <= 0 && (o.type !== 'drum' || dz < -.5)) { o.done = 1; R.ok++; R.all++; R.pts += 20; R.combo++; audio.sfx('qua'); if (R.combo % 4 === 0) { cue(R.i, '🌟', 'Tuyệt vời!'); audio.say('Tuyệt vời'); } }
         else if (!ok && -dz / sp > late) { // chờ thêm chút vì camera có độ trễ
-          o.done = 3; R.all++; R.combo = 0;
+          o.done = 3; o.missAt = t; R.all++; R.combo = 0;
           if (now - R.hurt > 1300) { R.hurt = now; R.hearts = Math.max(0, R.hearts - 1); audio.sfx('va'); burst(R.x, .9, 0, RED, 16, 4); hud(R); }
         }
       }
