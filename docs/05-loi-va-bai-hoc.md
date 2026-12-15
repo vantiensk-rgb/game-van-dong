@@ -1,0 +1,19 @@
+# Lỗi và bài học
+
+Đọc trước khi viết hoặc sửa game. Gặp lỗi mới thì nhắc người dùng rồi thêm vào đây.
+Cột "Xác nhận": **iPad** = đã thấy trên iPad thật; **Máy** = đã kiểm trên Chrome máy tính; **Phòng ngừa** = làm trước để tránh, chưa kiểm trên iPad.
+
+| # | Vấn đề | Cách làm | Xác nhận |
+|---|---|---|---|
+| 1 | Vòng vẽ chờ AI làm hình tụt còn ~19 FPS khi 2 người | AI chạy trong worker riêng, tối đa ~20 lần/giây | Lỗi: iPad. Cách sửa: Máy |
+| 2 | Gán P1/P2 theo thứ tự phát hiện bị sai | Gán theo nửa màn hình đang đứng | Lỗi: iPad. Cách sửa: Máy |
+| 3 | MediaPipe nạp wasm bằng `importScripts`, không chạy trong module worker | Dùng worker thường + `import()` động, có đường lùi về luồng chính | Máy |
+| 4 | Lần nhận dạng đầu tiên chậm vài giây (GPU biên dịch) | Chờ tới 25 giây ở lần đầu, sau đó 6 giây | Máy |
+| 5 | Mỗi lần đổi trang Safari có thể đòi chạm lại để bật tiếng, camera | Menu và game chung một trang | Phòng ngừa |
+| 6 | Emoji mới (🪙, 🔁) bị ô vuông trên một số máy | Biểu tượng quan trọng tự vẽ bằng CSS/SVG | Máy |
+| 7 | Nhiều vật 3D làm nhiều lần vẽ | Gộp hình + InstancedMesh: cả cảnh dưới 30 lần vẽ, khoảng 60 nghìn tam giác | Máy |
+| 8 | iPad 2160 điểm ngang nhưng TV chỉ nhận ~1440×810 cho khung game | Vẽ 3D ở ~810 dòng, FPS < 42 thì tự giảm | Phòng ngừa |
+| 9 | Thanh Safari làm khung 16:9 lệch tâm, TV phóng sẽ lệch | `shared/stage.js` bù chiều cao thanh; tốt nhất mở từ Màn hình chính | Phòng ngừa |
+| 10 | Camera và AI có độ trễ, bé nhảy đúng vẫn bị tính trượt | Chờ thêm 0,18 giây (bé 6 tuổi) hoặc 0,32 giây (bé 4 tuổi) rồi mới tính va | Phòng ngừa |
+| 11 | Giơ tay làm vai nhích lên, dễ nhầm là nhảy | Chỉ tính nhảy khi cả vai và hông cùng lên | Phòng ngừa |
+| 12 | `git add -A` khi thiếu `index.html` gốc sẽ xóa trang đang chạy | Xem `git status` trước khi commit | Máy |

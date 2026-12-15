@@ -1,0 +1,57 @@
+:root{--p1:#2ec4ff;--p2:#ff8a2b;--ink:#2a2257;--sun:#ffd23f;--ok:#37d67a;--bad:#ff4d6d;--card:#fffdf7}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#6f5bd6;color:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:manipulation;overscroll-behavior:none}
+body{background:linear-gradient(#7f6bf0,#ff9ecb 55%,#ffd79a);position:fixed;inset:0}
+h1,h2,button,.f{font-family:"Baloo 2","Be Vietnam Pro",sans-serif;font-weight:800;line-height:1.05;margin:0}
+button{border:0;cursor:pointer;color:inherit;background:none;padding:0}
+button:focus-visible{outline:.6cqh solid #fff;outline-offset:.4cqh}
+#stage{position:absolute;overflow:hidden;container-type:size;background:linear-gradient(#8fd8ff,#ffd9f3)}
+#gl,#view,#over{position:absolute;inset:0;width:100%;height:100%}
+#over:empty{pointer-events:none}
+/* camera nhỏ ở góc, hoặc to khi xếp chỗ */
+#cam{position:absolute;right:2cqw;bottom:3cqh;height:24cqh;aspect-ratio:4/3;border-radius:2.4cqh;overflow:hidden;border:.7cqh solid #fff;background:#1c1745;box-shadow:0 1cqh 2cqh #0004;z-index:4;transition:all .45s cubic-bezier(.3,1.3,.5,1)}
+#cam video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:block}
+#cam canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.8}
+#cam.big{right:50%;bottom:17cqh;height:58cqh;transform:translateX(50%)}
+#cam.hide{opacity:0;pointer-events:none}
+/* con trỏ bàn tay */
+#hand{position:absolute;left:0;top:0;z-index:50;pointer-events:none;opacity:0;transition:opacity .2s}
+#hand.on{opacity:1}
+#hand i{position:absolute;width:15cqh;height:15cqh;margin:-7.5cqh;border-radius:50%;background:conic-gradient(var(--ok) calc(var(--k,0)*360deg),#fff9 0);-webkit-mask:radial-gradient(circle,#0000 58%,#000 60%);mask:radial-gradient(circle,#0000 58%,#000 60%)}
+#hand b{position:absolute;font-size:8cqh;line-height:1;transform:translate(-50%,-50%);filter:drop-shadow(0 .4cqh .6cqh #0006)}
+#stats{position:absolute;left:1cqw;bottom:1cqh;z-index:40;font:600 2.1cqh/1.3 ui-monospace,monospace;color:#fff;background:#0007;padding:.5cqh 1cqh;border-radius:1cqh;pointer-events:none}
+.col{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.btn{color:var(--ink);font-size:5.4cqh;padding:2.2cqh 4.4cqh 1.8cqh;border-radius:4cqh;background:var(--sun);box-shadow:0 1.1cqh 0 #d99a00,0 1.8cqh 3cqh #0003;transition:transform .15s}
+.btn.hover,.btn:active{transform:scale(1.07)}.btn.alt{background:#fff;box-shadow:0 1.1cqh 0 #c9c2ee,0 1.8cqh 3cqh #0003}
+.btn[disabled]{opacity:.45}
+.title{color:#fff;text-shadow:0 .5cqh 0 #4a37a8,0 1cqh 2.4cqh #2a225799}
+/* menu */
+#menu{position:absolute;inset:0;display:grid;grid-template-rows:auto 1fr auto;padding:4cqh 4cqw 2.4cqh;background:linear-gradient(#7f6bf0,#ff9ecb 60%,#ffd79a)}
+#menu h1{font-size:10cqh;text-align:center}
+#cards{display:grid;grid-template-columns:repeat(4,1fr);gap:2.2cqw;align-items:center}
+.card{position:relative;height:53cqh;border-radius:5cqh;background:var(--card);box-shadow:0 1.6cqh 0 #4a37a855,0 2.6cqh 4cqh #0003;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s}
+.card.hover,.card:active{transform:scale(1.06)}
+.card svg{width:100%;flex:1;min-height:0;display:block}
+.card span{font-size:4.4cqh;padding:1.6cqh .6cqw 1.8cqh;text-align:center;line-height:1}
+.card[disabled] svg{filter:saturate(.35) opacity(.6)}
+.card em{position:absolute;top:2cqh;right:1cqw;font:800 2.8cqh "Baloo 2";background:var(--ink);color:#fff;padding:.5cqh 1.4cqh .2cqh;border-radius:2cqh}
+#tools{display:flex;gap:1cqw;justify-content:center;flex-wrap:wrap}
+#tools button,#tools a{font:600 max(13px,2.6cqh)/1 "Be Vietnam Pro",sans-serif;color:var(--ink);text-decoration:none;background:#fffc;padding:1.5cqh 1.2cqw;border-radius:2cqh;min-height:34px;display:inline-flex;align-items:center}
+/* màn bắt đầu */
+#start{position:absolute;inset:0;z-index:30;gap:3cqh;background:linear-gradient(#7f6bf0,#ff9ecb 60%,#ffd79a);text-align:center}
+#start h1{font-size:15cqh}#start p{margin:0;font-size:3.2cqh;color:#fff;max-width:72cqw;line-height:1.45;font-weight:600}
+#start .err{background:#fff;color:#a1122f;border-radius:2cqh;padding:1.6cqh 3cqh}
+.bar{width:44cqw;height:2.4cqh;border-radius:2cqh;background:#fff6;overflow:hidden}.bar i{display:block;height:100%;width:35%;background:#fff;border-radius:2cqh;animation:run 1.2s infinite ease-in-out alternate}
+@keyframes run{to{transform:translateX(186%)}}
+#turn{display:none;position:fixed;inset:0;z-index:99;background:#4a37a8;color:#fff;font:800 28px "Baloo 2",sans-serif;text-align:center;padding:24px}
+body.doc #turn{display:flex}
+/* căn TV */
+#calib{position:absolute;inset:0;z-index:35;background:#14285a;color:#fff;text-align:center;gap:2cqh;border:.8cqh solid #fff}
+#calib u{position:absolute;width:13cqh;height:13cqh}#calib u:nth-of-type(1){left:0;top:0;background:#ff4d6d}#calib u:nth-of-type(2){right:0;top:0;background:#37d67a}#calib u:nth-of-type(3){left:0;bottom:0;background:#ffd23f}#calib u:nth-of-type(4){right:0;bottom:0;background:#2ec4ff}
+#calib svg{position:absolute;height:92cqh;top:4cqh;left:50%;transform:translateX(-50%);pointer-events:none}
+#calib ol{font-size:3.1cqh;line-height:1.5;text-align:left;max-width:66cqh;margin:0;padding-left:4cqh}#calib h2{font-size:6cqh}
+#rep{position:absolute;inset:6cqh 10cqw;z-index:60;background:#fff;border-radius:3cqh;padding:3cqh;display:flex;flex-direction:column;gap:2cqh;box-shadow:0 2cqh 6cqh #0006}
+#rep textarea{flex:1;font:14px/1.4 ui-monospace,monospace;border:2px solid #c9c2ee;border-radius:1.5cqh;padding:10px;-webkit-user-select:text;user-select:text}
+#rep div{display:flex;gap:2cqw;justify-content:center}#rep .btn{font-size:3.6cqh}
+@media (prefers-reduced-motion:reduce){.bar i{animation-duration:4s}}
+#view:has(#menu)~#stats{bottom:auto;top:1cqh}

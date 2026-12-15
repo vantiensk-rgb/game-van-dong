@@ -7,6 +7,8 @@
   - Game cụ thể: `.../game-van-dong/games/01-dap-bong-bong/`
 
 ## Cách 1 – Git (khuyên dùng khi làm bằng Claude Code)
+> Thư mục `D:\Dev\Game` **đã nối với repo**, không chạy lại phần "Lần đầu". Nếu nối ở máy khác: chạy `git status` trước `git add -A`, phải chắc `index.html` gốc không bị báo xóa (`D`).
+
 Lần đầu, trong thư mục `D:\Dev\Game`:
 ```
 git init
@@ -15,7 +17,7 @@ git fetch origin
 git checkout -b main
 git reset origin/main      # giữ file local, lấy lịch sử của repo
 git add -A
-git commit -m "Cấu trúc dự án nhiều game"
+git commit -m "Nội dung thay đổi"
 git push -u origin main
 ```
 Các lần sau: `git add -A`, `git commit -m "..."`, `git push`. Chờ khoảng 1 phút, trên iPad tải lại trang.

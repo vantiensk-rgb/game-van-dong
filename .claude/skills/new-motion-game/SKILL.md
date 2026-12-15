@@ -5,7 +5,7 @@ description: Quy trình tạo một game vận động mới (camera + nhận d�
 
 # Tạo game vận động mới
 
-Đọc `CLAUDE.md` và `docs/03-lo-trinh-game.md` trước.
+Đọc `CLAUDE.md`, `docs/03-lo-trinh-game.md` và `docs/05-loi-va-bai-hoc.md` trước.
 
 ## 1. Đề xuất (chưa viết code)
 Trình bày bằng tiếng Việt, dạng bảng/gạch đầu dòng:
@@ -16,7 +16,7 @@ Trình bày bằng tiếng Việt, dạng bảng/gạch đầu dòng:
 Kết thúc bằng: **"Bạn nói 'duyệt' thì mình làm."** Không viết code trước khi người dùng duyệt.
 
 ## 2. Làm
-- Tạo `games/NN-ten-game/index.html` (NN là số thứ tự tiếp theo, tên không dấu, nối bằng gạch ngang) và `README.md` mô tả luật chơi.
+- Tạo `games/NN-ten-game/game.js` (có `mount(app)` trả về `{ destroy() }`, xem game 03 làm mẫu) (NN là số thứ tự tiếp theo, tên không dấu, nối bằng gạch ngang) và `README.md` mô tả luật chơi.
 - Import code chung từ `../../shared/`. Hàm cần dùng mà chưa có thì thêm vào `shared/`, không chép riêng vào game.
 - Bắt buộc:
   - Vòng vẽ tách khỏi vòng AI.
@@ -27,11 +27,12 @@ Kết thúc bằng: **"Bạn nói 'duyệt' thì mình làm."** Không viết co
   - Âm thanh mở sau lần chạm đầu.
   - Điểm cao lưu trong localStorage (bọc try/catch).
   - Nhắc nghỉ sau mỗi vài lượt.
-- Thêm game vào menu `index.html` gốc.
+- Thêm game vào menu: 1 dòng trong `games/list.js`.
 - Cập nhật trạng thái trong `docs/03-lo-trinh-game.md`.
 
 ## 3. Tự kiểm tra trước khi giao
 - Mở trang bằng trình duyệt headless với camera giả (Chrome `--use-fake-device-for-media-stream --use-fake-ui-for-media-stream`): không có lỗi JavaScript, các màn hình chuyển được.
+- Mở `index.html?gialap` để chơi bằng người giả (mũi tên = P1, WASD = P2), không cần camera.
 - Không kiểm được AI thật khi không có mạng tới CDN: nói rõ với người dùng.
 
 ## 4. Deploy và nhờ test

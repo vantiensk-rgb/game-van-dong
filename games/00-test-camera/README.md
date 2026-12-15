@@ -1,6 +1,6 @@
 # Game 00 – Test camera
 
-Trang kiểm tra camera và tốc độ AI. Đây là bản đang chạy ở link gốc của GitHub Pages.
+Trang kiểm tra camera và tốc độ AI. Mở từ nút "Test camera" trong menu.
 
 - Chọn camera, bộ AI (MediaPipe Lite/Full, MoveNet), 1 hoặc 2 người, độ phân giải.
 - Hiện khung xương, FPS AI, ms/lần, FPS hình, số người; có thử chạm bong bóng.
