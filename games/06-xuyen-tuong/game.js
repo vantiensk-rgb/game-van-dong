@@ -29,6 +29,8 @@ export async function mount(app) {
   fanM.onBeforeCompile = s => { Object.assign(s.uniforms, fanU); s.vertexShader = 'uniform float uT,uH;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nfloat ph=instanceMatrix[3].x*3.1+instanceMatrix[3].z*1.7;transformed.y+=abs(sin(uT*(3.+sin(ph)*.6)+ph))*(.05+uH*.55);'); };
   { const m = new THREE.Matrix4(), q = new THREE.Quaternion(), up = V(0, 1, 0), c = new THREE.Color(), dim = new THREE.Color('#2440c8'), cs = ['#ffd84d', '#ff9ecb', '#8fe0ff', '#b9f29a', '#d3b8ff', '#ffb27a', '#ffffff'];
     st.forEach((s, i) => { const k = rnd(.95, 1.15); fans.setMatrixAt(i, m.compose(V(s[0], s[1], s[2]), q.setFromAxisAngle(up, s[3]), V(k, k, k))); fans.setColorAt(i, c.set(cs[Math.random() * 7 | 0]).lerp(dim, clamp((s[1] - 1.5) / 4.2) * .5 + .12)); }); fans.frustumCulled = false; scene.add(fans); }
+  const beamM = basic({ color: 0x9fc4ff, transparent: true, opacity: .09, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+  const beams = [-8, -3.6, 3.6, 8].map(x => { const b = new THREE.Mesh(G.beam, beamM); b.position.set(x, 8, -9); b.rotation.z = x * .05; b.renderOrder = 2; scene.add(b); return b; });
   const sc = document.createElement('canvas'); sc.width = sc.height = 64; { const g = sc.getContext('2d'), q = g.createRadialGradient(32, 32, 3, 32, 32, 32); q.addColorStop(0, '#12062aff'); q.addColorStop(.45, '#12062aaa'); q.addColorStop(1, '#12062a00'); g.fillStyle = q; g.fillRect(0, 0, 64, 64); }
   const shTex = new THREE.CanvasTexture(sc);
 
@@ -223,7 +225,7 @@ export async function mount(app) {
   }
   function draw(dt, now) {
     for (const k in B) B[k].begin();
-    fanU.uT.value = now / 1000 % 1000; hype = Math.max(state === 'result' ? 1 : 0, hype - dt * .55); fanU.uH.value = lerp(fanU.uH.value, Math.min(1, hype), .1);
+    fanU.uT.value = now / 1000 % 1000; hype = Math.max(state === 'result' ? 1 : 0, hype - dt * .55); fanU.uH.value = lerp(fanU.uH.value, Math.min(1, hype), .1); beams.forEach((b, i) => { b.rotation.x = Math.sin(now / 1600 + i * 1.7) * .16; }); beamM.opacity = .07 + hype * .06;
     let gan = 0;
     if (wall.visible) { // chạm người đúng lúc hết giờ, dừng một nhịp rồi bay lên cho thấy bé
       let z, y = .07; if (pha.k === 'toi') { const k = phaT() / pha.T; z = lerp(ZXA, Z + .1, Math.min(1, k)); gan = clamp((k - .62) / .38); } else { z = Z + .1; const k = clamp((phaT() - .42) / .5); y += k * k * 9; gan = 1 - clamp((phaT() - .6) / .5); }

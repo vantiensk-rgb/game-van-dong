@@ -74,6 +74,6 @@
 
 ## Máy tính (16/12/2026), chưa test iPad
 - Chạy trọn lượt 2 người, Dễ và Khó: 202 giây, 18 tường, không lỗi. Người giả cố tình sai 3 tường mỗi bạn, game chấm đúng cả.
-- Độ nặng: 2 người khoảng 17–25 lần vẽ (đã bỏ luồng đèn sân khấu), 37–40 nghìn tam giác (Bóng bàn 2 người: 61 lần vẽ, 69 nghìn).
+- Độ nặng: 2 người khoảng 25–29 lần vẽ, 37–40 nghìn tam giác (Bóng bàn 2 người: 61 lần vẽ, 69 nghìn).
 - AI MediaPipe thật nhìn người 3D, chế độ video, 7 góc máy, ngưỡng mức Khó: cả 12 dáng (16 tính cả lật trái phải) đều qua 7/7. Thấp nhất: đứng một chân phía trái, 90% số khung hình đạt.
 - Chưa biết: trẻ em thật, phòng thật, camera thật, và FPS trên iPad.

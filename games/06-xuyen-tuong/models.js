@@ -83,6 +83,7 @@ export function sanKhau() {
       [Bx(9.6, .1, 24), 0x1f8fe0, [0, 0, -1]], ...muiTen, ...khanDai()]),
     cho: c => merge([[Cy(1.15, 1.15, .07, 36), c, [0, .08, 0]], [Cy(1, 1, .09, 36), 0x2a2257, [0, .08, 0]]]),
     nguoiXem: merge([[Sp(.2, 7, 5), 0xffffff, [0, .4, 0], [0, 0, 0], [1, 2, .9]], [Sp(.2, 7, 5), DA, [0, 1.02, 0]], ...[-1, 1].map(s => [Cy(.06, .07, .55, 4, true), 0xffffff, [s * .34, .84, 0], [0, 0, -s * .55]])]),
+    beam: new THREE.CylinderGeometry(.25, 2.6, 15, 18, 1, true),
     buc: c => merge([[Bx(2.3, 1, 1.9), c, [0, -.57, 0]], [Bx(2.4, .14, 2), 0xffffff, [0, -.07, 0]]]),
     cup: merge([[Cy(.34, .14, .5, 20), 0xffd23f, [0, .6, 0]], [Cy(.06, .06, .25, 10), 0xffd23f, [0, .25, 0]], [Cy(.22, .26, .14, 18), 0xffa800, [0, .07, 0]], ...[-1, 1].map(s => [new THREE.TorusGeometry(.15, .04, 7, 16), 0xffd23f, [s * .35, .64, 0]])])
   };
