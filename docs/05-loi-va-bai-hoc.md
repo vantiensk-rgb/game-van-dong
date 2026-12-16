@@ -26,7 +26,12 @@ Cột "Xác nhận": **iPad** = đã thấy trên iPad thật; **Máy** = đã k
 | 19 | File nhạc nén AAC có khoảng trễ ở đầu, lặp lại dễ bị hở tiếng | Cắt đúng số nhịp, thêm 0,25 giây nhạc ở hai đầu, đặt `loopStart`/`loopEnd` bên trong | Máy, chưa nghe trên iPad |
 | 20 | Icon động bị chia đôi, có lúc mất hình trên iPad: Safari không tính chiều cao theo `aspect-ratio` khi con cao theo `%` | Vẽ từng hình ra `<canvas>`, không dời ảnh lớn bằng CSS | Lỗi: iPad, dựng lại được trên máy. Cách sửa: Máy, chưa xem lại iPad |
 | 21 | Hai bạn khác mức mà mỗi bạn một bài riêng thì lời nhắc "Nhảy", "Ngồi" bị chồng nhau | Xếp một bài chung theo mức cao, bạn mức thấp bỏ bớt chướng ngại, giữ nguyên xu và nhịp | Máy |
-| 22 | Thêm map dễ làm nặng cảnh (bản đầu của hai map mới khoảng 76 nghìn tam giác, Cầu vồng 63 nghìn) | Vật lặp nhiều (cọc, cây, bụi) dùng ít cạnh; chỉ dựng map đang chọn, đổi map thì xóa hình cũ: còn 68–70 nghìn, 33 lần vẽ | Máy, chưa đo iPad |
+| 22 | Thêm map dễ làm nặng cảnh (bản đầu của hai map mới khoảng 76 nghìn tam giác, Cầu vồng 63 nghìn) | Vật lặp nhiều (cọc, cây, bụi) dùng ít cạnh; chỉ dựng map đang chọn, đổi map thì xóa hình cũ: riêng phần cảnh 3 map còn khoảng 28–30 nghìn khi chơi 2 người | iPad 1 người: 59,9 FPS. 2 người: chưa đo |
 | 23 | Hiện chữ và emoji cỡ lớn lần đầu lúc đang chạy, nghi làm iPad khựng 146 ms | Ảnh WebP tự vẽ giải nén trước, đặt sẵn thành lớp trong suốt, lúc cần chỉ đổi độ mờ và co giãn | Lỗi: iPad, nguyên nhân còn nghi. Cách sửa: Máy |
 | 24 | Làm vật "dưới nước" bằng lớp nước trong suốt: lớp này đè lên đảo và tốn GPU | Pha màu nước ngay trong vật liệu của con vật (`onBeforeCompile`), vật vẫn đặc | Máy |
 | 25 | Con vật dựng bằng cầu, ống mịn tốn 700–1.200 tam giác mỗi con | Ống rỗng hai đầu, cầu 7×5, bỏ mặt đáy và mặt sau không thấy: còn 150–420, nhìn từ xa không khác | Máy |
+| 26 | So độ nặng các map bằng tổng tam giác lúc đang chơi bị sai, vì chướng ngại xuất hiện ngẫu nhiên (từng báo nhầm Biển khơi nặng hơn 10%) | So riêng phần cảnh cố định, lấy từ `__game.debug.nhom` (mỗi cặp: số vật, số tam giác) | Máy |
+| 27 | Đoán vật gây nặng bằng mắt dễ sai: tưởng cá heo, thật ra là cọc và ván cầu | Đo từng nhóm rồi mới sửa | Máy |
+| 28 | Ô "Bất ngờ" không ra Cầu vồng ở lượt đầu, vì loại map đang dựng làm nền chứ không phải map vừa chơi | Lưu riêng map vừa chơi (`03-map-cuoi`) | Máy |
+| 29 | Tiêu đề dài đè lên nút "← Menu" ở khung 4:3 | Cỡ chữ dùng `min(cqh, cqw)`, luôn chụp thử cả 16:9 và 4:3 | Máy |
+| 30 | Đổi mức chơi, khóa lưu có thể làm mất cài đặt và kỷ lục cũ trên iPad | Đọc khóa mới, không có thì lấy từ khóa cũ rồi đổi sang tên mới | Máy |

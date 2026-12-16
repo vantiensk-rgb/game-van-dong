@@ -36,8 +36,18 @@ Kết thúc bằng: **"Bạn nói 'duyệt' thì mình làm."** Không viết co
 - Không kiểm được AI thật khi không có mạng tới CDN: nói rõ với người dùng.
 
 - Chạy nhanh cả luồng và chụp hình: `node --experimental-websocket .claude/skills/new-motion-game/choi-thu.mjs <mã-game> <số người> <số giây>`. Game mới cần có `debug` (`state`, `calls`, `tris`, `skip`) như game 04.
+- Game Chạy thêm map và mức: `... choi-thu.mjs 03-chay-vuot-chuong-ngai 2 75 bien-khoi de,kho`. Công cụ tua nhanh tới cuối nên các lần trượt ở giây 75 là giả, bỏ qua.
+- Chụp thử cả khung 16:9 và 4:3.
+- Máy này không có Python, chỉ dùng Node. Lệnh quá dài không chạy được: ghi ra file rồi chạy.
 - Cần câu đọc mới: `node .claude/skills/new-motion-game/tao-giong.mjs <ten-file> "Câu!"`, gửi người dùng nghe trước khi đưa lên.
 - Không khẳng định "mượt" khi mới chạy trên máy tính.
+
+### Thêm map cho game Chạy
+1. Đề xuất cảnh và 3 chướng ngại, chờ "duyệt".
+2. Tạo `games/03-chay-vuot-chuong-ngai/maps/<id>.js` theo mẫu ghi ở đầu `maps/chung.js`, thêm vào `maps/index.js`.
+3. Giữ nguyên ý nghĩa: vật thấp ngang đường = nhảy, vật ngang đầu = ngồi, vật đứng một làn = né. Mức chơi không phụ thuộc map.
+4. Đo phần cảnh (xem `hieu-suat.md`), chụp hình thẻ: `... choi-thu.mjs 03-chay-vuot-chuong-ngai 1 6 <id> tb the`.
+5. Màn chọn map hiện vừa 4 thẻ (3 map và Bất ngờ). Thêm map thứ tư phải sửa bố cục.
 
 ## 4. Deploy và nhờ test
 - Theo skill `deploy-pages`.

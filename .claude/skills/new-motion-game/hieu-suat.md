@@ -5,6 +5,7 @@ Mức chắc chắn: **[iPad]** đã đo trên iPad thật, **[Máy]** mới ki�
 
 ## Mốc đã đạt (1 người, Bóng bàn)
 60 FPS, khung chậm nhất 27 ms, AI 20 lần/giây (29 ms/lần), nét 1600×900, cảnh khoảng 57 nghìn tam giác và 40 lần vẽ. Bản 2 người của cảnh này khoảng 69 nghìn tam giác, 63 lần vẽ, **chưa đo trên iPad**.
+Chạy cầu vồng, map Biển khơi, 1 người: 59,9 FPS, khựng 1 lần 146 ms, AI 20 lần/giây, nét 1600×900 (bản `acc8b82`). 2 người: **chưa đo trên iPad**.
 
 ## Quy tắc
 **Âm thanh**
@@ -28,7 +29,8 @@ Mức chắc chắn: **[iPad]** đã đo trên iPad thật, **[Máy]** mới ki�
 - Dùng `Quality` để tự hạ độ nét khi FPS thấp. [Ngừa]
 - Nhân vật mờ: vẽ lượt độ sâu trước rồi mới vẽ màu. [iPad]
 - Vật liệu cần mặt phẳng: `defines.KHONG_CONG`, vì `kit3d.js` mặc định uốn cong mặt đất. [Máy]
-- Game nhiều map: chỉ dựng map đang chọn, đổi map thì `dispose()` nhóm vật cũ. Giữ 2 người dưới khoảng 70 nghìn tam giác, khoảng 33 lần vẽ. [Máy]
+- Game nhiều map: chỉ dựng map đang chọn, đổi map thì `dispose()` nhóm vật cũ. Chơi 2 người: riêng phần cảnh khoảng 30 nghìn tam giác, cả khung hình dưới khoảng 70 nghìn, 33–38 lần vẽ. [Máy]
+- Vật "dưới nước": pha màu nước trong vật liệu (`onBeforeCompile`), không phủ lớp trong suốt. [Máy]
 - Đổi game phải `dispose()` hết hình, vật liệu, ảnh. [Ngừa]
 
 **Giao diện**
@@ -43,6 +45,11 @@ Mức chắc chắn: **[iPad]** đã đo trên iPad thật, **[Máy]** mới ki�
 2. Đối chiếu các giây đó với sự kiện trong code (đọc tiếng, đổi màn, vật mới xuất hiện).
 3. Chơi lại và **chỉ đổi một thứ**, so hai báo cáo. Ví dụ: tắt tiếng mà hết khựng → lỗi ở giọng đọc.
 4. Chưa có số so sánh thì ghi "nghi", không ghi "nguyên nhân là".
+
+## Cách tìm vật làm nặng cảnh
+1. Đọc `__game.debug.nhom` (game 03): mỗi cặp là số vật và số tam giác, theo thứ tự `k.batch` trong file map.
+2. So phần cảnh cố định, bỏ chướng ngại, xu và hạt vì chúng ngẫu nhiên.
+3. Sửa nhóm lớn nhất trước. Vật nhân lên theo số người (mặt đường, cọc) đáng giảm nhất.
 
 ## Lỗi chỉ có trên Safari
 Máy tính chạy Chrome nên không thấy. Xin video của người dùng, đoán nguyên nhân, rồi **cố tình tạo lại lỗi trên Chrome** (ép CSS sai giống Safari) để so với video trước khi sửa. Video iPhone chuẩn HEVC: Windows không đọc được, mở bằng thẻ `<video>` trong Chrome rồi chụp ra canvas.
