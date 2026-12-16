@@ -21,6 +21,8 @@
 .pl.l{left:1.5cqw}.pl.r{right:1.5cqw}.pl .h{letter-spacing:.2cqh;font-size:4cqh}.pl .h s{opacity:.22;text-decoration:none;filter:grayscale(1)}
 .cue{position:absolute;top:24cqh;width:40cqw;text-align:center;font-size:10cqh;color:#fff;text-shadow:0 .5cqh 0 #4a37a8,0 1cqh 2cqh #2a2257aa;opacity:0}
 .cue.show{animation:cue .75s both}.cue big{display:block;font-size:15cqh;line-height:.9}.cue svg{height:17cqh}.xu{display:inline-block;width:.85em;height:.85em;border-radius:50%;background:#ffe680;border:.16em solid #ffb800;vertical-align:-.08em;margin-right:.15em}@keyframes cue{0%{opacity:0;transform:scale(.4)}25%{opacity:1;transform:scale(1.12)}75%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+/* lời khen nằm sẵn trong trang thành lớp riêng, trong suốt; lúc khen chỉ đổi độ mờ và co giãn */
+.khen{opacity:.001;will-change:transform,opacity;white-space:nowrap}.khen img{display:block;height:21cqh;width:21cqh;margin:0 auto -1cqh}.rc .st img{height:9.5cqh;width:9.5cqh;vertical-align:top}
 .miss{position:absolute;bottom:32cqh;right:2cqw;max-width:34cqw;background:#ff4d6d;color:#fff;font-size:3.6cqh;padding:1.4cqh 2.4cqh 1cqh;border-radius:2.4cqh}
 .pause{position:absolute;left:1.5cqw;bottom:6cqh;pointer-events:auto;font-size:4cqh;width:8cqh;height:8cqh;border-radius:50%;background:#fffc}
 .shade{background:#2a225799}

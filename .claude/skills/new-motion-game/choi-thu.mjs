@@ -8,7 +8,7 @@
 import http from 'node:http'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { spawn } from 'node:child_process';
 const [game = '04-bong-ban', nguoi = '2', giay = '20', map = '', mucs = '', the = ''] = process.argv.slice(2), ROOT = process.cwd(), OUT = path.join(ROOT, 'xem-thu/choi-thu'), CHROME = process.env.CHROME || 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe';
 fs.mkdirSync(OUT, { recursive: true }); const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'choithu-')), wait = ms => new Promise(r => setTimeout(r, ms)); let loi = 0;
-const T = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.wav': 'audio/wav', '.png': 'image/png', '.webp': 'image/webp', '.aac': 'audio/aac' };
+const T = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.wav': 'audio/wav', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.aac': 'audio/aac' };
 const srv = http.createServer((q, s) => fs.readFile(path.join(ROOT, decodeURIComponent(q.url.split('?')[0])), (e, d) => { s.writeHead(e ? 404 : 200, { 'content-type': T[path.extname(q.url.split('?')[0])] || 'text/plain', 'cache-control': 'no-store' }); s.end(e ? '' : d); })).listen(8123, '127.0.0.1');
 const ch = spawn(CHROME, ['--headless=new', '--remote-debugging-port=9333', '--user-data-dir=' + prof, '--no-first-run', '--mute-audio', '--autoplay-policy=no-user-gesture-required', '--window-size=1280,720', 'about:blank'], { stdio: 'ignore' });
 let pg; for (let i = 0; i < 60 && !pg; i++) { await wait(250); try { pg = (await (await fetch('http://127.0.0.1:9333/json')).json()).find(x => x.type === 'page'); } catch {} }

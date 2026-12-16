@@ -34,6 +34,21 @@
 - Lượt này do **người lớn** chơi thử, nhìn màn hình iPad nhỏ nên nhiều lúc không rõ → 17/23 **không dùng để chỉnh độ khó** cho các bé.
 - Test thật với 2 bé: chờ có adapter lên TV.
 
+## iPad Gen 9, Safari 18.7.5 (16/12/2026, commit `acc8b82`, map Biển khơi)
+| Chỉ số | 1 người, mức Trung bình | 2 người |
+|---|---|---|
+| FPS hình (trung bình / thấp nhất) | **59.9 / 56.7** | chưa test |
+| Khựng trên 100 ms | 1 lần: giây 15 (146 ms) | |
+| AI (trung bình / thấp nhất) | **20.0 / 19.0 lần/giây**, 28.6 ms/lần | |
+| Độ nét | 1600×900, không phải tự hạ | |
+| Chơi | 1560 điểm, 100 xu, vượt 25/26, nhảy 12, ngồi 11; trượt 1 lần nhảy (giây 46) | |
+| Lỗi | không | |
+
+- Lần khựng giây 15: **nghi** do chữ "🌟 Tuyệt vời!" hiện lần đầu. Mức Trung bình có chướng ngại thứ 4 ở giây 14,5, vượt đủ 4 cái liên tiếp thì hiện chữ này; các lần sau không khựng. Chưa thử tắt để so sánh.
+- Người lớn chơi, thấy độ khó tạm ổn, giữ nguyên.
+- Đã thay 🌟 bằng ảnh tự vẽ `sao.webp`, đặt sẵn trong trang từ lúc bắt đầu chạy. Chờ đo lại để biết hết khựng chưa.
+- Đo trên máy, 2 người, số tam giác mỗi nhóm ở Biển khơi (tổng 65–67 nghìn): cọc cầu 9.152, ván cầu 6.624, đảo dừa 5.856, cá heo khoảng 600 mỗi con. Đã bỏ cá heo, thêm cá, mực, tôm, cua (khoảng 150–420 mỗi con), làm nhẹ cọc, ván, đảo: riêng phần cảnh từ 29,3 nghìn còn khoảng 28 nghìn, ngang hai map kia (khoảng 30 nghìn).
+
 # Kết quả test game 04 – Bóng bàn
 
 ## iPad Gen 9, Safari 18.7.5 (16/12/2026, commit `05d4181`)

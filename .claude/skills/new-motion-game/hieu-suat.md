@@ -23,6 +23,7 @@ Mức chắc chắn: **[iPad]** đã đo trên iPad thật, **[Máy]** mới ki�
 - Vật giống nhau (khán giả, cây, xu, hạt): `Batch` hoặc `InstancedMesh`, một lần vẽ cho cả nhóm. [iPad]
 - Vật đứng yên (sân, khán đài): gộp bằng `merge()` thành một hình. [iPad]
 - Chuyển động lặp của đám đông: tính trong shader (`onBeforeCompile` + biến thời gian), không cập nhật từng con mỗi khung. [iPad]
+- Con vật trang trí: dưới khoảng 400 tam giác mỗi con (cầu 7×5, ống rỗng hai đầu, bỏ mặt không thấy). Đứng yên hay chuyển động thì nặng như nhau, số khối mới quyết định. [Máy]
 - Vật ở xa dùng khối ít cạnh. Không dùng bóng đổ thật, dùng vệt tối mờ dưới chân. [iPad]
 - Dùng `Quality` để tự hạ độ nét khi FPS thấp. [Ngừa]
 - Nhân vật mờ: vẽ lượt độ sâu trước rồi mới vẽ màu. [iPad]
@@ -33,6 +34,7 @@ Mức chắc chắn: **[iPad]** đã đo trên iPad thật, **[Máy]** mới ki�
 **Giao diện**
 - Icon động trên menu: chụp sẵn 24 hình 3D vào một ảnh WebP (khoảng 0,5 MB), vẽ từng hình ra `<canvas>` 15 lần/giây, không chạy Three.js ở menu. Tạo bằng `tao-icon.mjs`. [Máy]
 - Không để chiều cao phần tử chỉ dựa vào `aspect-ratio` khi con của nó cao theo `%`: Safari iPad lấy chiều cao theo nội dung, làm hình lệch. Đặt chiều cao rõ ràng hoặc dùng `<canvas>` với `object-fit: cover`. Chrome không bị nên thử trên máy tính không thấy. [iPad: lỗi]
+- Hình lớn bật lên lúc đang chơi: dùng ảnh WebP giải nén trước (`decode()`), đặt sẵn trong trang với `will-change` và độ mờ .001, không chèn emoji lớn lúc đó. [Ngừa, chờ đo lại]
 - Chỉ sửa chữ trên màn hình khi giá trị đổi, không sửa mỗi khung.
 - CSS của mỗi game nằm trong một lớp riêng (ví dụ `.bb`), vì các game chung một trang.
 

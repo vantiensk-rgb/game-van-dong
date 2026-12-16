@@ -27,3 +27,6 @@ Cột "Xác nhận": **iPad** = đã thấy trên iPad thật; **Máy** = đã k
 | 20 | Icon động bị chia đôi, có lúc mất hình trên iPad: Safari không tính chiều cao theo `aspect-ratio` khi con cao theo `%` | Vẽ từng hình ra `<canvas>`, không dời ảnh lớn bằng CSS | Lỗi: iPad, dựng lại được trên máy. Cách sửa: Máy, chưa xem lại iPad |
 | 21 | Hai bạn khác mức mà mỗi bạn một bài riêng thì lời nhắc "Nhảy", "Ngồi" bị chồng nhau | Xếp một bài chung theo mức cao, bạn mức thấp bỏ bớt chướng ngại, giữ nguyên xu và nhịp | Máy |
 | 22 | Thêm map dễ làm nặng cảnh (bản đầu của hai map mới khoảng 76 nghìn tam giác, Cầu vồng 63 nghìn) | Vật lặp nhiều (cọc, cây, bụi) dùng ít cạnh; chỉ dựng map đang chọn, đổi map thì xóa hình cũ: còn 68–70 nghìn, 33 lần vẽ | Máy, chưa đo iPad |
+| 23 | Hiện chữ và emoji cỡ lớn lần đầu lúc đang chạy, nghi làm iPad khựng 146 ms | Ảnh WebP tự vẽ giải nén trước, đặt sẵn thành lớp trong suốt, lúc cần chỉ đổi độ mờ và co giãn | Lỗi: iPad, nguyên nhân còn nghi. Cách sửa: Máy |
+| 24 | Làm vật "dưới nước" bằng lớp nước trong suốt: lớp này đè lên đảo và tốn GPU | Pha màu nước ngay trong vật liệu của con vật (`onBeforeCompile`), vật vẫn đặc | Máy |
+| 25 | Con vật dựng bằng cầu, ống mịn tốn 700–1.200 tam giác mỗi con | Ống rỗng hai đầu, cầu 7×5, bỏ mặt đáy và mặt sau không thấy: còn 150–420, nhìn từ xa không khác | Máy |

@@ -10,6 +10,8 @@ if (!document.getElementById('css03')) { const l = document.createElement('link'
 const RAINBOW = ['#ff6f9f', '#ffa24d', '#ffd84d', '#5fdc8f', '#4fc0ff', '#a884ff'].map(c => new THREE.Color(c));
 const arrow = a => `<svg viewBox="-50 -50 100 100"><g transform="rotate(${a})"><path d="M0-44 40-2H18V42H-18V-2H-40Z" fill="#ffd23f" stroke="#4a37a8" stroke-width="7" stroke-linejoin="round"/></g></svg>`, XU = '<em class="xu"></em>';
 const ROW = 2, AIR = 0.82, CUE = { hurdle: [arrow(0), 'NHẢY!', 'Nhảy'], bar: [arrow(180), 'NGỒI!', 'Ngồi'], '-1': [arrow(-90), 'SANG TRÁI', 'Sang trái'], 1: [arrow(90), 'SANG PHẢI', 'Sang phải'], 0: ['', 'VÀO GIỮA', 'Vào giữa'] };
+// Ngôi sao tự vẽ (bản gốc sao.svg), tải và giải nén một lần lúc mở game (emoji cỡ lớn vẽ lần đầu nghi làm iPad khựng)
+const SAO = new Image(); SAO.src = new URL('./sao.webp', import.meta.url).href; const IMG = `<img src="${SAO.src}" alt="">`;
 const rnd = (a, b) => a + Math.random() * (b - a), lerp = (a, b, k) => a + (b - a) * k;
 
 export async function mount(app) {
@@ -37,7 +39,7 @@ export async function mount(app) {
   const paint = k => { skyU.a.value.lerp(tc.a, k); skyU.b.value.lerp(tc.b, k); ground.material.color.lerp(tc.g, k); hillC.lerp(tc.h, k); sun.color.lerp(tc.n, k); scene.fog.color.copy(skyU.b.value); };
   function setMap(id) {
     const m = MAPS.find(x => x.id === id) || MAPS[0]; if (m === map) return;
-    for (const b of nhom) { scene.remove(b.mesh); b.mesh.geometry.dispose(); b.mesh.dispose(); }
+    for (const b of nhom) { scene.remove(b.mesh); b.mesh.geometry.dispose(); b.mesh.dispose(); if (![mat, shiny, solid, haiMat].includes(b.mesh.material)) b.mesh.material.dispose(); }
     nhom = []; map = m; ground.position.y = m.nen;
     canh = m.tao({ mat, solid, shiny, haiMat, batch: (geo, ma, max) => { const b = new Batch(scene, geo, ma, max); nhom.push(b); return b; } });
     theme(0, true);
@@ -119,13 +121,14 @@ export async function mount(app) {
     const now = performance.now(); P.list.forEach(p => p.seen(now) && p.calibrate(now));
     for (const R of runs) R.obs = baiRieng(level, ages[R.i]);
     view.innerHTML = `<div class="hud f"><div class="top"><span id="mn"></span><i><u id="pb"></u></i></div>
-      ${runs.map((_, i) => `<div class="pl ${i ? 'r' : 'l'}" style="--c:${COLORS[i]}"><div class="h" id="h${i}"></div>${XU} <span id="c${i}">0</span></div><div class="cue" id="q${i}" style="left:${n === 1 ? 30 : i ? 52 : 8}cqw"></div>`).join('')}
+      ${runs.map((_, i) => `<div class="pl ${i ? 'r' : 'l'}" style="--c:${COLORS[i]}"><div class="h" id="h${i}"></div>${XU} <span id="c${i}">0</span></div><div class="cue" id="q${i}" style="left:${n === 1 ? 30 : i ? 52 : 8}cqw"></div><div class="cue khen" id="k${i}" style="left:${n === 1 ? 30 : i ? 52 : 8}cqw">${IMG}Tuyệt vời!</div>`).join('')}
       <div class="miss" id="miss" hidden></div><button class="pause" id="ps" aria-label="Tạm dừng">⏸</button></div>`;
     view.querySelector('#ps').onclick = () => pause('tay'); runs.forEach(hud); name();
   }
   const name = () => view.querySelector('#mn').textContent = `Màn ${man + 1}: ${map.man[man].ten}`;
   const hud = R => { view.querySelector('#h' + R.i).innerHTML = [0, 1, 2].map(k => k < R.hearts ? '❤️' : '<s>❤️</s>').join(''); view.querySelector('#c' + R.i).textContent = R.coins; };
   function cue(i, icon, text) { const q = view.querySelector('#q' + i); if (!q) return; q.innerHTML = `<big>${icon}</big>${text}`; q.classList.remove('show'); void q.offsetWidth; q.classList.add('show'); }
+  function khen(i) { const q = view.querySelector('#k' + i); view.querySelector('#q' + i)?.classList.remove('show'); q.getAnimations().forEach(a => a.cancel()); q.animate([{ opacity: .001, transform: 'scale(.4) rotate(-12deg)' }, { opacity: 1, transform: 'scale(1.12) rotate(4deg)', offset: .22 }, { opacity: 1, transform: 'scale(1) rotate(0)', offset: .78 }, { opacity: .001, transform: 'scale(1)' }], 900); }
   function pause(by) {
     if (state !== 'play' || paused) return; paused = true; pausedBy = by; view.querySelector('#miss').hidden = true; audio.music(false); hand.enabled = by === 'tay';
     over.innerHTML = `<div class="scr col shade" style="z-index:20"><h1 class="title">${by === 'tay' ? 'Tạm dừng' : 'Các con đâu rồi?'}</h1>${by === 'tay' ? '' : '<div class="rest f">Đứng lại trước iPad để chơi tiếp</div>'}<div class="two"><button class="btn" id="go" ${by === 'tay' ? 'data-hand' : ''}>▶ Chơi tiếp</button><button class="btn alt" id="mn2">Về menu</button></div></div>`;
@@ -142,7 +145,7 @@ export async function mount(app) {
     const misses = R => [['hurdle', 'nhảy'], ['bar', 'ngồi'], ['drum', 'né']].map(([k, ten]) => { const a = R.obs.filter(o => o.type === k && (o.done === 1 || o.done === 3)), m = a.filter(o => o.done === 3); return `${ten} ${m.length}/${a.length}${m.length ? ` (giây ${m.map(o => o.missAt.toFixed(0)).join(', ')})` : ''}`; }).join(' · ');
     app.lastResult = `Game 03, ${n} người, map ${map.ten}, điểm ${runs.map(R => `P${R.i + 1}=${R.pts} (xu ${R.coins}, vượt ${R.ok}/${R.all}, nhảy ${P.list[R.i].jumps}, ngồi ${P.list[R.i].ducks}, mức ${MUC[ages[R.i]].ten})`).join(' · ')}${runs.map(R => `\nTrượt P${R.i + 1}: ${misses(R)}`).join('')}`;
     view.innerHTML = `<div class="scr col"><h1 class="title">${n === 1 ? 'Giỏi quá!' : tie ? 'Hai bạn giỏi như nhau!' : `${THU[runs[0].pts > runs[1].pts ? 0 : 1].ten} về nhất!`}</h1>
-      <div class="res f">${runs.map(R => `<div class="rc" style="--c:${COLORS[R.i]}"><div class="st">${[1, 2, 3].map(k => k <= stars(R) ? '⭐' : '<s>⭐</s>').join('')}</div><strong>${R.pts}</strong>${XU} ${R.coins} &nbsp; Vượt ${R.ok}/${R.all}</div>`).join('')}</div>
+      <div class="res f">${runs.map(R => `<div class="rc" style="--c:${COLORS[R.i]}"><div class="st">${[1, 2, 3].map(k => k <= stars(R) ? IMG : `<s>${IMG}</s>`).join('')}</div><strong>${R.pts}</strong>${XU} ${R.coins} &nbsp; Vượt ${R.ok}/${R.all}</div>`).join('')}</div>
       <div class="rest f" id="rs">${rest ? '' : rec ? '🏆 Kỷ lục mới!' : `Kỷ lục: ${kl}`}</div>
       <div class="two"><button class="btn" id="ag" data-hand ${rest ? 'disabled' : ''}>Chơi lại</button><button class="btn alt" id="dm" data-hand>Đổi đường</button><button class="btn alt" id="mn3" data-hand>Về menu</button><button class="btn alt" id="rp">📋</button></div></div>`;
     view.querySelector('#ag').onclick = ready; view.querySelector('#mn3').onclick = app.menu; view.querySelector('#dm').onclick = chonMap; view.querySelector('#rp').onclick = () => app.report();
@@ -172,7 +175,7 @@ export async function mount(app) {
           else if (dz < -1) o.done = 1; continue;
         }
         const ok = solve(R, o, now);
-        if (ok && dz <= 0 && (o.type !== 'drum' || dz < -.5)) { o.done = 1; R.ok++; R.all++; R.pts += 20; R.combo++; audio.sfx('qua'); if (R.combo % 4 === 0) { cue(R.i, '🌟', 'Tuyệt vời!'); audio.say('Tuyệt vời'); } }
+        if (ok && dz <= 0 && (o.type !== 'drum' || dz < -.5)) { o.done = 1; R.ok++; R.all++; R.pts += 20; R.combo++; audio.sfx('qua'); if (R.combo % 4 === 0) { khen(R.i); audio.say('Tuyệt vời'); } }
         else if (!ok && -dz / sp > late) { // chờ thêm chút vì camera có độ trễ
           o.done = 3; o.missAt = t; R.all++; R.combo = 0;
           if (now - R.hurt > 1300) { R.hurt = now; R.hearts = Math.max(0, R.hearts - 1); audio.sfx('va'); burst(R.x, .9, 0, RED, 16, 4); hud(R); }
@@ -227,7 +230,7 @@ export async function mount(app) {
   function drawWorld(dt, now) {
     for (const k in B) B[k].begin(); for (const b of nhom) b.begin();
     const V = canh.cua;
-    canh.ve({ now, dist, duong: runs.map(R => trackX(R.i)), z0: dist % ROW, row0: Math.floor(dist / ROW), le: n === 1 ? 3.4 : 6.2, nen: map.nen, hill: hillC, cuon: (d, span) => 8 - ((((d - dist) % span) + span) % span) });
+    canh.ve({ now, dist, duong: runs.map(R => trackX(R.i)), z0: dist % ROW, row0: Math.floor(dist / ROW), le: n === 1 ? 3.4 : 6.2, nen: map.nen, mat: ground.material.color, hill: hillC, cuon: (d, span) => 8 - ((((d - dist) % span) + span) % span) });
     for (let i = 0; i < n; i++) {
       const x = trackX(i);
       const R = runs[i]; if (!R || state !== 'play') continue;
@@ -257,11 +260,11 @@ export async function mount(app) {
     if (state === 'play') tickPlay(dt, now); else if (state === 'ready') tickReady(now);
     drawWorld(dt, now);
   }
-  cam.position.set(0, 3.2, 8); choose(); await r.compileAsync?.(scene, cam).catch(() => {}); raf = requestAnimationFrame(frame);
+  cam.position.set(0, 3.2, 8); choose(); await SAO.decode?.().catch(() => {}); await r.compileAsync?.(scene, cam).catch(() => {}); raf = requestAnimationFrame(frame);
 
   const hide = () => { if (document.hidden) pause('tay'); }; document.addEventListener('visibilitychange', hide);
   return {
-    get debug() { return { map: map.id, speed, ages, level, state, t, dist, man, n, runs, P, parts: parts.length, calls: r.info.render.calls, tris: r.info.render.triangles, skip(s) { t = s; } }; },
+    get debug() { return { map: map.id, speed, ages, level, state, t, dist, man, n, runs, P, parts: parts.length, nhom: nhom.map(b => [b.n, b.n * b.mesh.geometry.attributes.position.count / 3 | 0]), calls: r.info.render.calls, tris: r.info.render.triangles, skip(s) { t = s; } }; },
     destroy() {
       alive = false; cancelAnimationFrame(raf); timers.forEach(clearTimeout); offPose(); Q.dispose(); document.removeEventListener('visibilitychange', hide); audio.music(false);
       scene.traverse(o => { o.geometry?.dispose(); o.material?.dispose?.(); o.isInstancedMesh && o.dispose(); }); [mat, shiny, solid, haiMat].forEach(m => m.dispose()); G.star.dispose(); perf.note = '';
