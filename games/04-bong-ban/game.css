@@ -34,3 +34,5 @@
 .bb .foot{display:flex;gap:2cqw;align-items:center;justify-content:center}
 .bb .rc{background:var(--card);border:.9cqh solid var(--c);border-radius:4cqh;padding:1.4cqh 2cqw .8cqh;font-size:3.4cqh;line-height:1.2}.bb .rc strong{display:block;font-size:6cqh;line-height:1.05}
 .bb .rest{background:#fff;border-radius:3cqh;padding:1.4cqh 3cqh .9cqh;font-size:3.8cqh}
+.bb .ages div{display:flex;align-items:center;gap:.6cqh;background:#fffffff0;border:.7cqh solid var(--c);border-radius:4cqh;padding:.7cqh .9cqh}
+.bb .ages b{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:3.6cqh;padding:.5cqh 1.2cqh 0}.bb .ages div button{font-size:3.4cqh;background:none;color:var(--ink);padding:1.5cqh 1.8cqh 1cqh;white-space:nowrap}.bb .ages div button.on{background:var(--c);color:#fff}

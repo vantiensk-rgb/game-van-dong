@@ -130,7 +130,7 @@ export async function mount(app) {
       <div class="rest f" id="rs">${rest ? '' : rec ? '🏆 Kỷ lục mới!' : `Kỷ lục: ${Math.max(best, top)}`}</div>
       <div class="two"><button class="btn" id="ag" data-hand ${rest ? 'disabled' : ''}>Chơi lại</button><button class="btn alt" id="mn3" data-hand>Về menu</button><button class="btn alt" id="rp">📋</button></div></div>`;
     view.querySelector('#ag').onclick = ready; view.querySelector('#mn3').onclick = app.menu; view.querySelector('#rp').onclick = () => app.report();
-    audio.say(rest ? 'Giỏi quá! Nghỉ uống nước chút nhé' : 'Giỏi quá');
+    audio.say(rest ? 'Giỏi quá. Nghỉ uống nước một chút nhé' : 'Giỏi quá');
     if (rest) { const f = () => { const s = view.querySelector('#rs'); if (state !== 'result' || !s) return; s.textContent = rest > 0 ? `🥤 Nghỉ uống nước nhé… ${rest}` : 'Chơi tiếp được rồi!'; if (rest-- > 0) later(f, 1000); else view.querySelector('#ag').disabled = false; }; f(); }
   }
 

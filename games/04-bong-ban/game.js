@@ -52,7 +52,7 @@ export async function mount(app) {
   // ---- trạng thái ----
   let state = 'choose', n = store.get('04-nguoi', 2), P = null, runs = [], trk = [], t = 0, T = 0, last = performance.now(), raf, alive = true, timers = [], lostAt = 0, paused = false, pausedBy = '', sampleAt = 0, rounds = 0, rest = 0;
   let ball = { ph: 'none' }, lastWho = 1, sinceGold = 0, streak = 0, bestStreak = 0, hype = 0, shake = 0, shown = {};
-  const ages = store.get('04-tuoi', ['nho', 'lon']), later = (f, ms) => { const id = setTimeout(() => alive && f(), ms); timers.push(id); return id; };
+  const ages = store.get('04-muc', ['de', 'tb']).map(k => MUC[k] ? k : 'tb'), later = (f, ms) => { const id = setTimeout(() => alive && f(), ms); timers.push(id); return id; };
   const live = () => (state === 'play' || state === 'try') && !paused, $ = s => view.querySelector(s), bp = V(), muc = i => MUC[ages[i]];
   app.colorOf = p => { const k = P?.list.findIndex(q => q.pose === p); return k >= 0 ? COLORS[k] : '#ffffff'; };
   const offPose = pose.on((list, now) => { if (!P) return; P.update(list, pose.aspect, now); P.list.forEach((p, i) => { if (p.lastSeen === now) trk[i].feed(p.pose, p.m, pose.aspect, now); }); });
@@ -77,8 +77,8 @@ export async function mount(app) {
     const dr = () => {
       view.innerHTML = `<div class="bb scr col ready"><button class="btn alt back" id="bk">← Menu</button><h1 class="title">${n === 2 ? 'Mỗi bạn đứng một bên nhé' : 'Đứng vào giữa nhé'}</h1>
         <div class="slots">${runs.map((_, i) => `<div style="--c:${COLORS[i]}"><b class="f" id="s${i}">Đang chờ…</b></div>`).join('')}</div>
-        <div class="ages">${runs.map((_, i) => `<button style="--c:${COLORS[i]}" data-i="${i}">${THU[i].ten}: ${muc(i).ten} ⇄</button>`).join('')}</div></div>`;
-      $('#bk').onclick = app.menu; view.querySelectorAll('.ages button').forEach(b => b.onclick = () => { const i = +b.dataset.i; ages[i] = ages[i] === 'lon' ? 'nho' : 'lon'; P.list[i].setLevel(ages[i]); trk[i].thr = muc(i).vung; store.set('04-tuoi', ages); dr(); });
+        <div class="ages">${runs.map((_, i) => `<div style="--c:${COLORS[i]}"><b>${THU[i].ten}</b>${Object.keys(MUC).map(k => `<button class="${k === ages[i] ? 'on' : ''}" data-i="${i}" data-k="${k}">${MUC[k].ten}</button>`).join('')}</div>`).join('')}</div></div>`;
+      $('#bk').onclick = app.menu; view.querySelectorAll('.ages button').forEach(b => b.onclick = () => { const i = +b.dataset.i; ages[i] = b.dataset.k; trk[i].thr = muc(i).vung; store.set('04-muc', ages); audio.sfx('chon'); dr(); });
     };
     dr(); audio.say(n === 2 ? 'Mỗi bạn đứng một bên, đứng xa nhau nhé' : 'Con đứng vào giữa nhé');
   }
@@ -122,9 +122,9 @@ export async function mount(app) {
   function resume() { paused = false; over.innerHTML = ''; hand.enabled = false; lostAt = 0; audio.music(true, t > 50 ? 2 : t > 25 ? 1 : 0); }
   function finish() {
     state = 'result'; ball = { ph: 'none' }; audio.music(false); audio.sfx('het'); audio.sfx('reo'); hand.enabled = true; app.cam('hide'); rounds++; chars.forEach(c => { c.plan = null; });
-    const sum = runs.reduce((s, R) => s + R.pts, 0), key = '04-diem-' + n, best = store.get(key, 0), rec = sum > best; if (rec) store.set(key, sum);
+    const sum = runs.reduce((s, R) => s + R.pts, 0), key = `04-diem-${n}-${ages.slice(0, n).join('-')}`, best = store.get(key, 0), rec = sum > best; if (rec) store.set(key, sum);
     const k = runs.reduce((s, R) => s + R.ok, 0) / Math.max(1, runs.reduce((s, R) => s + R.all, 0)), stars = k >= .7 ? 3 : k >= .35 ? 2 : 1; rest = rounds % 3 === 0 ? 20 : 0;
-    app.lastResult = `Game 04 Bóng bàn, ${n} người, tổng ${sum}, liên tiếp dài nhất ${bestStreak}${runs.map(R => `\nP${R.i + 1} (${ages[R.i]}): ${R.pts} điểm, trúng ${R.ok}/${R.all}, bóng vàng ${R.gold}. Trượt: vung sớm ${R.early}, vung muộn ${R.late}, không thấy vung ${R.none}. Tốc độ vung: ${R.speeds.length ? `trung bình ${(R.speeds.reduce((a, b) => a + b, 0) / R.speeds.length).toFixed(1)}, lớn nhất ${Math.max(...R.speeds).toFixed(1)}` : '–'}`).join('')}`;
+    app.lastResult = `Game 04 Bóng bàn, ${n} người, tổng ${sum}, liên tiếp dài nhất ${bestStreak}${runs.map(R => `\nP${R.i + 1} (mức ${muc(R.i).ten}): ${R.pts} điểm, trúng ${R.ok}/${R.all}, bóng vàng ${R.gold}. Trượt: vung sớm ${R.early}, vung muộn ${R.late}, không thấy vung ${R.none}. Tốc độ vung: ${R.speeds.length ? `trung bình ${(R.speeds.reduce((a, b) => a + b, 0) / R.speeds.length).toFixed(1)}, lớn nhất ${Math.max(...R.speeds).toFixed(1)}` : '–'}`).join('')}`;
     view.innerHTML = `<div class="bb scr col end"><div><h1 class="title">${n === 1 ? 'Con giỏi quá!' : 'Hai bạn giỏi quá!'}</h1><div class="st">${[1, 2, 3].map(i => i <= stars ? SAO : SAO.replace('<svg', '<svg class="off"')).join('')}</div></div>
       <div><div class="foot" style="margin-bottom:2cqh"><div class="rest f" id="rs">${rest ? '' : rec ? 'Kỷ lục mới!' : `Kỷ lục: ${best}`}</div></div><div class="foot f">${runs.map(R => `<div class="rc" style="--c:${COLORS[R.i]};order:${R.i * 2}"><strong>${XU} ${R.pts}</strong>${THU[R.i].ten}: trúng ${R.ok}/${R.all}</div>`).join('')}
       <button class="btn" id="ag" data-hand style="order:1" ${rest ? 'disabled' : ''}>Chơi lại</button><button class="btn alt" id="mn3" data-hand style="order:3">Menu</button></div></div></div>`;
@@ -143,8 +143,8 @@ export async function mount(app) {
     audio.sfx('vot'); burst(A, [white], 6, 2); runs[i].all += state === 'play';
   }
   function hit(R, sw) {
-    const c = muc(R.i), b = ball, smash = b.g && sw.speed >= c.manh, strong = !b.g && ages[R.i] === 'lon' && sw.speed > 5.5 && Math.random() < .3, win = smash || strong, from = bp.clone();
-    const x = ages[R.i] === 'lon' ? clamp(from.x * .3 + sw.vx * .22, -1.9, 1.9) : rnd(-1.3, 1.3), k = opp(x), D = V(win ? clamp(x * 1.3, -2, 2) : x, win ? 1.5 : 1.62, win ? -8.5 : -CHAM), TT = smash ? .62 : win ? .8 : BAY_DI;
+    const c = muc(R.i), b = ball, smash = b.g && sw.speed >= c.manh, strong = !b.g && c.huong && sw.speed > 5.5 && Math.random() < .3, win = smash || strong, from = bp.clone();
+    const x = c.huong ? clamp(from.x * .3 + sw.vx * .22, -1.9, 1.9) : rnd(-1.3, 1.3), k = opp(x), D = V(win ? clamp(x * 1.3, -2, 2) : x, win ? 1.5 : 1.62, win ? -8.5 : -CHAM), TT = smash ? .62 : win ? .8 : BAY_DI;
     ball = { ph: 'out', t0: T, T: TT, A: from, N: V(lerp(from.x, D.x, .6), BAN.h + .18, -2.9), D, i: R.i, k, g: b.g, win, smash, h: smash ? [.1, .1] : [.75, .35] };
     if (!win) chars[k].plan = { t: T + TT, c: D }; else chars[k].lunge = T + TT * .8;
     sw.used = true; R.speeds.push(sw.speed); const pl = chars[R.i].plan; if (!pl || T - pl.t > .05) chars[R.i].plan = { t: T, c: from, s: b.g }; else pl.c.copy(from);

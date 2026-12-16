@@ -2,9 +2,10 @@
 export const TOTAL = 75;
 export const MUC = {
   // vung: tốc độ tay tối thiểu (thân/giây) · manh: tốc độ để đập bóng vàng · som/muon: được vung sớm, muộn bao lâu
-  // bay: thời gian bóng bay tới lúc đầu → lúc cuối · rong: bóng lệch xa giữa phần sân tối đa · gio: chỉ cần giơ tay cũng đánh được
-  nho: { ten: 'Bé 4 tuổi', vung: 1.5, manh: 0, som: .8, muon: .55, bay: [1.85, 1.55], rong: .35, gio: true },
-  lon: { ten: 'Bé 6 tuổi', vung: 2.4, manh: 4.2, som: .5, muon: .36, bay: [1.5, 1.1], rong: .75, gio: false }
+  // bay: thời gian bóng bay tới lúc đầu → lúc cuối · rong: bóng lệch xa giữa phần sân tối đa · gio: chỉ cần giơ tay cũng đánh được · huong: hướng vung quyết định hướng bóng
+  de: { ten: 'Dễ', vung: 1.2, manh: 0, som: 1, muon: .7, bay: [2.2, 1.95], rong: .25, gio: true },
+  tb: { ten: 'Trung bình', vung: 1.5, manh: 0, som: .8, muon: .55, bay: [1.85, 1.55], rong: .35, gio: true },
+  kho: { ten: 'Khó', vung: 2.4, manh: 4.2, som: .5, muon: .36, bay: [1.5, 1.1], rong: .75, gio: false, huong: true }
 };
 export const BAY_DI = .95;       // bóng bay sang bên kia
 export const BAY_VANG = 2.15;     // bóng vàng bay bổng, chậm

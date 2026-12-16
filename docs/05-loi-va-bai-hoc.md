@@ -22,3 +22,4 @@ Cột "Xác nhận": **iPad** = đã thấy trên iPad thật; **Máy** = đã k
 | 15 | Khán giả đông dễ làm nặng | Gộp 1 lần vẽ (InstancedMesh), con ít cạnh, nhún bằng GPU: cả nhà thi đấu khoảng 68 nghìn tam giác | Máy, chưa đo iPad |
 | 16 | Bé vung tay hơi sớm hoặc muộn, AI lại trễ | Cho sớm 0,5–0,8 giây, muộn 0,36–0,55 giây; bóng bay tiếp qua người rồi mới tính trượt | Phòng ngừa |
 | 17 | Video, hình xem thử nặng hàng chục MB lọt vào repo | Để trong `xem-thu/`, đã chặn bằng `.gitignore` | Máy |
+| 18 | Giọng đọc của Safari (`speechSynthesis`) làm hình khựng khoảng 0,3 giây mỗi lần đọc | Đọc bằng file ghi sẵn trong `shared/voice/`, phát qua Web Audio, không gọi `speechSynthesis` nữa | Lỗi: iPad. Cách sửa: Máy, chưa đo lại iPad |

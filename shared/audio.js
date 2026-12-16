@@ -1,5 +1,13 @@
 // Âm thanh tự tạo bằng Web Audio, không cần file. Chỉ bật sau lần chạm đầu tiên.
-let ac, master, musicGain, timer, step = 0, nextT = 0, tempo = 0.16, voice = null;
+let ac, master, musicGain, timer, step = 0, nextT = 0, tempo = 0.16, talk = null;
+// Câu đọc ghi sẵn trong shared/voice/ (xem README ở đó). Không dùng speechSynthesis: làm hình khựng ~0,3 giây trên iPad.
+const CAU = {
+  'Một': 'mot', 'Hai': 'hai', 'Ba': 'ba', 'Bắt đầu': 'bat-dau', 'Chạy nào': 'chay-nao',
+  'Nhảy': 'nhay', 'Ngồi': 'ngoi', 'Sang trái': 'sang-trai', 'Sang phải': 'sang-phai', 'Vào giữa': 'vao-giua', 'Tuyệt vời': 'tuyet-voi',
+  'Đập mạnh': 'dap-manh', 'Vung tay nào': 'vung-tay-nao', 'Chờ bóng tới nhé': 'cho-bong-toi',
+  'Mỗi bạn đứng một bên nhé': 'dung-mot-ben', 'Mỗi bạn đứng một bên, đứng xa nhau nhé': 'dung-xa-nhau', 'Con đứng vào giữa nhé': 'dung-giua', 'Đánh thử nào. Bóng tới thì vung tay nhé': 'danh-thu',
+  'Giỏi quá': 'gioi-qua', 'Con giỏi quá': 'con-gioi-qua', 'Hai bạn giỏi quá': 'hai-ban-gioi-qua', 'Giỏi quá. Nghỉ uống nước một chút nhé': 'nghi-uong-nuoc'
+}, clips = {};
 const N = n => 440 * 2 ** ((n - 69) / 12);
 export const audio = {
   muted: false,
@@ -11,7 +19,7 @@ export const audio = {
         master = ac.createGain(); master.gain.value = audio.muted ? 0 : 0.9;
         const c = ac.createDynamicsCompressor(); master.connect(c).connect(ac.destination);
         musicGain = ac.createGain(); musicGain.gain.value = 0.22; musicGain.connect(master);
-        pickVoice(); if (window.speechSynthesis) speechSynthesis.onvoiceschanged = pickVoice;
+        loadClips();
       }
       ac.resume();
     } catch (e) {}
@@ -19,12 +27,19 @@ export const audio = {
   setMuted(m) { audio.muted = m; if (master) master.gain.value = m ? 0 : 0.9; },
   sfx(k) { if (!ac || ac.state !== 'running') return; try { SFX[k]?.(ac.currentTime); } catch (e) {} },
   music(on, fast = 0) { tempo = [0.165, 0.15, 0.138][fast] || 0.165; clearInterval(timer); timer = null; if (on && ac) { nextT = ac.currentTime + 0.08; timer = setInterval(sched, 60); } },
-  say(t) { // đọc tiếng Việt cho bé chưa biết chữ; máy không có giọng Việt thì bỏ qua
-    if (!voice || audio.muted) return;
-    try { const u = new SpeechSynthesisUtterance(t); u.voice = voice; u.lang = 'vi-VN'; u.rate = 1.1; u.pitch = 1.2; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
+  clips,
+  say(t) { // đọc câu ghi sẵn cho bé chưa biết chữ; câu mới cắt câu cũ
+    if (!CAU[t]) { console.warn('Chưa có giọng đọc:', t); return; }
+    const b = clips[CAU[t]]; if (!b || !ac || ac.state !== 'running' || audio.muted) return;
+    try { talk?.stop(); } catch (e) {}
+    const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = b; g.gain.value = 1.15; s.connect(g).connect(master); s.start(); talk = s;
+    const now = ac.currentTime, m = musicGain.gain; m.cancelScheduledValues(now); m.setTargetAtTime(0.09, now, 0.04); m.setTargetAtTime(0.22, now + b.duration, 0.15); // nhạc nhỏ lại khi đọc
   }
 };
-function pickVoice() { try { voice = speechSynthesis.getVoices().find(v => /^vi/i.test(v.lang)) || null; } catch (e) {} }
+function loadClips() {
+  for (const k of Object.values(CAU)) fetch(new URL(`./voice/${k}.wav`, import.meta.url)).then(r => r.ok ? r.arrayBuffer() : Promise.reject(new Error(r.status)))
+    .then(a => new Promise((res, rej) => ac.decodeAudioData(a, res, rej))).then(b => clips[k] = b).catch(e => console.warn('Không tải được giọng', k, e));
+}
 document.addEventListener('visibilitychange', () => { if (!ac) return; document.hidden ? ac.suspend() : ac.resume(); });
 document.addEventListener('pointerdown', () => { if (ac && ac.state !== 'running') ac.resume(); });
 

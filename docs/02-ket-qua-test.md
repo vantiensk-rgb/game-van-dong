@@ -33,3 +33,21 @@
 - Báo cáo chưa ghi loại chướng ngại bị trượt và thời điểm khựng, nên chưa biết trượt do bé hay do nhận dạng.
 - Lượt này do **người lớn** chơi thử, nhìn màn hình iPad nhỏ nên nhiều lúc không rõ → 17/23 **không dùng để chỉnh độ khó** cho các bé.
 - Test thật với 2 bé: chờ có adapter lên TV.
+
+# Kết quả test game 04 – Bóng bàn
+
+## iPad Gen 9, Safari 18.7.5 (16/12/2026, commit `05d4181`)
+| Chỉ số | 1 người, mức `nho` | 2 người |
+|---|---|---|
+| FPS hình (trung bình / thấp nhất) | **59.2 / 51.5** | chưa test |
+| Khựng trên 100 ms | 4 lần: giây 2 (324 ms), 20 (318), 39 (308), 57 (324) | |
+| AI (trung bình / thấp nhất) | **19.8 / 17.0 lần/giây**, 29.1 ms/lần | |
+| AI chạy ở | luồng riêng, GPU | |
+| Chơi | 480 điểm, trúng 26/26, bóng vàng 3 | |
+| Tốc độ vung | trung bình 5.5, lớn nhất 18.9 (thân/giây) | |
+| Lỗi | không | |
+
+- **Lượt 2, tắt tiếng** (cùng ngày, cùng bản): FPS 60.0 / 59.7, khung chậm nhất 27 ms, **không khựng lần nào**, AI 20.0 / 20.0 lần/giây, 480 điểm, 26/26.
+- Kết luận: 4 lần khựng khoảng 0,3 giây ở lượt 1 gần như chắc là do **giọng đọc của Safari** (speechSynthesis). Nút tắt tiếng chỉ hạ âm lượng nhạc và tiếng động về 0, chúng vẫn chạy; riêng giọng đọc mới bị bỏ hẳn.
+- Dòng "Đồ họa" bị trống vì về menu là xóa số đo độ nét.
+- Cả 2 lượt do **người lớn** chơi, đánh giá mức này là "trung bình" → mức `nho` cũ đổi tên thành Trung bình, thêm Dễ và Khó.
