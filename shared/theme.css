@@ -54,7 +54,7 @@ body.doc #turn{display:flex}
 #calib ol{font-size:3.1cqh;line-height:1.5;text-align:left;max-width:66cqh;margin:0;padding-left:4cqh}#calib h2{font-size:6cqh}
 #rep{position:absolute;inset:6cqh 10cqw;z-index:60;background:#fff;border-radius:3cqh;padding:3cqh;display:flex;flex-direction:column;gap:2cqh;box-shadow:0 2cqh 6cqh #0006}
 #rep textarea{flex:1;font:14px/1.4 ui-monospace,monospace;border:2px solid #c9c2ee;border-radius:1.5cqh;padding:10px;-webkit-user-select:text;user-select:text}
-#rep div{display:flex;gap:2cqw;justify-content:center}#rep .btn{font-size:3.6cqh}
+#rep div{display:flex;gap:2cqw;justify-content:center}#rep .btn{font-size:3.6cqh}#rep .gc input{flex:1;min-width:0;font:600 max(16px,2.8cqh) "Be Vietnam Pro",sans-serif;border:2px solid #c9c2ee;border-radius:1.5cqh;padding:0 1.4cqw;-webkit-user-select:text;user-select:text}
 @media (prefers-reduced-motion:reduce){.bar i{animation-duration:4s}}
 #view:has(#menu)~#stats{bottom:auto;top:1cqh}
 #tools small{flex-basis:100%;text-align:center;font:600 max(10px,1.7cqh)/1 "Be Vietnam Pro",sans-serif;color:#2a2257cc}

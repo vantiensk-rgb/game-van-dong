@@ -5,6 +5,7 @@ import { audio } from './audio.js';
 import { stage } from './stage.js';
 import { store } from './store.js';
 import { perf } from './perf.js';
+import { gui } from './gui.js';
 import { COLORS } from './players.js';
 import { GAMES } from '../games/list.js';
 
@@ -14,13 +15,15 @@ stage.init($('#stage')); hand.init($('#stage'));
 cam.prepend(pose.video);
 audio.muted = store.get('tat-tieng', false);
 stats.hidden = !store.get('so-do', true);
-let game = null, opening = false;
+let game = null, opening = false, ketQua = '';
 
 export const app = {
   view, over, gl: $('#gl'), pose, hand, audio, stage, store, perf, fake: FAKE,
   cam(mode) { cam.className = mode === 'small' ? '' : mode; },
   colorOf: null, // game 2 người đặt hàm tô màu khung xương
-  menu, report
+  menu, report,
+  // Game ghi kết quả vào đây khi hết lượt; chờ 3 giây cho pháo hoa xong rồi mới gửi về Google Sheet
+  get lastResult() { return ketQua; }, set lastResult(v) { ketQua = v; const bc = perf.report(v); setTimeout(() => gui.them('luot', bc), 3000); }
 };
 
 // ---- khung xương mờ trên camera ----
@@ -85,6 +88,7 @@ function tools() {
   add(audio.muted ? '🔇 Tiếng: tắt' : '🔊 Tiếng: bật', () => { audio.setMuted(!audio.muted); store.set('tat-tieng', audio.muted); tools(); });
   add(stats.hidden ? '📊 Số đo: ẩn' : '📊 Số đo: hiện', () => { stats.hidden = !stats.hidden; store.set('so-do', !stats.hidden); tools(); });
   add('📋 Lấy kết quả', () => report());
+  if (gui.co) add(gui.bat ? '📤 Tự gửi: bật' : '📤 Tự gửi: tắt', () => { gui.bat = !gui.bat; tools(); });
   const a = document.createElement('a'); a.href = 'games/00-test-camera/'; a.textContent = '📷 Test camera'; t.append(a); const nh = document.createElement('small'); nh.textContent = 'Nhạc: “Carefree”, “Pixelland”, “Flying Kerfuffle” – Kevin MacLeod (incompetech.com), CC BY 4.0'; t.append(nh);
 }
 async function open(it) {
@@ -103,10 +107,12 @@ function calib() {
   over.querySelector('button').onclick = () => over.innerHTML = '';
 }
 function report(extra = app.lastResult || 'Chưa chơi lượt nào') {
-  const d = document.createElement('div'); d.id = 'rep'; d.innerHTML = `<textarea readonly></textarea><div><button class="btn">Sao chép</button><button class="btn alt">Đóng</button></div>`;
+  const d = document.createElement('div'); d.id = 'rep'; d.innerHTML = `<textarea readonly></textarea><div><button class="btn">Sao chép</button><button class="btn alt">Đóng</button></div>${gui.co ? `<div class="gc"><input maxlength="300" placeholder="Ghi chú chỗ cần sửa, ví dụ: tường tới nhanh quá"><button class="btn">Gửi</button></div>` : ''}`;
   const ta = d.querySelector('textarea'), [c, x] = d.querySelectorAll('button'); ta.value = perf.report(extra);
   c.onclick = () => { ta.focus(); ta.select(); (navigator.clipboard?.writeText(ta.value) || Promise.reject()).then(() => c.textContent = 'Đã chép ✓').catch(() => { document.execCommand('copy'); c.textContent = 'Đã chọn chữ'; }); };
   x.onclick = () => d.remove(); over.append(d);
+  const gc = d.querySelector('.gc'); if (!gc) return; const o = gc.querySelector('input'), g2 = gc.querySelector('button');
+  g2.onclick = async () => { const t = o.value.trim(); if (!t) return o.focus(); if (!gui.bat) { g2.textContent = 'Đang tắt gửi'; return; } g2.disabled = true; g2.textContent = 'Đang gửi…'; const ok = await gui.them('ghi-chu', t + '\n(sau lượt: ' + (ketQua.split('\n')[0] || 'chưa chơi') + ')'); o.value = ''; g2.disabled = false; g2.textContent = ok ? 'Đã gửi ✓' : 'Sẽ gửi sau'; };
 }
 
 let lock = null;

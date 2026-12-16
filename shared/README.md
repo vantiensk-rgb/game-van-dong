@@ -12,6 +12,7 @@
 | `stage.js` | Khung 16:9 cho TV full hoặc khung 4:3 |
 | `audio.js`, `voice/`, `music/` | Tiếng động, nhạc nền (file và tự tạo), 42 câu tiếng Việt ghi sẵn |
 | `perf.js` | Đo FPS, đoạn chữ "Lấy kết quả" |
+| `gui.js` | Tự gửi kết quả về Google Sheet, mất mạng thì gửi bù |
 | `store.js` | Lưu cài đặt và điểm cao |
 | `theme.css` | Màu, chữ, nút |
 
