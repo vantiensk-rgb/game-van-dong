@@ -3,11 +3,16 @@
 .pick{width:30cqw;height:46cqh;border-radius:6cqh;background:var(--card);box-shadow:0 1.6cqh 0 #4a37a855,0 2.6cqh 4cqh #0003;font-size:7cqh;transition:transform .2s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqh}
 .pick.hover{transform:scale(1.06)}.pick svg{height:24cqh}
 .back{position:absolute;left:2cqw;top:3cqh;font-size:3.8cqh}
-.ready{justify-content:flex-start;padding-top:4cqh;gap:0}.ready h1{font-size:8cqh}
+.ready{justify-content:flex-start;padding-top:4cqh;gap:0}.ready h1{font-size:min(8cqh,4.7cqw)}
 .slots{position:absolute;bottom:17cqh;left:50%;transform:translateX(-50%);width:77.3cqh;height:58cqh;display:flex;z-index:6;pointer-events:none}
 .slots div{flex:1;display:flex;align-items:flex-end;justify-content:center;padding-bottom:2cqh}.slots div+div{border-left:.7cqh dashed #fff}
 .slots b{font-size:4.2cqh;color:#fff;background:var(--c);padding:1cqh 2.4cqh .5cqh;border-radius:3cqh}
-.ages{position:absolute;bottom:6.5cqh;left:0;right:0;display:flex;gap:2cqw;justify-content:center}.ages button{font-size:3.6cqh;background:var(--c);color:#fff;padding:1.7cqh 3cqh 1.2cqh;border-radius:3cqh}
+.ages{position:absolute;bottom:6.5cqh;left:0;right:0;display:flex;gap:2cqw;justify-content:center}.ages div{display:flex;align-items:center;gap:.6cqh;background:#fffffff0;border:.7cqh solid var(--c);border-radius:4cqh;padding:.7cqh .9cqh}
+.ages b{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:3.6cqh;padding:.5cqh 1.2cqh 0}.ages button{font-size:3.4cqh;padding:1.5cqh 1.8cqh 1cqh;border-radius:3cqh;white-space:nowrap}.ages button.on{background:var(--c);color:#fff}
+.duong{display:flex;gap:1.8cqw}.duong button{width:21.5cqw;height:48cqh;border-radius:5cqh;background:var(--card);border:1cqh solid #fff;box-shadow:0 1.6cqh 0 #4a37a855,0 2.6cqh 4cqh #0003;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s}
+.duong button.on{border-color:var(--sun)}.duong button.hover,.duong button:active{transform:scale(1.06)}
+.duong i{position:relative;flex:1;min-height:0;width:100%;overflow:hidden;background:#8fd8ff}.duong i img,.duong i svg{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}.duong i.xx{background:linear-gradient(#7f6bf0,#ff9ecb)}
+.duong span{font:800 min(5cqh,3cqw)/1 "Baloo 2",sans-serif;padding:2.2cqh 0 1.6cqh;white-space:nowrap}
 .num{font-size:44cqh;animation:pop .9s both}@keyframes pop{0%{transform:scale(.3);opacity:0}30%{transform:scale(1.15);opacity:1}100%{transform:scale(.9);opacity:.2}}
 .hud{position:absolute;inset:0;z-index:5;pointer-events:none}
 .top{position:absolute;top:2.5cqh;left:50%;transform:translateX(-50%);width:34cqw;background:#fffffff0;border-radius:3cqh;padding:1.4cqh 1.6cqw;text-align:center;font-size:min(3.8cqh,2.1cqw);white-space:nowrap}

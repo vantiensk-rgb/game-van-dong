@@ -27,6 +27,7 @@ Mức chắc chắn: **[iPad]** đã đo trên iPad thật, **[Máy]** mới ki�
 - Dùng `Quality` để tự hạ độ nét khi FPS thấp. [Ngừa]
 - Nhân vật mờ: vẽ lượt độ sâu trước rồi mới vẽ màu. [iPad]
 - Vật liệu cần mặt phẳng: `defines.KHONG_CONG`, vì `kit3d.js` mặc định uốn cong mặt đất. [Máy]
+- Game nhiều map: chỉ dựng map đang chọn, đổi map thì `dispose()` nhóm vật cũ. Giữ 2 người dưới khoảng 70 nghìn tam giác, khoảng 33 lần vẽ. [Máy]
 - Đổi game phải `dispose()` hết hình, vật liệu, ảnh. [Ngừa]
 
 **Giao diện**

@@ -2,11 +2,13 @@
 // Chạy từ thư mục gốc dự án:
 //   node --experimental-websocket .claude/skills/new-motion-game/choi-thu.mjs 04-bong-ban 2 20
 //   (mã game, số người, số giây xem sau khi vào trận)
+// Game Chạy: thêm map và mức từng bạn, ví dụ  03-chay-vuot-chuong-ngai 2 75 rung-xanh de,kho
+//   Thêm chữ "the" ở cuối để chụp hình thẻ chọn map vào maps/<map>.webp (dùng 1 người).
 // Hình lưu ở xem-thu/choi-thu/. Không đo được độ mượt của iPad.
 import http from 'node:http'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { spawn } from 'node:child_process';
-const [game = '04-bong-ban', nguoi = '2', giay = '20'] = process.argv.slice(2), ROOT = process.cwd(), OUT = path.join(ROOT, 'xem-thu/choi-thu'), CHROME = process.env.CHROME || 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe';
+const [game = '04-bong-ban', nguoi = '2', giay = '20', map = '', mucs = '', the = ''] = process.argv.slice(2), ROOT = process.cwd(), OUT = path.join(ROOT, 'xem-thu/choi-thu'), CHROME = process.env.CHROME || 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe';
 fs.mkdirSync(OUT, { recursive: true }); const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'choithu-')), wait = ms => new Promise(r => setTimeout(r, ms)); let loi = 0;
-const T = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.wav': 'audio/wav', '.png': 'image/png' };
+const T = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.wav': 'audio/wav', '.png': 'image/png', '.webp': 'image/webp', '.aac': 'audio/aac' };
 const srv = http.createServer((q, s) => fs.readFile(path.join(ROOT, decodeURIComponent(q.url.split('?')[0])), (e, d) => { s.writeHead(e ? 404 : 200, { 'content-type': T[path.extname(q.url.split('?')[0])] || 'text/plain', 'cache-control': 'no-store' }); s.end(e ? '' : d); })).listen(8123, '127.0.0.1');
 const ch = spawn(CHROME, ['--headless=new', '--remote-debugging-port=9333', '--user-data-dir=' + prof, '--no-first-run', '--mute-audio', '--autoplay-policy=no-user-gesture-required', '--window-size=1280,720', 'about:blank'], { stdio: 'ignore' });
 let pg; for (let i = 0; i < 60 && !pg; i++) { await wait(250); try { pg = (await (await fetch('http://127.0.0.1:9333/json')).json()).find(x => x.type === 'page'); } catch {} }
@@ -19,12 +21,20 @@ const state = () => ev('window.__game?.debug?.state');
 try {
   await cmd('Runtime.enable'); await cmd('Page.enable'); await cmd('Emulation.setDeviceMetricsOverride', { width: 1280, height: 720, deviceScaleFactor: 1.5, mobile: false });
   await cmd('Page.navigate', { url: 'http://127.0.0.1:8123/index.html?gialap' }); await wait(2500); await ev(`document.querySelector('#go').click()`); await wait(1000); await chup('0-menu');
-  await ev(`document.querySelector('[data-game="${game}"]').click()`); await wait(3500); await chup('1-chon'); await ev(`document.querySelector('[data-n="${nguoi}"]').click()`); await wait(700); await chup('2-xep-cho');
+  await ev(`document.querySelector('[data-game="${game}"]').click()`); await wait(3500); await chup('1-chon'); await ev(`document.querySelector('[data-n="${nguoi}"]').click()`); await wait(700);
+  if (await state() === 'map') { await chup('1b-chon-map'); await ev(`document.querySelector('.duong [data-m="${map}"]').click()`); await wait(300); for (const [i, k] of (mucs ? mucs.split(',') : []).entries()) await ev(`document.querySelector('.ages [data-i="${i}"][data-k="${k}"]')?.click()`); }
+  await wait(400); await chup('2-xep-cho');
   // người giả vung tay đều đặn; game khác thì thêm động tác ở đây (fake[i].jumpAt, squat, dx, hand)
   await ev(`(async()=>{const {fake}=await import('/shared/pose.js');setInterval(()=>{const d=__game.debug,b=d.ball;if(!b||b.ph!=='in'||b.danh)return;if(d.T>b.t0+b.T-.16){b.danh=1;if(Math.random()>.12)fake[b.i].swingAt=performance.now();}},10)})()`);
+  // game Chạy: né, nhảy, ngồi đúng lúc (chừa khoảng 0,1 giây cho người giả phản ứng)
+  await ev(`(async()=>{const {fake}=await import('/shared/pose.js');if(!__game.debug.level)return;setInterval(()=>{const d=__game.debug;if(d.state!=='play')return;for(const R of d.runs){const f=fake[R.i],a=R.obs.filter(o=>!o.done&&['drum','hurdle','bar'].includes(o.type)&&o.t>d.t-.1),o=a[0];f.squat=o&&o.type==='bar'&&o.t-d.t<.4?1:0;if(o&&o.type==='hurdle'&&o.t-d.t<.35&&!o.bot){o.bot=1;f.jumpAt=performance.now();}const x=R.obs.find(q=>!q.done&&q.type==='coin'&&q.t>d.t);const tr=a.filter(q=>q.type==='drum'&&q.t-d.t<1);let l=tr.length?[0,-1,1].find(v=>!tr.some(q=>q.t===tr[0].t&&q.lane===v)):x?x.lane:0;if(o&&o.type==='drum'&&tr.length&&x&&!tr.some(q=>q.lane===x.lane))l=x.lane;f.dx=l*.8;}},15)})()`);
   for (let i = 0; i < 150 && await state() !== 'play'; i++) await wait(400);
   if (await state() !== 'play') { loi++; console.log('LỖI không vào được trận, đang ở:', await state()); }
+  if (the) { // hình thẻ: cảnh chơi 1 người, ẩn bảng điểm
+    await wait(6600); await ev(`(()=>{document.querySelector('#view').style.visibility='hidden';document.querySelector('#stats').style.display='none';document.querySelector('#cam').style.display='none'})()`); await wait(150);
+    const a = (await cmd('Page.captureScreenshot', { format: 'webp', quality: 82, clip: { x: 340, y: 90, width: 600, height: 570, scale: .6 } })).result.data; fs.writeFileSync(path.join(ROOT, 'games', game, 'maps', map + '.webp'), Buffer.from(a, 'base64')); console.log('đã chụp thẻ', map); throw 0;
+  }
   for (let i = 1; i <= 3; i++) { await wait(+giay * 1000 / 3); await chup('3-choi-' + i); }
   console.log(await ev(`(()=>{const d=__game.debug;return 'trạng thái '+d.state+', lần vẽ '+d.calls+', tam giác '+d.tris})()`)); await ev(`__game.debug.skip(74.6)`); await wait(9000); await chup('4-ket-qua');
   console.log(await ev(`import('/shared/app.js').then(m=>m.app.lastResult)`)); console.log(loi ? `CÓ ${loi} LỖI` : 'KHÔNG LỖI', '· hình ở xem-thu/choi-thu/');
-} finally { ws.close(); ch.kill(); srv.close(); await wait(600); try { fs.rmSync(prof, { recursive: true, force: true }); } catch {} process.exit(loi ? 1 : 0); }
+} catch (e) { if (e !== 0) { loi++; console.log('LỖI', e); } } finally { ws.close(); ch.kill(); srv.close(); await wait(600); try { fs.rmSync(prof, { recursive: true, force: true }); } catch {} process.exit(loi ? 1 : 0); }

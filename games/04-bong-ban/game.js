@@ -73,7 +73,7 @@ export async function mount(app) {
     $('#bk').onclick = app.menu; view.querySelectorAll('.pick').forEach(b => b.onclick = () => { n = +b.dataset.n; store.set('04-nguoi', n); ready(); });
   }
   function ready() {
-    state = 'ready'; over.innerHTML = ''; hand.enabled = false; pose.setPlayers(n); P = new Players(n, ages); newRuns(); t = 0; app.cam(pose.cameraOn ? 'big' : 'hide'); audio.music(true, 0);
+    state = 'ready'; over.innerHTML = ''; hand.enabled = false; pose.setPlayers(n); P = new Players(n); newRuns(); t = 0; app.cam(pose.cameraOn ? 'big' : 'hide'); audio.music(true, 0);
     const dr = () => {
       view.innerHTML = `<div class="bb scr col ready"><button class="btn alt back" id="bk">← Menu</button><h1 class="title">${n === 2 ? 'Mỗi bạn đứng một bên nhé' : 'Đứng vào giữa nhé'}</h1>
         <div class="slots">${runs.map((_, i) => `<div style="--c:${COLORS[i]}"><b class="f" id="s${i}">Đang chờ…</b></div>`).join('')}</div>

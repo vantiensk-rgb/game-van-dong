@@ -1,10 +1,7 @@
 // Gán P1/P2 theo vị trí đứng và nhận động tác: đổi làn, nhảy, ngồi.
 // Mọi ngưỡng tính theo chiều dài thân (vai→hông) nên bé cao thấp, đứng xa gần đều dùng được.
 export const COLORS = ['#2ec4ff', '#ff8a2b'];
-export const LEVELS = {
-  nho: { ten: 'Bé 4 tuổi', jump: 0.13, duck: 0.30, side: 0.36, grace: 0.32 },
-  lon: { ten: 'Bé 6 tuổi', jump: 0.17, duck: 0.38, side: 0.42, grace: 0.18 }
-};
+const MAC_DINH = { jump: 0.17, duck: 0.38, side: 0.42, grace: 0.18 }; // game truyền ngưỡng riêng theo mức chơi (xem MUC ở game 03)
 const mid = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
 export function measure(p, aspect) {
   const s = mid(p[5], p[6]), h = mid(p[11], p[12]);
@@ -13,8 +10,8 @@ export function measure(p, aspect) {
 }
 
 class Player {
-  constructor(i, level) { this.i = i; this.setLevel(level); this.pose = null; this.lastSeen = -1e9; this.m = null; this.reset(); }
-  setLevel(k) { this.level = LEVELS[k] ? k : 'lon'; this.cfg = LEVELS[this.level]; }
+  constructor(i, cfg) { this.i = i; this.setLevel(cfg); this.pose = null; this.lastSeen = -1e9; this.m = null; this.reset(); }
+  setLevel(cfg) { this.cfg = { ...MAC_DINH, ...cfg }; }
   reset() { this.base = null; this.lane = 0; this.duck = false; this.jumpAt = -1e9; this.duckAt = -1e9; this.armed = true; this.oddSince = 0; this.samples = []; this.jumps = 0; this.ducks = 0; }
   seen(now, ms = 900) { return now - this.lastSeen < ms; }
   get tooClose() { return !!this.m && (this.m.torso > 0.42 || this.m.sy < 0.1); }
@@ -56,7 +53,7 @@ class Player {
 }
 
 export class Players {
-  constructor(n, levels) { this.list = Array.from({ length: n }, (_, i) => new Player(i, levels[i])); }
+  constructor(n, cfgs = []) { this.list = Array.from({ length: n }, (_, i) => new Player(i, cfgs[i])); }
   update(poses, aspect, now) {
     const L = this.list, ps = poses.map(p => ({ p, m: measure(p, aspect) })).filter(q => q.m.ok);
     if (!ps.length) return;

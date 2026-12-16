@@ -26,23 +26,10 @@ export function animal(k, mat) {
 }
 
 export const LANE = 1.5;
-const stripes = (len, r, a, b, n) => Array.from({ length: n }, (_, i) => [Cy(r, r, len / n, 12), i % 2 ? a : b, [-len / 2 + len / n * (i + .5), 0, 0], [0, 0, X]]);
-export function shapes() {
-  const W = LANE * 3, lift = (ps, y) => ps.map(p => [p[0], p[1], [p[2][0], p[2][1] + y, p[2][2]], p[3], p[4]]);
-  const star = new THREE.OctahedronGeometry(.11);
-  const checker = []; for (let i = 0; i < 12; i++) for (let j = 0; j < 2; j++) checker.push([Bx(W / 12 + .03, .26, .24), (i + j) % 2 ? 0x2a2257 : 0xffffff, [-W / 2 - .17 + (W + .34) / 12 * (i + .5), 3.34 + j * .76, 0]]);
-  return {
-    coin: merge([[Cy(.34, .34, .1, 20), 0xffc21f, [0, 0, 0], [X, 0, 0]], [Cy(.24, .24, .13, 16), 0xffe680, [0, 0, 0], [X, 0, 0]]]),
-    heart: merge([[S(.22), 0xff3d6e, [-.16, .1, 0]], [S(.22), 0xff3d6e, [.16, .1, 0]], [Co(.35, .5, 14), 0xff3d6e, [0, -.2, 0], [Math.PI, 0, 0], [1, 1, .62]]]),
-    drum: merge([[Cy(.56, .56, .4, 18), 0xff4d6d, [0, .2, 0]], [Cy(.57, .57, .36, 18), 0xffffff, [0, .57, 0]], [Cy(.56, .56, .4, 18), 0xff4d6d, [0, .95, 0]], [S(.5, 16, 8), 0xffffff, [0, 1.13, 0], [0, 0, 0], [1, .42, 1]]]),
-    hurdle: merge([...lift(stripes(W, .13, 0xff4d6d, 0xffffff, 9), .58), ...[-1, 1].flatMap(s => [[Cy(.12, .16, .72, 10), 0x7f6bf0, [s * W / 2, .34, 0]], [S(.2), 0xffd23f, [s * W / 2, .76, 0]]])]),
-    bar: merge([...lift(stripes(W, .2, 0xffc21f, 0xff8a2b, 9), 1.52), ...[-1, 1].flatMap(s => [[Cy(.13, .18, 1.7, 10), 0x37bd78, [s * W / 2, .85, 0]], [S(.28), 0xffc21f, [s * W / 2, 1.76, 0]]]),
-      ...[-1.4, -.7, 0, .7, 1.4].map(x => [Co(.15, .26, 8), 0xff4d6d, [x, 1.22, 0], [Math.PI, 0, 0]])]),
-    gate: merge([...checker, [Bx(W + .34, .52, .3), 0xffd23f, [0, 3.72, 0]], ...[-1, 1].flatMap(s => [[Cy(.17, .17, 4.2, 12), 0xffffff, [s * (W / 2 + .2), 2, 0]], [S(.32), 0xff4d6d, [s * (W / 2 + .2), 4.3, 0]]])]),
-    trunk: merge([[Cy(.16, .24, 1.2, 8), 0xa8683c, [0, .6, 0]]]),
-    crown: merge([[S(.95, 12, 9), 0xffffff, [0, 1.9, 0]], [S(.62, 10, 8), 0xf2f2f2, [.62, 1.55, .2]], [S(.58, 10, 8), 0xe8e8e8, [-.6, 1.6, -.1]], [S(.5, 10, 8), 0xffffff, [.1, 2.6, 0]]]),
-    hill: merge([[S(1, 22, 12), 0xffffff]]),
-    cloud: merge([[S(1, 10, 8), 0xffffff], [S(.75, 10, 8), 0xffffff, [1, -.15, 0]], [S(.7, 10, 8), 0xffffff, [-1, -.2, 0]], [S(.5, 8, 6), 0xffffff, [1.7, -.35, 0]]]),
-    star
-  };
-}
+// Đồ dùng chung cho mọi map. Chướng ngại và cảnh của từng map nằm trong maps/
+export const shapes = () => ({
+  coin: merge([[Cy(.34, .34, .1, 20), 0xffc21f, [0, 0, 0], [X, 0, 0]], [Cy(.24, .24, .13, 16), 0xffe680, [0, 0, 0], [X, 0, 0]]]),
+  heart: merge([[S(.22), 0xff3d6e, [-.16, .1, 0]], [S(.22), 0xff3d6e, [.16, .1, 0]], [Co(.35, .5, 14), 0xff3d6e, [0, -.2, 0], [Math.PI, 0, 0], [1, 1, .62]]]),
+  cloud: merge([[S(1, 10, 8), 0xffffff], [S(.75, 10, 8), 0xffffff, [1, -.15, 0]], [S(.7, 10, 8), 0xffffff, [-1, -.2, 0]], [S(.5, 8, 6), 0xffffff, [1.7, -.35, 0]]]),
+  star: new THREE.OctahedronGeometry(.11)
+});
