@@ -28,4 +28,6 @@ Số đo gốc lưu ở `docs/02-ket-qua-test.md`: 1 người khoảng 20 ms/l�
 ## Sau khi đọc
 - Báo kết quả bằng bảng, nêu lỗi phát hiện và cách sửa đề xuất.
 - Thêm số liệu mới vào `docs/02-ket-qua-test.md`.
+- Có khựng thì làm theo mục "Cách tìm chỗ khựng" trong `.claude/skills/new-motion-game/hieu-suat.md`.
+- Rút ra lỗi hoặc cách tối ưu mới thì lưu vào `hieu-suat.md` và `docs/05-loi-va-bai-hoc.md`.
 - Chờ người dùng "duyệt" rồi mới sửa.

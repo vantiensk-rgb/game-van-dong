@@ -5,7 +5,7 @@ description: Quy trình tạo một game vận động mới (camera + nhận d�
 
 # Tạo game vận động mới
 
-Đọc `CLAUDE.md`, `docs/03-lo-trinh-game.md` và `docs/05-loi-va-bai-hoc.md` trước.
+Đọc `CLAUDE.md`, `docs/03-lo-trinh-game.md`, `docs/05-loi-va-bai-hoc.md` và **`hieu-suat.md`** (cùng thư mục skill này: quy tắc chạy mượt trên iPad, cách tìm chỗ khựng) trước.
 
 ## 1. Đề xuất (chưa viết code)
 Trình bày bằng tiếng Việt, dạng bảng/gạch đầu dòng:
@@ -35,6 +35,16 @@ Kết thúc bằng: **"Bạn nói 'duyệt' thì mình làm."** Không viết co
 - Mở `index.html?gialap` để chơi bằng người giả (mũi tên = P1, WASD = P2), không cần camera.
 - Không kiểm được AI thật khi không có mạng tới CDN: nói rõ với người dùng.
 
+- Chạy nhanh cả luồng và chụp hình: `node --experimental-websocket .claude/skills/new-motion-game/choi-thu.mjs <mã-game> <số người> <số giây>`. Game mới cần có `debug` (`state`, `calls`, `tris`, `skip`) như game 04.
+- Cần câu đọc mới: `node .claude/skills/new-motion-game/tao-giong.mjs <ten-file> "Câu!"`, gửi người dùng nghe trước khi đưa lên.
+- Không khẳng định "mượt" khi mới chạy trên máy tính.
+
 ## 4. Deploy và nhờ test
 - Theo skill `deploy-pages`.
 - Theo skill `ipad-test` để hướng dẫn test và đọc kết quả.
+
+## 5. Lưu bài học (bắt buộc)
+Sau mỗi lần sửa lỗi hoặc đo được cách chạy nhanh hơn, không đợi người dùng nhắc:
+- Thêm quy tắc vào `hieu-suat.md` kèm mức chắc chắn và số đo.
+- Thêm một dòng vào `docs/05-loi-va-bai-hoc.md`, số đo vào `docs/02-ket-qua-test.md`.
+- Báo người dùng đã lưu gì.

@@ -1,0 +1,40 @@
+# Hiệu suất và lỗi hay gặp trên iPad Gen 9
+
+Đọc trước khi viết hoặc sửa game. Danh sách lỗi đầy đủ theo thời gian: `docs/05-loi-va-bai-hoc.md`. Số đo: `docs/02-ket-qua-test.md`.
+Mức chắc chắn: **[iPad]** đã đo trên iPad thật, **[Máy]** mới kiểm trên máy tính, **[Ngừa]** làm trước để tránh.
+
+## Mốc đã đạt (1 người, Bóng bàn)
+60 FPS, khung chậm nhất 27 ms, AI 20 lần/giây (29 ms/lần), nét 1600×900, cảnh khoảng 57 nghìn tam giác và 40 lần vẽ. Bản 2 người của cảnh này khoảng 69 nghìn tam giác, 63 lần vẽ, **chưa đo trên iPad**.
+
+## Quy tắc
+**Âm thanh**
+- Không dùng `speechSynthesis`: mỗi lần đọc làm hình khựng khoảng 0,3 giây. [iPad]
+- Câu đọc là file WAV trong `shared/voice/`, phát qua Web Audio bằng `audio.say('câu')`. Câu mới: tạo file bằng `tao-giong.mjs`, thêm 1 dòng vào `CAU` trong `shared/audio.js`. [iPad]
+
+**Vòng lặp và AI**
+- Vòng vẽ tách khỏi AI. AI chạy ở worker, tối đa khoảng 20 lần/giây. [iPad]
+- AI trễ, nên luật chơi phải cho sớm/muộn. Bóng bàn mức Khó: sớm 0,5 giây, muộn 0,36 giây; người lớn trúng 26/29. [iPad]
+- Đo động tác theo "thân người" (vai tới hông), không theo điểm ảnh, để bé cao thấp, xa gần dùng chung ngưỡng.
+
+**Vẽ 3D**
+- Vật giống nhau (khán giả, cây, xu, hạt): `Batch` hoặc `InstancedMesh`, một lần vẽ cho cả nhóm. [iPad]
+- Vật đứng yên (sân, khán đài): gộp bằng `merge()` thành một hình. [iPad]
+- Chuyển động lặp của đám đông: tính trong shader (`onBeforeCompile` + biến thời gian), không cập nhật từng con mỗi khung. [iPad]
+- Vật ở xa dùng khối ít cạnh. Không dùng bóng đổ thật, dùng vệt tối mờ dưới chân. [iPad]
+- Dùng `Quality` để tự hạ độ nét khi FPS thấp. [Ngừa]
+- Nhân vật mờ: vẽ lượt độ sâu trước rồi mới vẽ màu. [iPad]
+- Vật liệu cần mặt phẳng: `defines.KHONG_CONG`, vì `kit3d.js` mặc định uốn cong mặt đất. [Máy]
+- Đổi game phải `dispose()` hết hình, vật liệu, ảnh. [Ngừa]
+
+**Giao diện**
+- Chỉ sửa chữ trên màn hình khi giá trị đổi, không sửa mỗi khung.
+- CSS của mỗi game nằm trong một lớp riêng (ví dụ `.bb`), vì các game chung một trang.
+
+## Cách tìm chỗ khựng
+1. Xem dòng "Khựng trên 100 ms" trong báo cáo: có những giây nào, cách đều không.
+2. Đối chiếu các giây đó với sự kiện trong code (đọc tiếng, đổi màn, vật mới xuất hiện).
+3. Chơi lại và **chỉ đổi một thứ**, so hai báo cáo. Ví dụ: tắt tiếng mà hết khựng → lỗi ở giọng đọc.
+4. Chưa có số so sánh thì ghi "nghi", không ghi "nguyên nhân là".
+
+## Khi có bài học mới
+Thêm vào mục phù hợp ở trên kèm mức chắc chắn và số đo, đồng thời thêm một dòng vào `docs/05-loi-va-bai-hoc.md`. Quy tắc cũ bị số đo mới bác bỏ thì sửa hoặc xóa.

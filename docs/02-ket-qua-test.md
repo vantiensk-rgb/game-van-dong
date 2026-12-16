@@ -51,3 +51,4 @@
 - Kết luận: 4 lần khựng khoảng 0,3 giây ở lượt 1 gần như chắc là do **giọng đọc của Safari** (speechSynthesis). Nút tắt tiếng chỉ hạ âm lượng nhạc và tiếng động về 0, chúng vẫn chạy; riêng giọng đọc mới bị bỏ hẳn.
 - Dòng "Đồ họa" bị trống vì về menu là xóa số đo độ nét.
 - Cả 2 lượt do **người lớn** chơi, đánh giá mức này là "trung bình" → mức `nho` cũ đổi tên thành Trung bình, thêm Dễ và Khó.
+- **Lượt 3, bật tiếng, giọng ghi sẵn** (16/12/2026, commit `401d4e6`, người lớn, mức Khó): FPS 60.0 / 59.9, khung chậm nhất 27 ms, **không khựng**, AI 20.1 / 20.0 lần/giây, nét 1600×900. 430 điểm, trúng 26/29, liên tiếp 15, bóng vàng 2; trượt 3 quả đều do vung sớm. → Đã sửa xong lỗi khựng.
