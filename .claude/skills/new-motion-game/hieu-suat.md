@@ -30,7 +30,8 @@ Mức chắc chắn: **[iPad]** đã đo trên iPad thật, **[Máy]** mới ki�
 - Đổi game phải `dispose()` hết hình, vật liệu, ảnh. [Ngừa]
 
 **Giao diện**
-- Icon động trên menu: chụp sẵn 24 hình 3D vào một ảnh WebP (khoảng 0,5 MB), phát bằng CSS `transform`, không chạy Three.js ở menu. Tạo bằng `tao-icon.mjs`. [Máy]
+- Icon động trên menu: chụp sẵn 24 hình 3D vào một ảnh WebP (khoảng 0,5 MB), vẽ từng hình ra `<canvas>` 15 lần/giây, không chạy Three.js ở menu. Tạo bằng `tao-icon.mjs`. [Máy]
+- Không để chiều cao phần tử chỉ dựa vào `aspect-ratio` khi con của nó cao theo `%`: Safari iPad lấy chiều cao theo nội dung, làm hình lệch. Đặt chiều cao rõ ràng hoặc dùng `<canvas>` với `object-fit: cover`. Chrome không bị nên thử trên máy tính không thấy. [iPad: lỗi]
 - Chỉ sửa chữ trên màn hình khi giá trị đổi, không sửa mỗi khung.
 - CSS của mỗi game nằm trong một lớp riêng (ví dụ `.bb`), vì các game chung một trang.
 
@@ -39,6 +40,9 @@ Mức chắc chắn: **[iPad]** đã đo trên iPad thật, **[Máy]** mới ki�
 2. Đối chiếu các giây đó với sự kiện trong code (đọc tiếng, đổi màn, vật mới xuất hiện).
 3. Chơi lại và **chỉ đổi một thứ**, so hai báo cáo. Ví dụ: tắt tiếng mà hết khựng → lỗi ở giọng đọc.
 4. Chưa có số so sánh thì ghi "nghi", không ghi "nguyên nhân là".
+
+## Lỗi chỉ có trên Safari
+Máy tính chạy Chrome nên không thấy. Xin video của người dùng, đoán nguyên nhân, rồi **cố tình tạo lại lỗi trên Chrome** (ép CSS sai giống Safari) để so với video trước khi sửa. Video iPhone chuẩn HEVC: Windows không đọc được, mở bằng thẻ `<video>` trong Chrome rồi chụp ra canvas.
 
 ## Khi có bài học mới
 Thêm vào mục phù hợp ở trên kèm mức chắc chắn và số đo, đồng thời thêm một dòng vào `docs/05-loi-va-bai-hoc.md`. Quy tắc cũ bị số đo mới bác bỏ thì sửa hoặc xóa.

@@ -65,14 +65,17 @@ function menu() {
   for (const it of GAMES) {
     const b = document.createElement('button'); b.className = 'card'; b.dataset.game = it.id;
     b.innerHTML = `<div class="hinh"><svg viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${it.hinh}</svg></div><span class="f">${it.ten}</span>${it.path ? '' : '<em>Sắp có</em>'}`;
-    if (it.anh) { // icon động: 24 hình trong 1 ảnh, chỉ dời ảnh bằng CSS nên nhẹ
-      const im = new Image(); im.alt = ''; im.src = new URL(it.anh, new URL('../games/list.js', import.meta.url)).href;
-      im.decode().then(() => { const d = document.createElement('div'); d.className = 'ani'; d.append(document.createElement('i')); d.firstChild.append(im); b.querySelector('.hinh').append(d); }).catch(() => {});
-    }
+    if (it.anh) iconDong(b.querySelector('.hinh'), new URL(it.anh, new URL('../games/list.js', import.meta.url)).href);
     if (it.path) { b.dataset.hand = ''; b.onclick = () => open(it); } else b.disabled = true;
     $('#cards').append(b);
   }
   tools();
+}
+// Icon động: 24 hình 400×476 xếp lưới 6×4 trong 1 ảnh. Vẽ ra canvas từng hình, không dời ảnh bằng CSS (Safari tính sai chiều cao, hình bị chia đôi)
+function iconDong(cha, src) {
+  const im = new Image(), c = document.createElement('canvas'), W = 400, H = 476; c.className = 'ani'; c.width = W; c.height = H; let cu = -1;
+  const ve = now => { if (!c.isConnected) return; const k = Math.floor(now / (1600 / 24)) % 24; if (k !== cu) { cu = k; c.getContext('2d').drawImage(im, (k % 6) * W, (k / 6 | 0) * H, W, H, 0, 0, W, H); } requestAnimationFrame(ve); };
+  im.onload = () => { if (!cha.isConnected) return; cha.append(c); requestAnimationFrame(ve); }; im.src = src; // chưa tải được thì vẫn còn hình tĩnh
 }
 function tools() {
   const t = $('#tools'); if (!t) return; t.innerHTML = '';
