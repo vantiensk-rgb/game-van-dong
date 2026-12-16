@@ -1,5 +1,5 @@
 // Âm thanh tự tạo bằng Web Audio, không cần file. Chỉ bật sau lần chạm đầu tiên.
-let ac, master, musicGain, timer, step = 0, nextT = 0, tempo = 0.16, talk = null;
+let ac, master, musicGain, timer, step = 0, nextT = 0, tempo = 0.16, talk = [];
 // Câu đọc ghi sẵn trong shared/voice/ (xem README ở đó). Không dùng speechSynthesis: làm hình khựng ~0,3 giây trên iPad.
 const CAU = {
   'Một': 'mot', 'Hai': 'hai', 'Ba': 'ba', 'Bắt đầu': 'bat-dau', 'Chạy nào': 'chay-nao',
@@ -9,7 +9,8 @@ const CAU = {
   'Giỏi quá': 'gioi-qua', 'Con giỏi quá': 'con-gioi-qua', 'Hai bạn giỏi quá': 'hai-ban-gioi-qua', 'Giỏi quá. Nghỉ uống nước một chút nhé': 'nghi-uong-nuoc',
   'Đứng thẳng': 'dang-dung-thang', 'Dang hai tay ra': 'dang-ngang', 'Giơ hai tay lên': 'dang-y', 'Giơ một tay lên': 'dang-mot', 'Làm ngôi sao': 'dang-sao', 'Ngồi xuống': 'dang-xom', 'Chống hông': 'dang-hong', 'Một tay lên, một tay ngang': 'dang-l',
   'Đứng một chân': 'dang-chan', 'Gồng tay lên': 'dang-luc', 'Đá chân sang bên': 'dang-da', 'Ngồi xuống, giơ tay lên': 'dang-xom-tay', 'Tạo dáng giống bức tường nhé': 'tao-dang', 'Nghỉ một chút, lắc tay nào': 'nghi-chut', 'Tường vàng, nhân đôi điểm': 'tuong-vang',
-  'Bạn Xanh thắng rồi': 'xanh-thang', 'Bạn Cam thắng rồi': 'cam-thang', 'Hòa rồi, hai bạn giỏi quá': 'hoa-roi', 'Lùi lại để thấy cả chân nhé': 'lui-thay-chan', 'Gần đúng rồi': 'gan-dung'
+  'Bạn Xanh thắng rồi': 'xanh-thang', 'Bạn Cam thắng rồi': 'cam-thang', 'Hòa rồi, hai bạn giỏi quá': 'hoa-roi', 'Lùi lại để thấy cả chân nhé': 'lui-thay-chan', 'Gần đúng rồi': 'gan-dung',
+  'Con chọn chủ đề nhé': 'chon-chu-de', 'Con chọn cách chơi nhé': 'chon-cach-choi', 'Nghe và chọn từ đúng nhé': 'nghe-chon-tu', 'Nghe và xếp chữ nhé': 'nghe-xep-chu', 'Thử lại nhé': 'thu-lai', 'Nhảy nào': 'nhay-nao', 'Con được học nhóm từ mới rồi': 'mo-nhom-moi'
 }, clips = {};
 // Nhạc nền từ file (xem shared/music/README.md). lap: độ dài đoạn lặp, to: âm lượng
 const BAI = { menu: { lap: 59.99973, to: 1.2 }, chay: { lap: 50.08649, to: 2 }, tuong: { lap: 53.33333, to: 1.55 } }, DEM = 0.25;
@@ -42,11 +43,18 @@ export const audio = {
   toiPhach(bpm) { if (!cur || !ac || ac.state !== 'running') return 0; const b = 60 / bpm, p = cur.pos + (ac.currentTime - cur.t) * cur.rate; return (b - p % b) % b / cur.rate; },
   clips,
   say(t) { // đọc câu ghi sẵn cho bé chưa biết chữ; câu mới cắt câu cũ
-    if (!CAU[t]) { console.warn('Chưa có giọng đọc:', t); return; }
-    const b = clips[CAU[t]]; if (!b || !ac || ac.state !== 'running' || audio.muted) return;
-    try { talk?.stop(); } catch (e) {}
-    const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = b; g.gain.value = 1.15; s.connect(g).connect(master); s.start(); talk = s;
-    const now = ac.currentTime, m = musicGain.gain; m.cancelScheduledValues(now); m.setTargetAtTime(0.09, now, 0.04); m.setTargetAtTime(0.22, now + b.duration, 0.15); // nhạc nhỏ lại khi đọc
+    if (!CAU[t]) { console.warn('Chưa có giọng đọc:', t); return; } audio.doc([t]);
+  },
+  // Đọc nối nhiều câu hoặc từ đã nạp bằng nap(). Trả về tổng số giây
+  doc(ds, nghi = .12) {
+    const bs = ds.map(t => clips[CAU[t] || t]).filter(Boolean); if (!bs.length || !ac || ac.state !== 'running' || audio.muted) return ds.length * .8;
+    for (const s of talk) try { s.stop(); } catch (e) {} talk = []; const now = ac.currentTime; let t = now + .01;
+    for (const b of bs) { const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = b; g.gain.value = 1.15; s.connect(g).connect(master); s.start(t); talk.push(s); t += b.duration + nghi; }
+    const m = musicGain.gain; m.cancelScheduledValues(now); m.setTargetAtTime(0.09, now, 0.04); m.setTargetAtTime(0.22, t - nghi, 0.15); return t - nghi - now; // nhạc nhỏ lại khi đọc
+  },
+  // Nạp giọng riêng của một game. Nạp rồi thì thôi
+  nap(ten, url) { return !ac || clips[ten] ? Promise.resolve() : taiTieng(url).then(b => { clips[ten] = b; }).catch(e => console.warn('Không tải được giọng', ten, e)); },
+  bo(ten) { delete clips[ten];
   }
 };
 function playFile() {
@@ -60,6 +68,7 @@ function playFile() {
   const s = ac.createBufferSource(), g = ac.createGain(), pos = b.pos || 0; s.buffer = b.buf; s.loop = true; s.loopStart = DEM; s.loopEnd = DEM + b.lap; s.playbackRate.value = want.rate;
   g.gain.setValueAtTime(0, ac.currentTime); g.gain.linearRampToValueAtTime(b.to, ac.currentTime + 0.3); s.connect(g).connect(musicGain); s.start(0, DEM + pos); cur = { bai: want.bai, s, g, t: ac.currentTime, pos, rate: want.rate };
 }
+const taiTieng = u => fetch(u).then(r => r.ok ? r.arrayBuffer() : Promise.reject(new Error(r.status))).then(a => new Promise((res, rej) => ac.decodeAudioData(a, res, rej)));
 function loadClips() {
   for (const k in BAI) fetch(new URL(`./music/${k}.aac`, import.meta.url)).then(r => r.ok ? r.arrayBuffer() : Promise.reject(new Error(r.status)))
     .then(a => new Promise((res, rej) => ac.decodeAudioData(a, res, rej))).then(b => { BAI[k].buf = b; playFile(); })

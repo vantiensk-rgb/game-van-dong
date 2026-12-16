@@ -11,6 +11,7 @@ Chạy cầu vồng, map Biển khơi, 1 người: 60 FPS, khung chậm nhất 3
 **Âm thanh**
 - Không dùng `speechSynthesis`: mỗi lần đọc làm hình khựng khoảng 0,3 giây. [iPad]
 - Câu đọc là file WAV trong `shared/voice/`, phát qua Web Audio bằng `audio.say('câu')`. Câu mới: tạo file bằng `tao-giong.mjs`, thêm 1 dòng vào `CAU` trong `shared/audio.js`. [iPad]
+- Giọng riêng của game có nhiều từ: để trong thư mục game, nạp bằng `audio.nap()` khi chọn chủ đề, thoát game thì `audio.bo()`. Không dồn vào `CAU` vì mọi game sẽ phải tải. [Máy]
 - Nhạc nền là file AAC trong `shared/music/`, mono, khoảng 1 phút, lặp đúng số nhịp, có đệm 0,25 giây hai đầu để độ trễ bộ nén không lộ chỗ nối. Gọi `audio.music(true, 0, 'tên')`. [Máy]
 - Tiếng dài nhiều lớp (pháo hoa, vỗ tay, reo): tính sẵn một lần lúc mở rồi phát lại, không tạo hàng chục nốt lúc đang chơi. [Máy]
 - Nhạc và giọng của người khác: kiểm giấy phép từng bài, ghi nguồn trong README của thư mục và ở menu nếu giấy phép yêu cầu.
@@ -28,6 +29,7 @@ Chạy cầu vồng, map Biển khơi, 1 người: 60 FPS, khung chậm nhất 3
 - Chuyển động lặp của đám đông: tính trong shader (`onBeforeCompile` + biến thời gian), không cập nhật từng con mỗi khung. [iPad]
 - Con vật trang trí: dưới khoảng 400 tam giác mỗi con (cầu 7×5, ống rỗng hai đầu, bỏ mặt không thấy). Đứng yên hay chuyển động thì nặng như nhau, số khối mới quyết định. [Máy]
 - Vật ở xa dùng khối ít cạnh. Không dùng bóng đổ thật, dùng vệt tối mờ dưới chân. [iPad]
+- Khu vườn game 08: 24 nghìn tam giác, 7–10 lần vẽ, kể cả 2 người (cây, đồi, hàng rào, hoa gộp một hình). [Máy, chưa đo iPad]
 - Dùng `Quality` để tự hạ độ nét khi FPS thấp. [Ngừa]
 - Nhân vật mờ: vẽ lượt độ sâu trước rồi mới vẽ màu. [iPad]
 - Vật liệu cần mặt phẳng: `defines.KHONG_CONG`, vì `kit3d.js` mặc định uốn cong mặt đất. [Máy]

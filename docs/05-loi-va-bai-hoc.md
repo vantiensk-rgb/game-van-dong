@@ -39,3 +39,9 @@ Cột "Xác nhận": **iPad** = đã thấy trên iPad thật; **Máy** = đã k
 | 32 | Người giả dựng từ chính dáng mẫu nên luôn đúng, không chứng minh AI đọc được | Cho MediaPipe thật nhìn người 3D ở nhiều góc máy, chế độ video. Nhờ vậy sửa dáng Lực sĩ từ 88°/176° về 80°/165° | Máy, chưa thử người thật |
 | 33 | Hiệu ứng `transform: scale()` làm mất `translate(-50%)`, chữ bị lệch sang phải | Keyframes phải ghi lại cả `translate` | Máy |
 | 34 | Tiêu đề màn xếp chỗ lại đè nút Menu ở khung 4:3 (trùng bài 29), game 04 có thể cũng bị | Game 06 đã dùng `min(8cqh, 4.5cqw)`, game 04 chưa sửa | Máy |
+| 35 | Giọng Anh Mỹ của Piper (kristin, ljspeech) ghi phiên âm "en": Z đọc "zed", ZEBRA đọc kiểu Anh | Không đổi cấu hình sang "en-us", vì mô hình chưa học các âm đó (đã đo trong file: âm `æ` giống hệt ô chưa dùng). Chỉ viết lại từ: "zee", "zeebra" | Máy |
+| 36 | Từ đơn rất ngắn đôi khi bị kéo đuôi rè (chữ F dài 2,9 giây) | Tạo 8 bản mỗi từ, bộ nghe en-US của Windows chấm, lấy bản rõ nhất. kristin có bản nghe đúng cho 49/51 từ | Máy, chờ người dùng nghe |
+| 37 | Chạy hai lệnh tạo giọng cùng lúc thì hỏng file, vì dùng chung file tạm | Chạy lần lượt | Máy |
+| 38 | Con trỏ bàn tay che mất chữ đang chọn | Vào ô thì vẽ mờ bàn tay, chỉ còn vòng chạy rõ | Máy |
+| 39 | Câu mới hiện ra đúng chỗ tay đang giơ sẽ bị chọn nhầm | Khóa ô nằm sẵn dưới tay tới khi tay rời đi hoặc hết 1,2 giây | Phòng ngừa |
+| 40 | Bản mô phỏng Xếp chữ hiện luôn từ "Duck" trên bảng câu hỏi, lộ đáp án | Hiện nghĩa tiếng Việt, từ tiếng Anh chỉ đọc lên | Máy |

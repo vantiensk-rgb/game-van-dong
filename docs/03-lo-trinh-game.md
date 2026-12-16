@@ -10,6 +10,7 @@
 | 05 | **Tennis** | Vung thuận/trái tay đúng lúc | Khó hơn (webcam không đo được chiều sâu) | Chưa làm |
 | 06 | **Xuyên tường** | Tạo dáng khớp lỗ trên tường, 2 bạn thi đấu | Trung bình | 🧪 3 mức, 12 dáng, lượt 3 phút 20 giây. Xong trên máy, chờ test iPad |
 | 07 | Chạy tại chỗ / nhảy dây ảo | Nâng gối, bật nhảy | Dễ | Ý tưởng |
+| 08 | **Học tiếng Anh** | Giơ tay chọn từ, xếp chữ cái. Nhiều chủ đề, làm trước Con vật và Màu sắc | Trung bình | 🧪 Chọn đáp án và Xếp chữ, 3 mức, 51 từ. Xong trên máy, chờ test iPad. Để dành: Xe cộ, Nghề nghiệp, Cơ thể, Đồ gia đình |
 | – | **Menu chọn game** (`index.html` gốc) | Giơ tay chọn | Dễ | 🧪 Đã làm, chờ test iPad |
 
 Lưu ý: webcam thường không có chiều sâu như Kinect. Tennis và bóng bàn sẽ ước lượng theo tốc độ vung tay. Boxing, chạy và đập bóng thì làm tốt.

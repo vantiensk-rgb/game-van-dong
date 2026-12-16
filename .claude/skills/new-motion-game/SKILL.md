@@ -41,6 +41,7 @@ Kết thúc bằng: **"Bạn nói 'duyệt' thì mình làm."** Không viết co
 - Game chấm tư thế: ngoài người giả, cho MediaPipe thật nhìn người 3D (`Nguoi` trong `games/06-xuyen-tuong/models.js`) ở nhiều góc máy, chế độ VIDEO.
 - Máy này không có Python, chỉ dùng Node. Lệnh quá dài không chạy được: ghi ra file rồi chạy.
 - Cần câu đọc mới: `node .claude/skills/new-motion-game/tao-giong.mjs <ten-file> "Câu!"`, gửi người dùng nghe trước khi đưa lên.
+- Từ tiếng Anh cho game 08: `node .claude/skills/new-motion-game/tao-giong-tu.mjs` (tự chấm bằng bộ nghe của Windows). Không chạy song song với `tao-giong.mjs`.
 - Không khẳng định "mượt" khi mới chạy trên máy tính.
 
 ### Thêm map cho game Chạy

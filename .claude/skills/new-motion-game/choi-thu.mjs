@@ -4,6 +4,8 @@
 //   (mã game, số người, số giây xem sau khi vào trận)
 // Game Chạy: thêm map và mức từng bạn, ví dụ  03-chay-vuot-chuong-ngai 2 75 rung-xanh de,kho
 // Game Xuyên tường: thêm mức, ví dụ  06-xuyen-tuong 2 40 "" de,kho
+// Game Học tiếng Anh: chủ đề/kiểu và mức, ví dụ  08-hoc-tieng-anh 1 30 con-vat/xep tb   (tiến độ nhóm từ: TIEN=8)
+// Khung 4:3: đặt biến môi trường KHUNG=4x3
 //   Thêm chữ "the" ở cuối để chụp hình thẻ chọn map vào maps/<map>.webp (dùng 1 người).
 // Hình lưu ở xem-thu/choi-thu/. Không đo được độ mượt của iPad.
 import http from 'node:http'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { spawn } from 'node:child_process';
@@ -20,10 +22,13 @@ const ev = async e => { const r = (await cmd('Runtime.evaluate', { expression: e
 const chup = async n => fs.writeFileSync(path.join(OUT, n + '.png'), Buffer.from((await cmd('Page.captureScreenshot', { format: 'png' })).result.data, 'base64'));
 const state = () => ev('window.__game?.debug?.state');
 try {
-  await cmd('Runtime.enable'); await cmd('Page.enable'); await cmd('Emulation.setDeviceMetricsOverride', { width: 1280, height: 720, deviceScaleFactor: 1.5, mobile: false });
-  await cmd('Page.navigate', { url: 'http://127.0.0.1:8123/index.html?gialap' }); await wait(2500); await ev(`document.querySelector('#go').click()`); await wait(1000); await chup('0-menu');
-  await ev(`document.querySelector('[data-game="${game}"]').click()`); await wait(3500); await chup('1-chon'); await ev(`document.querySelector('[data-n="${nguoi}"]').click()`); await wait(700);
+  await cmd('Runtime.enable'); await cmd('Page.enable'); await cmd('Emulation.setDeviceMetricsOverride', process.env.KHUNG === '4x3' ? { width: 1080, height: 810, deviceScaleFactor: 1.5, mobile: false } : { width: 1280, height: 720, deviceScaleFactor: 1.5, mobile: false });
+  await cmd('Page.navigate', { url: 'http://127.0.0.1:8123/index.html?gialap' }); await wait(2500); await ev(`import('/shared/store.js').then(m=>{m.store.set('08-tien',Object.fromEntries(['con-vat','mau-sac'].map(k=>[k,{mo:${+process.env.TIEN || 1},dung:{}}])))})`); if (process.env.KHUNG === '4x3') await ev(`import('/shared/stage.js').then(m=>m.stage.setMode('full'))`); await ev(`document.querySelector('#go').click()`); await wait(1000); await chup('0-menu');
+  await ev(`document.querySelector('[data-game="${game}"]').click()`); await wait(3500); await chup('1-chon'); if (game.startsWith('08')) { await ev(`document.querySelector('[data-cd="${map.split('/')[0] || 'con-vat'}"]').click()`); await wait(700); } await ev(`document.querySelector('[data-n="${nguoi}"]').click()`); await wait(700);
   if (await state() === 'map') { await chup('1b-chon-map'); await ev(`document.querySelector('.duong [data-m="${map}"]').click()`); await wait(300); for (const [i, k] of (mucs ? mucs.split(',') : []).entries()) await ev(`document.querySelector('.ages [data-i="${i}"][data-k="${k}"]')?.click()`); }
+  // game 08: người giả đưa tay tới đáp án hoặc chữ đúng (khoảng 1/6 số câu chọn sai trước), đúng thì nhảy
+  if (game.startsWith('08')) { await chup('1b-kieu'); await ev(`document.querySelector('[data-kieu="${map.split('/')[1] || 'chon'}"]').click()`); await wait(300); for (const [i, k] of (mucs ? mucs.split(',') : []).entries()) await ev(`document.querySelector('.ages [data-i="${i}"][data-k="${k}"]')?.click()`);
+    await ev(`(async()=>{const {fake}=await import('/shared/pose.js');setInterval(()=>{const d=__game.debug;if(d.state!=='play')return;d.runs.forEach((R,i)=>{const f=fake[i];if(R.pha!=='hoi'){f.hand=null;if(R.pha==='dung'&&R.botN!==R.so&&d.t-R.t0>.5){R.botN=R.so;if(R.so%4)f.jumpAt=performance.now()}return}if(d.t-R.t0<.7)return;const o=R.o.filter(x=>!x.tat),sai=R.so%6===3&&!R.sai,g=d.kieu==='chon'?o.find(x=>x.dung!==sai):o.find(x=>(x.chu===R.q.en.toUpperCase()[R.vt])!==sai);if(g)f.hand={x:(g.x-.5)*2.7,y:(g.y-.78)/.52}})},60)})()`); }
   // game 06: người giả tạo đúng dáng của tường (khoảng 1/6 số tường làm sai), lúc đếm thì đứng thẳng
   if (game.startsWith('06')) { for (const [i, k] of (mucs ? mucs.split(',') : []).entries()) await ev(`document.querySelector('.ages [data-i="${i}"][data-k="${k}"]')?.click()`);
     await ev(`(async()=>{const {fake}=await import('/shared/pose.js'),{DANG,diemGia}=await import('/games/06-xuyen-tuong/dang.js');for(const i of [0,1])fake[i].ve=(cx,A)=>{const d=__game.debug,b=d.state==='play'&&d.bai[i]?.[d.w],sai=(d.w*7+i*3)%6===4;let p=DANG.thang;if(b&&(d.pha.k==='toi'||d.pha.k==='qua')&&d.T-d.pha.t0>1)p=sai?(b.t==='thang'?DANG.y:DANG.thang):b.p;return diemGia(p,cx,A,.17+i*.04)}})()`); }
@@ -39,6 +44,6 @@ try {
     const a = (await cmd('Page.captureScreenshot', { format: 'webp', quality: 82, clip: { x: 340, y: 90, width: 600, height: 570, scale: .6 } })).result.data; fs.writeFileSync(path.join(ROOT, 'games', game, 'maps', map + '.webp'), Buffer.from(a, 'base64')); console.log('đã chụp thẻ', map); throw 0;
   }
   for (let i = 1; i <= 3; i++) { await wait(+giay * 1000 / 3); await chup('3-choi-' + i); }
-  console.log(await ev(`(()=>{const d=__game.debug;return 'trạng thái '+d.state+', lần vẽ '+d.calls+', tam giác '+d.tris})()`)); await ev(`__game.debug.skip(74.6)`); for (let i = 0; i < 40 && await state() !== 'result'; i++) await wait(400); await wait(2500); await chup('4-ket-qua');
+  console.log(await ev(`(()=>{const d=__game.debug;return 'trạng thái '+d.state+', lần vẽ '+d.calls+', tam giác '+d.tris})()`)); await ev(`window.__game.debug.skip(74.6)`); for (let i = 0; i < 40 && await state() !== 'result'; i++) await wait(400); await wait(2500); await chup('4-ket-qua');
   console.log(await ev(`import('/shared/app.js').then(m=>m.app.lastResult)`)); console.log(loi ? `CÓ ${loi} LỖI` : 'KHÔNG LỖI', '· hình ở xem-thu/choi-thu/');
 } catch (e) { if (e !== 0) { loi++; console.log('LỖI', e); } } finally { ws.close(); ch.kill(); srv.close(); await wait(600); try { fs.rmSync(prof, { recursive: true, force: true }); } catch {} process.exit(loi ? 1 : 0); }
