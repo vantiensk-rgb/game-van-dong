@@ -30,6 +30,7 @@ Mức chắc chắn: **[iPad]** đã đo trên iPad thật, **[Máy]** mới ki�
 - Đổi game phải `dispose()` hết hình, vật liệu, ảnh. [Ngừa]
 
 **Giao diện**
+- Icon động trên menu: chụp sẵn 24 hình 3D vào một ảnh WebP (khoảng 0,5 MB), phát bằng CSS `transform`, không chạy Three.js ở menu. Tạo bằng `tao-icon.mjs`. [Máy]
 - Chỉ sửa chữ trên màn hình khi giá trị đổi, không sửa mỗi khung.
 - CSS của mỗi game nằm trong một lớp riêng (ví dụ `.bb`), vì các game chung một trang.
 

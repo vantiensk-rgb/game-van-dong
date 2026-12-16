@@ -27,7 +27,7 @@ Kết thúc bằng: **"Bạn nói 'duyệt' thì mình làm."** Không viết co
   - Âm thanh mở sau lần chạm đầu.
   - Điểm cao lưu trong localStorage (bọc try/catch).
   - Nhắc nghỉ sau mỗi vài lượt.
-- Thêm game vào menu: 1 dòng trong `games/list.js`.
+- Thêm game vào menu: 1 dòng trong `games/list.js`. Icon động 3D: thêm cảnh vào `icon.html`, chạy `tao-icon.mjs <mã-game>`, điền `anh`.
 - Cập nhật trạng thái trong `docs/03-lo-trinh-game.md`.
 
 ## 3. Tự kiểm tra trước khi giao

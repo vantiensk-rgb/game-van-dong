@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="vi"><meta charset="utf-8"><title>Dựng icon động 3D cho menu</title>
+<!-- Chạy bằng tao-icon.mjs. Mỗi icon: 24 hình, lưới 6×4, lặp 1,6 giây. Thêm game mới: thêm 1 cảnh vào CANH. -->
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+<body style="margin:0;background:#888"><canvas id="c"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { merge } from '/shared/kit3d.js';
+import { animal } from '/games/04-bong-ban/models.js';
+const W = 400, H = 476, COT = 6, HANG = 4, N = COT * HANG, SS = 2, TAU = Math.PI * 2, X = Math.PI / 2;
+const r = new THREE.WebGLRenderer({ canvas: document.querySelector('#c'), antialias: true, preserveDrawingBuffer: true }); r.setPixelRatio(SS); r.setSize(W, H);
+const S = (a, w = 28, h = 20) => new THREE.SphereGeometry(a, w, h), Cy = (a, b, h, n = 28) => new THREE.CylinderGeometry(a, b, h, n), Bx = (x, y, z) => new THREE.BoxGeometry(x, y, z), V = (x, y, z) => new THREE.Vector3(x, y, z);
+const flat = m => { m.defines = { ...m.defines, KHONG_CONG: 1 }; return m; }, shiny = flat(new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 60, specular: 0x555555 })), mat = flat(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }));
+const RB = [0xff6f9f, 0xffa24d, 0xffd84d, 0x5fdc8f, 0x4fc0ff, 0xa884ff];
+function base(top, bot) {
+  const sc = new THREE.Scene(), cv = document.createElement('canvas'); cv.width = 8; cv.height = 256; const g = cv.getContext('2d'), q = g.createLinearGradient(0, 0, 0, 256); q.addColorStop(0, top); q.addColorStop(1, bot); g.fillStyle = q; g.fillRect(0, 0, 8, 256);
+  sc.background = new THREE.CanvasTexture(cv); sc.background.colorSpace = THREE.SRGBColorSpace;
+  sc.add(new THREE.HemisphereLight(0xffffff, 0xb9a6ff, 2)); const d = new THREE.DirectionalLight(0xfff4e0, 2.2); d.position.set(-3, 7, 6); d.castShadow = true; sc.add(d); return sc;
+}
+const add = (sc, parts, m = shiny) => { const o = new THREE.Mesh(merge(parts), m); sc.add(o); return o; };
+const shadow = (sc, w, d, y, o = .4) => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), q = g.createRadialGradient(64, 64, 4, 64, 64, 64); q.addColorStop(0, '#1a0c3aff'); q.addColorStop(.5, '#1a0c3a99'); q.addColorStop(1, '#1a0c3a00'); g.fillStyle = q; g.fillRect(0, 0, 128, 128); const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d).rotateX(-X), flat(new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, opacity: o, depthWrite: false }))); m.position.y = y; sc.add(m); return m; };
+// băng đô và băng tay cho ra dáng vận động viên
+const band = (A, c1, c2, ao) => {
+  A.body.add(new THREE.Mesh(merge([[S(.385, 36, 26), ao, [0, .74, 0], [0, 0, 0], [1.02, 1.03, 1.06]], [S(.372, 36, 20), c2, [0, .63, 0], [0, 0, 0], [1.04, .86, 1.09]], [new THREE.TorusGeometry(.36, .03, 8, 40), c1, [0, .6, 0], [X, 0, 0], [1.06, 1.12, 1]], [S(.12), c2, [0, .82, -.375], [.12, 0, 0], [1, 1, .4]]]), shiny));
+   const h = new THREE.Mesh(merge([[new THREE.TorusGeometry(.372, .05, 12, 44), c1, [0, .245, 0], [X, 0, 0], [1.02, .93, 1.3]], [S(.055), c2, [0, .245, -.375], [0, 0, 0], [1.5, 1, .5]]]), shiny); A.head.add(h); for (const a of [A.aL, A.aR]) a.add(new THREE.Mesh(merge([[Cy(.125, .125, .1), c1, [0, -.2, 0]]]), shiny)); };
+const arm = (A, a, P) => { A.root.updateMatrixWorld(true); const v = P.clone(); A.body.worldToLocal(v); v.sub(a.position); const L = v.length(); a.quaternion.setFromUnitVectors(V(0, -1, 0), v.normalize()); a.scale.set(1, Math.min(2.2, Math.max(.8, L / .32)), 1); };
+
+const CANH = {
+  // Thỏ đứng tâng bóng bằng vợt trong nhà thi đấu
+  '04-bong-ban'() {
+    const sc = base('#1b2fc4', '#5d8bff'), cam = new THREE.PerspectiveCamera(29, W / H, .1, 100); cam.position.set(.25, 1.8, 6.9); cam.lookAt(.14, 1.32, 0);
+    add(sc, [[new THREE.CircleGeometry(9, 48).rotateX(-X), 0xe0304a], [new THREE.RingGeometry(1.55, 1.67, 48).rotateX(-X), 0xff8fa6, [0, .012, 0]]], mat);
+    const t = add(sc, [[Bx(5.4, .14, 2.6), 0x2f55ff, [0, .95, 0]], [Bx(5.5, .1, 2.7), 0x1a1466, [0, .86, 0]], [Bx(5.4, .02, .07), 0xffffff, [0, 1.025, 1.26]], [Bx(5.4, .02, .05), 0xffffff, [0, 1.025, 0]], [Bx(.04, .4, 2.8), 0xffffff, [.2, 1.2, 0]], [Bx(.09, .07, 2.9), 0xffd23f, [.2, 1.42, 0]], ...[-2.2, 2.2].map(x => [Cy(.08, .07, .9), 0xdfe6ff, [x, .42, 1]])]); t.position.set(0, 0, -2.6);
+    const fans = []; for (let j = 0; j < 3; j++) for (let i = 0; i < 12; i++) { const f = new THREE.Mesh(merge([[S(.3, 14, 10), [0xffd84d, 0xff9ecb, 0x8fe0ff, 0xb9f29a, 0xd3b8ff][(i * 2 + j) % 5]], [S(.04, 8, 6), 0x1b1440, [-.1, .05, .28]], [S(.04, 8, 6), 0x1b1440, [.1, .05, .28]]]), mat); f.position.set(-4.1 + i * .74 + (j % 2) * .37, 1.75 + j * .62, -6 - j * .6); f.userData = { y: f.position.y, k: i * 5 + j * 7 }; sc.add(f); fans.push(f); }
+    add(sc, [[Bx(12, 1.5, .2), 0x2440c8, [0, .75, -5.6]], ...[0, 1, 2, 3, 4, 5].map(i => [Bx(1.3, .5, .05), RB[i], [-3.6 + i * 1.45, 1.05, -5.47]])], mat);
+    const A = animal(0, shiny, shiny); sc.add(A.root, A.vot); band(A, 0xff3355, 0xffffff, 0xffc21f); A.root.scale.setScalar(1.22); A.root.rotation.y = Math.PI + .28; A.root.position.x = -.3;
+    const ball = add(sc, [[S(.17), 0xffffff]], flat(new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 90, specular: 0x888888, emissive: 0x3a3a3a }))), sh = shadow(sc, 2, 1.5, .02); sh.position.x = -.3;
+    return { sc, cam, at(u) {
+      const k = u * 2 % 1, hit = Math.exp(-((k < .5 ? k : k - 1) ** 2) * 160), y = 4 * k * (1 - k), bob = Math.cos(u * 2 * TAU); // 2 lần tâng mỗi vòng
+      A.root.position.y = hit * .04; A.body.scale.set(1 - bob * .012, 1 + bob * .018, 1); A.body.rotation.z = Math.sin(u * TAU) * .05; A.head.rotation.set(-.12 - y * .22, -.22, Math.sin(u * TAU) * .06); A.lL.rotation.x = 0; A.tail.rotation.y = Math.sin(u * 2 * TAU) * .4;
+      const P = V(.9, 1.26 + hit * .16 - .05, .75); A.vot.position.copy(P); { const yy = V(.94, .02, .34 + Math.sin(u * TAU) * .05).normalize(), zz = V(-.05, 1, .42).normalize(), xx = V(0, 0, 0).crossVectors(yy, zz).normalize(); zz.crossVectors(xx, yy); A.vot.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(xx, yy, zz)); } A.vot.scale.setScalar(1.12); A.vot.updateMatrixWorld(true);
+      arm(A, A.aL, V(0, -.54, 0).applyMatrix4(A.vot.matrixWorld)); // nhân vật quay mặt ra nên tay bên phải màn hình là aL
+      arm(A, A.aR, V(-1.1, .98 + Math.sin(u * 2 * TAU) * .06, .4)); A.aR.scale.y = 1.05;
+      ball.position.set(P.x, P.y + .24 + y * 1.12, P.z - .02); ball.scale.set(1 + hit * .12, 1 - hit * .14, 1 + hit * .12);
+      for (const f of fans) f.position.y = f.userData.y + Math.abs(Math.sin(u * TAU + f.userData.k)) * .16;
+    } };
+  },
+  // Cáo chạy trên đường cầu vồng, xu bay tới
+  '03-chay-vuot-chuong-ngai'() {
+    const sc = base('#3fa9ff', '#d9f3ff'), cam = new THREE.PerspectiveCamera(32, W / H, .1, 100); cam.position.set(1.15, 1.75, 6.6); cam.lookAt(.02, 1.12, 0); const D = 5.4; // đoạn đường lặp
+    add(sc, [[new THREE.PlaneGeometry(80, 80).rotateX(-X), 0x6fdc86, [0, -.5, -20]], [S(1, 40, 20), 0x58cf7c, [-7, -1, -17], [0, 0, 0], [6, 3.6, 3]], [S(1, 40, 20), 0x7fe08f, [5, -1, -20], [0, 0, 0], [8, 4.6, 3]], ...RB.map((c, i) => [new THREE.TorusGeometry(8.6 - i * .5, .26, 10, 60, Math.PI), c, [-1.5, -1, -24]]),
+      ...[[-4.2, 5.2, -20, 1], [4.6, 6.2, -21, 1.2]].flatMap(([x, y, z, s]) => [[S(.9), 0xffffff, [x, y, z], [0, 0, 0], [s * 1.2, s * .8, s * .6]], [S(.7), 0xffffff, [x + s, y - .15, z], [0, 0, 0], [s * 1.1, s * .7, s * .6]], [S(.6), 0xffffff, [x - s, y - .2, z], [0, 0, 0], [s * 1.1, s * .7, s * .6]]])], mat);
+    const road = new THREE.Group(); sc.add(road); for (let i = -6; i < 36; i++) { const c = new THREE.Color(RB[((i % 6) + 6) % 6]); for (let l = -1; l < 2; l++) { const m = new THREE.Mesh(Bx(.97, .22, .86), flat(new THREE.MeshLambertMaterial({ color: (i + l) & 1 ? c : c.clone().lerp(new THREE.Color('#fff'), .28) }))); m.position.set(l, -.12, 4.5 - i * .9); road.add(m); } }
+    for (const s of [-1, 1]) add(sc, [[Bx(.12, .34, 44), 0xffffff, [s * 1.58, -.06, -15]]], mat);
+    const coin = merge([[Cy(.3, .3, .09, 32), 0xffc21f, [0, 0, 0], [X, 0, 0]], [Cy(.21, .21, .12, 28), 0xffe680, [0, 0, 0], [X, 0, 0]]]), tree = merge([[Cy(.14, .2, 1.1), 0xa8683c, [0, .5, 0]], [S(.8), 0xff8a2b, [0, 1.7, 0]], [S(.5), 0xff9d4a, [.5, 1.4, .15]], [S(.48), 0xf07a20, [-.48, 1.45, 0]]]), coins = [], trees = [];
+    for (let i = 0; i < 5; i++) for (const x of [-1, 1]) { const m = new THREE.Mesh(coin, shiny); m.userData = { z: 2.6 - i * D, x }; if (x < 0) m.userData.z -= D / 2; sc.add(m); coins.push(m); }
+    for (let i = 0; i < 5; i++) for (const s of [-1, 1]) { const m = new THREE.Mesh(tree, mat); m.userData = { z: 1 - i * D - (s > 0 ? 2 : 0) }; m.position.set(s * 3.3, -.4, 0); sc.add(m); trees.push(m); }
+    const A = animal(1, shiny, shiny); sc.add(A.root); band(A, 0x2ec4ff, 0xffffff, 0x3f7bff); A.root.scale.setScalar(1.3); A.root.rotation.y = Math.PI + .12; const sh = shadow(sc, 1.9, 1.5, .005);
+    return { sc, cam, at(u) {
+      const w = u * 2 * TAU, s = Math.sin(w), up = Math.abs(Math.cos(w)); road.position.z = -(1 - u) * D + D; road.position.z = u * D - D * 0; for (const m of road.children) m.visible = m.position.z + road.position.z < 4.6; // 2 nhịp chạy mỗi vòng
+      A.root.position.y = .1 + up * .2; A.body.rotation.set(-.16, -s * .16, 0); A.head.rotation.set(.12, s * .1, Math.sin(w) * .04); A.lL.rotation.x = s * 1.15; A.lR.rotation.x = -s * 1.15; A.aL.rotation.set(-s * 1.25, 0, -.35); A.aR.rotation.set(s * 1.25, 0, .35); A.tail.rotation.set(.1 * up, s * .45, 0); sh.scale.setScalar(1.05 - up * .18);
+      for (const m of coins) { m.position.set(m.userData.x, .62 + Math.sin(u * TAU) * .05, m.userData.z + u * D - .0); m.rotation.y = u * TAU; m.visible = m.position.z < 4.4; } for (const m of trees) m.position.z = m.userData.z + u * D - D;
+    } };
+  }
+};
+window.dung = async (ten, q = .84) => {
+  const { sc, cam, at } = CANH[ten](), o = document.createElement('canvas'); o.width = W * COT; o.height = H * HANG; const g = o.getContext('2d'); g.imageSmoothingQuality = 'high';
+  for (let i = 0; i < N; i++) { at(i / N); r.render(sc, cam); g.drawImage(r.domElement, (i % COT) * W, (i / COT | 0) * H, W, H); }
+  const b = await new Promise(f => o.toBlob(f, 'image/webp', q)); await fetch('/luu?f=games/' + ten + '/icon.webp', { method: 'POST', body: b }); return `${ten}: ${N} hình, ${(b.size / 1024).toFixed(0)} KB, tam giác ${r.info.render.triangles}`;
+};
+window.CANH = Object.keys(CANH); window.ready = true;
+</script></body></html>

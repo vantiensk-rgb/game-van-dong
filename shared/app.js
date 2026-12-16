@@ -64,7 +64,11 @@ function menu() {
   view.innerHTML = `<div id="menu"><h1 class="title">Con muốn chơi gì?</h1><div id="cards"></div><div id="tools"></div></div>`;
   for (const it of GAMES) {
     const b = document.createElement('button'); b.className = 'card'; b.dataset.game = it.id;
-    b.innerHTML = `<svg viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${it.hinh}</svg><span class="f">${it.ten}</span>${it.path ? '' : '<em>Sắp có</em>'}`;
+    b.innerHTML = `<div class="hinh"><svg viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${it.hinh}</svg></div><span class="f">${it.ten}</span>${it.path ? '' : '<em>Sắp có</em>'}`;
+    if (it.anh) { // icon động: 24 hình trong 1 ảnh, chỉ dời ảnh bằng CSS nên nhẹ
+      const im = new Image(); im.alt = ''; im.src = new URL(it.anh, new URL('../games/list.js', import.meta.url)).href;
+      im.decode().then(() => { const d = document.createElement('div'); d.className = 'ani'; d.append(document.createElement('i')); d.firstChild.append(im); b.querySelector('.hinh').append(d); }).catch(() => {});
+    }
     if (it.path) { b.dataset.hand = ''; b.onclick = () => open(it); } else b.disabled = true;
     $('#cards').append(b);
   }
