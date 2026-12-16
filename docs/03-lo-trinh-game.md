@@ -3,15 +3,15 @@
 | # | Game | Động tác | Độ khó làm | Trạng thái |
 |---|---|---|---|---|
 | 00 | Test camera | Đứng, vung tay | – | ✅ Xong, đã chạy trên iPad |
-| 01 | **Đập bong bóng / hứng trái cây** | Vung tay chạm vật | Dễ | ⏳ Chờ duyệt |
-| 02 | **Boxing** | Đấm thẳng, đấm móc, né. 1 người đấm mục tiêu, 2 người đối kháng | Trung bình | Chưa làm |
+| 01 | **Đập bong bóng / hứng trái cây** | Vung tay chạm vật | Dễ | ⏸ Để dành, đã ẩn khỏi menu |
+| 02 | **Boxing** | Đấm thẳng, đấm móc, né. 1 người đấm mục tiêu, 2 người đối kháng | Trung bình | ⏸ Để dành, đã ẩn khỏi menu |
 | 03 | **Chạy vượt chướng ngại** (giống video mẫu) | Nhảy, ngồi xổm, nghiêng trái phải | Trung bình | 🧪 3 mức, 3 map (Cầu vồng, Rừng xanh, Biển khơi), chờ test iPad. Map để dành: Vũ trụ, Xứ tuyết, Khủng long, Đáy biển, Xứ kẹo |
 | 04 | **Bóng bàn** | Vung tay đánh bóng, 2 bạn cùng phe | Trung bình | 🧪 iPad 1 người đã mượt, chờ test 2 người |
 | 05 | **Tennis** | Vung thuận/trái tay đúng lúc | Khó hơn (webcam không đo được chiều sâu) | Chưa làm |
 | 06 | **Xuyên tường** | Tạo dáng khớp lỗ trên tường, 2 bạn thi đấu | Trung bình | 🧪 3 mức, 12 dáng, lượt 3 phút 20 giây. Xong trên máy, chờ test iPad |
 | 07 | Chạy tại chỗ / nhảy dây ảo | Nâng gối, bật nhảy | Dễ | Ý tưởng |
-| 08 | **Học tiếng Anh** | Giơ tay chọn từ, xếp chữ cái. Nhiều chủ đề, làm trước Con vật và Màu sắc | Trung bình | 🧪 Chọn đáp án và Xếp chữ, 3 mức, 51 từ. Xong trên máy, chờ test iPad. Để dành: Xe cộ, Nghề nghiệp, Cơ thể, Đồ gia đình |
-| – | **Menu chọn game** (`index.html` gốc) | Giơ tay chọn | Dễ | 🧪 Đã làm, chờ test iPad |
+| 08 | **Học tiếng Anh** | Giơ tay chọn từ, xếp chữ cái. Nhiều chủ đề, làm trước Con vật và Màu sắc | Trung bình | 🧪 Chọn đáp án và Xếp chữ, 3 mức, 51 từ. iPad 1 người Chọn đáp án đã mượt, chờ test Xếp chữ và 2 người. Để dành: Xe cộ, Nghề nghiệp, Cơ thể, Đồ gia đình |
+| – | **Menu chọn game** (`index.html` gốc) | Giơ tay chọn. 5 game mỗi hàng, thấy 2 hàng; quá 10 game thì vuốt hoặc chọn nút "Xem thêm" | Dễ | 🧪 Bố cục mới, chờ test iPad |
 
 Lưu ý: webcam thường không có chiều sâu như Kinect. Tennis và bóng bàn sẽ ước lượng theo tốc độ vung tay. Boxing, chạy và đập bóng thì làm tốt.
 

@@ -29,7 +29,7 @@ Chạy cầu vồng, map Biển khơi, 1 người: 60 FPS, khung chậm nhất 3
 - Chuyển động lặp của đám đông: tính trong shader (`onBeforeCompile` + biến thời gian), không cập nhật từng con mỗi khung. [iPad]
 - Con vật trang trí: dưới khoảng 400 tam giác mỗi con (cầu 7×5, ống rỗng hai đầu, bỏ mặt không thấy). Đứng yên hay chuyển động thì nặng như nhau, số khối mới quyết định. [Máy]
 - Vật ở xa dùng khối ít cạnh. Không dùng bóng đổ thật, dùng vệt tối mờ dưới chân. [iPad]
-- Khu vườn game 08: 24 nghìn tam giác, 7–10 lần vẽ, kể cả 2 người (cây, đồi, hàng rào, hoa gộp một hình). [Máy, chưa đo iPad]
+- Khu vườn game 08: 24 nghìn tam giác, 7–10 lần vẽ, kể cả 2 người (cây, đồi, hàng rào, hoa gộp một hình). 1 người: 60 FPS, khung chậm nhất 86 ms. [iPad, 1 lượt]
 - Dùng `Quality` để tự hạ độ nét khi FPS thấp. [Ngừa]
 - Nhân vật mờ: vẽ lượt độ sâu trước rồi mới vẽ màu. [iPad]
 - Vật liệu cần mặt phẳng: `defines.KHONG_CONG`, vì `kit3d.js` mặc định uốn cong mặt đất. [Máy]

@@ -26,19 +26,21 @@ button:focus-visible{outline:.6cqh solid #fff;outline-offset:.4cqh}
 .btn[disabled]{opacity:.45}
 .title{color:#fff;text-shadow:0 .5cqh 0 #4a37a8,0 1cqh 2.4cqh #2a225799}
 /* menu */
-#menu{position:absolute;inset:0;display:grid;grid-template-rows:auto 1fr auto;padding:4cqh 4cqw 2.4cqh;background:linear-gradient(#7f6bf0,#ff9ecb 60%,#ffd79a)}
-#menu h1{font-size:10cqh;text-align:center}
-#cards{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:1.6cqw;align-items:center}
-.card{position:relative;height:53cqh;border-radius:5cqh;background:var(--card);box-shadow:0 1.6cqh 0 #4a37a855,0 2.6cqh 4cqh #0003;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s}
-.card.hover,.card:active{transform:scale(1.06)}
+#menu{position:absolute;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:1.6cqh;padding:2.6cqh 3cqw 1.8cqh;background:linear-gradient(#7f6bf0,#ff9ecb 60%,#ffd79a)}
+#menu h1{font-size:min(7.6cqh,5cqw);text-align:center}
+/* 5 game mỗi hàng, thấy đủ 2 hàng, hàng sau vuốt xuống. Chiều cao hàng ghi rõ, không dùng % (Safari tính sai) */
+#cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:min(33.5cqh,23.2cqw);gap:2.6cqh 1.4cqw;align-content:start;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:.6cqh .8cqw 1.8cqh;scrollbar-width:none}#cards::-webkit-scrollbar{display:none}
+#xem{position:absolute;right:3.8cqw;top:2.6cqh;font-size:min(3.6cqh,2.4cqw);padding:1.5cqh 2.6cqh .9cqh}
+.card{position:relative;border-radius:3.6cqh;background:var(--card);box-shadow:0 1.1cqh 0 #4a37a855,0 1.8cqh 2.6cqh #0003;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s}
+.card.hover,.card:active{transform:scale(1.04)}
 .card .hinh{position:relative;flex:1;min-height:0;width:100%;overflow:hidden}.card svg{width:100%;height:100%;display:block}
 /* icon động: canvas 400×476, shared/app.js vẽ từng hình */
-.ani{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block}
-.card span{font-size:min(4.4cqh,2.25cqw);padding:1.6cqh .6cqw 1.8cqh;text-align:center;line-height:1}
+.ani{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block}
+.card span{font-size:min(4cqh,2.05cqw);padding:1.3cqh .4cqw 1cqh;text-align:center;line-height:1;white-space:nowrap}
 .card[disabled] svg{filter:saturate(.35) opacity(.6)}
 .card em{position:absolute;top:2cqh;right:1cqw;font:800 2.8cqh "Baloo 2";background:var(--ink);color:#fff;padding:.5cqh 1.4cqh .2cqh;border-radius:2cqh}
 #tools{display:flex;gap:1cqw;justify-content:center;flex-wrap:wrap}
-#tools button,#tools a{font:600 max(13px,2.6cqh)/1 "Be Vietnam Pro",sans-serif;color:var(--ink);text-decoration:none;background:#fffc;padding:1.5cqh 1.2cqw;border-radius:2cqh;min-height:34px;display:inline-flex;align-items:center}
+#tools button,#tools a{font:600 max(12px,min(2.4cqh,1.35cqw))/1 "Be Vietnam Pro",sans-serif;color:var(--ink);text-decoration:none;background:#fffc;padding:1.3cqh 1cqw;border-radius:2cqh;min-height:34px;display:inline-flex;align-items:center}
 /* màn bắt đầu */
 #start{position:absolute;inset:0;z-index:30;gap:3cqh;background:linear-gradient(#7f6bf0,#ff9ecb 60%,#ffd79a);text-align:center}
 #start h1{font-size:15cqh}#start p{margin:0;font-size:3.2cqh;color:#fff;max-width:72cqw;line-height:1.45;font-weight:600}
@@ -56,5 +58,5 @@ body.doc #turn{display:flex}
 #rep textarea{flex:1;font:14px/1.4 ui-monospace,monospace;border:2px solid #c9c2ee;border-radius:1.5cqh;padding:10px;-webkit-user-select:text;user-select:text}
 #rep div{display:flex;gap:2cqw;justify-content:center}#rep .btn{font-size:3.6cqh}#rep .gc input{flex:1;min-width:0;font:600 max(16px,2.8cqh) "Be Vietnam Pro",sans-serif;border:2px solid #c9c2ee;border-radius:1.5cqh;padding:0 1.4cqw;-webkit-user-select:text;user-select:text}
 @media (prefers-reduced-motion:reduce){.bar i{animation-duration:4s}}
-#view:has(#menu)~#stats{bottom:auto;top:1cqh}
+#view:has(#menu)~#stats{bottom:auto;top:.6cqh;font-size:1.5cqh}
 #tools small{flex-basis:100%;text-align:center;font:600 max(10px,1.7cqh)/1 "Be Vietnam Pro",sans-serif;color:#2a2257cc}

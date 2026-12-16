@@ -72,7 +72,13 @@ function menu() {
     if (it.path) { b.dataset.hand = ''; b.onclick = () => open(it); } else b.disabled = true;
     $('#cards').append(b);
   }
-  tools();
+  tools(); xemThem();
+}
+// Quá 2 hàng: vuốt để xuống, hoặc giơ tay chọn nút này khi đứng xa
+function xemThem() {
+  const c = $('#cards'), x = document.createElement('button'); x.id = 'xem'; x.className = 'btn alt'; x.dataset.hand = ''; $('#menu').append(x);
+  const cuoi = () => c.scrollTop + c.clientHeight > c.scrollHeight - 8, ve = () => { x.hidden = GAMES.length <= 10; const t = cuoi() ? '▲ Lên trên' : '▼ Xem thêm'; if (x.textContent !== t) x.textContent = t; };
+  x.onclick = () => c.scrollTo({ top: cuoi() ? 0 : c.scrollTop + c.clientHeight * .9, behavior: 'smooth' }); c.onscroll = ve; ve();
 }
 // Icon động: 24 hình 400×476 xếp lưới 6×4 trong 1 ảnh. Vẽ ra canvas từng hình, không dời ảnh bằng CSS (Safari tính sai chiều cao, hình bị chia đôi)
 function iconDong(cha, src) {

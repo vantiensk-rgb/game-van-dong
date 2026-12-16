@@ -77,3 +77,19 @@
 - Độ nặng: 2 người khoảng 25–29 lần vẽ, 37–40 nghìn tam giác (Bóng bàn 2 người: 61 lần vẽ, 69 nghìn).
 - AI MediaPipe thật nhìn người 3D, chế độ video, 7 góc máy, ngưỡng mức Khó: cả 12 dáng (16 tính cả lật trái phải) đều qua 7/7. Thấp nhất: đứng một chân phía trái, 90% số khung hình đạt.
 - Chưa biết: trẻ em thật, phòng thật, camera thật, và FPS trên iPad.
+
+# Kết quả test game 08 – Học tiếng Anh
+
+## iPad Gen 9, Safari 18.7.5 (16/12/2026, 15:57, commit `05fedd9`)
+| Chỉ số | 1 người, Con vật, Chọn đáp án, Trung bình | 2 người |
+|---|---|---|
+| FPS hình (trung bình / thấp nhất) | **60.0 / 58.0** | chưa test |
+| Khung chậm nhất | 86 ms, không có lần nào trên 100 ms | |
+| AI (trung bình / thấp nhất) | **20.0 / 19.5 lần/giây**, 28.8 ms/lần | |
+| Độ nét | 1600×900, không phải tự hạ | |
+| Chơi | 16 câu, đúng ngay 16, chọn sai 0, trả lời 2,5–4,1 giây mỗi câu | |
+| Nhảy | **0 lần trên 16 câu** | |
+| Lỗi | không | |
+
+- Nhảy 0 lần: người dùng xác nhận lượt này không nhảy, nên không phải game nhận sót. Khả năng nhận nhảy ở game này vẫn chưa được thử trên iPad. Chưa biết bé hay người lớn chơi.
+- Xếp chữ, chủ đề Màu sắc và 2 người: chưa có kết quả.
