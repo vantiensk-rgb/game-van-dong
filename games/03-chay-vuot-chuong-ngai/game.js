@@ -63,7 +63,7 @@ export async function mount(app) {
   // ---- các màn hình ----
   const kid = c => `<g fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round"><circle cx="0" cy="-34" r="10" fill="${c}"/><path d="M0-18V14M0-10l-20-16M0-10l20-16M0 14l-13 28M0 14l13 28"/></g>`;
   function choose() {
-    state = 'choose'; P = null; app.cam('hide'); hand.enabled = true; audio.music(false); over.innerHTML = ''; theme(0); dist = 0; newRuns(); pose.setPlayers(2);
+    state = 'choose'; P = null; app.cam('hide'); hand.enabled = true; audio.music(true, 0, 'menu'); over.innerHTML = ''; theme(0); dist = 0; newRuns(); pose.setPlayers(2);
     view.innerHTML = `<div class="scr col"><button class="btn alt back" id="bk" data-hand>← Menu</button><h1 class="title">Mấy bạn chơi?</h1><div class="two">
       <button class="pick" data-n="1" data-hand><svg viewBox="-40 -50 80 100">${kid(COLORS[0])}</svg>1 bạn</button>
       <button class="pick" data-n="2" data-hand><svg viewBox="-75 -50 150 100"><g transform="translate(-35)">${kid(COLORS[0])}</g><g transform="translate(35)">${kid(COLORS[1])}</g></svg>2 bạn</button></div></div>`;
@@ -71,7 +71,7 @@ export async function mount(app) {
     view.querySelectorAll('.pick').forEach(b => b.onclick = () => { n = +b.dataset.n; store.set('03-nguoi', n); ready(); });
   }
   function ready() {
-    state = 'ready'; over.innerHTML = ''; hand.enabled = false; pose.setPlayers(n); P = new Players(n, ages); newRuns(); dist = 0; t = 0; man = 0; theme(0); app.cam(pose.cameraOn ? 'big' : 'hide'); audio.music(true, 0);
+    state = 'ready'; over.innerHTML = ''; hand.enabled = false; pose.setPlayers(n); P = new Players(n, ages); newRuns(); dist = 0; t = 0; man = 0; theme(0); app.cam(pose.cameraOn ? 'big' : 'hide'); audio.music(true, 0, 'chay');
     const draw = () => {
       view.innerHTML = `<div class="scr col ready"><button class="btn alt back" id="bk">← Menu</button><h1 class="title">${n === 2 ? 'Mỗi bạn đứng một bên nhé' : 'Đứng vào giữa nhé'}</h1>
         <div class="slots">${runs.map((_, i) => `<div style="--c:${COLORS[i]}"><b class="f" id="s${i}">Đang chờ…</b></div>`).join('')}</div>
@@ -116,7 +116,7 @@ export async function mount(app) {
     over.innerHTML = `<div class="scr col shade" style="z-index:20"><h1 class="title">${by === 'tay' ? 'Tạm dừng' : 'Các con đâu rồi?'}</h1>${by === 'tay' ? '' : '<div class="rest f">Đứng lại trước iPad để chơi tiếp</div>'}<div class="two"><button class="btn" id="go" ${by === 'tay' ? 'data-hand' : ''}>▶ Chơi tiếp</button><button class="btn alt" id="mn2">Về menu</button></div></div>`;
     over.querySelector('#go').onclick = resume; over.querySelector('#mn2').onclick = app.menu;
   }
-  function resume() { paused = false; over.innerHTML = ''; hand.enabled = false; lostAt = 0; audio.music(true, man); }
+  function resume() { paused = false; over.innerHTML = ''; hand.enabled = false; lostAt = 0; audio.music(true, man, 'chay'); }
   function finish() {
     state = 'result'; audio.music(false); audio.sfx('het'); hand.enabled = true; app.cam('hide'); rounds++; dist %= ROW * 6;
     const best = store.get('03-diem', 0), top = Math.max(...runs.map(R => R.pts)), rec = top > best; if (rec) store.set('03-diem', top);
@@ -181,7 +181,7 @@ export async function mount(app) {
     if (gone.length === n) { lostAt ||= now; if (now - lostAt > 1500) return pause('mat'); } else lostAt = 0;
     t += dt; dist = distAt(t);
     const k = Math.min(MAN.length - 1, t / MAN_S | 0);
-    if (k !== man) { man = k; theme(k); name(); audio.sfx('cong'); audio.music(true, k); runs.forEach(R => burst(R.x, 2.5, -1, RAINBOW, 36, 6)); }
+    if (k !== man) { man = k; theme(k); name(); audio.sfx('cong'); audio.music(true, k, 'chay'); runs.forEach(R => burst(R.x, 2.5, -1, RAINBOW, 36, 6)); }
     view.querySelector('#pb').style.transform = `scaleX(${Math.min(1, t / TOTAL)})`;
     rules(now);
     if (t >= TOTAL) { runs.forEach(R => burst(R.x, 2.5, -1, RAINBOW, 70, 7)); finish(); }

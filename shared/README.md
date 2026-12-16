@@ -9,7 +9,7 @@
 | `hand-ui.js` | Bấm nút `[data-hand]` bằng cách giơ tay giữ khoảng 1 giây |
 | `kit3d.js` | Three.js: mặt đường cong, gộp hình, vẽ theo lô, tự chỉnh độ nét |
 | `stage.js` | Khung 16:9 cho TV full hoặc khung 4:3 |
-| `audio.js`, `voice/` | Tiếng động, nhạc nền, 22 câu tiếng Việt ghi sẵn |
+| `audio.js`, `voice/`, `music/` | Tiếng động, nhạc nền (file và tự tạo), 22 câu tiếng Việt ghi sẵn |
 | `perf.js` | Đo FPS, đoạn chữ "Lấy kết quả" |
 | `store.js` | Lưu cài đặt và điểm cao |
 | `theme.css` | Màu, chữ, nút |

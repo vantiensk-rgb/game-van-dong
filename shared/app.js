@@ -59,7 +59,7 @@ function start(err) {
 
 // ---- menu ----
 function menu() {
-  game?.destroy(); game = null; app.colorOf = null; app.cam(pose.cameraOn ? 'hide' : 'hide'); over.innerHTML = ''; audio.music(false);
+  game?.destroy(); game = null; app.colorOf = null; app.cam(pose.cameraOn ? 'hide' : 'hide'); over.innerHTML = ''; audio.music(true, 0, 'menu');
   hand.enabled = true; pose.setPlayers(2);
   view.innerHTML = `<div id="menu"><h1 class="title">Con muốn chơi gì?</h1><div id="cards"></div><div id="tools"></div></div>`;
   for (const it of GAMES) {
@@ -78,7 +78,7 @@ function tools() {
   add(audio.muted ? '🔇 Tiếng: tắt' : '🔊 Tiếng: bật', () => { audio.setMuted(!audio.muted); store.set('tat-tieng', audio.muted); tools(); });
   add(stats.hidden ? '📊 Số đo: ẩn' : '📊 Số đo: hiện', () => { stats.hidden = !stats.hidden; store.set('so-do', !stats.hidden); tools(); });
   add('📋 Lấy kết quả', () => report());
-  const a = document.createElement('a'); a.href = 'games/00-test-camera/'; a.textContent = '📷 Test camera'; t.append(a);
+  const a = document.createElement('a'); a.href = 'games/00-test-camera/'; a.textContent = '📷 Test camera'; t.append(a); const nh = document.createElement('small'); nh.textContent = 'Nhạc: “Carefree”, “Pixelland” – Kevin MacLeod (incompetech.com), CC BY 4.0'; t.append(nh);
 }
 async function open(it) {
   if (opening) return; opening = true;

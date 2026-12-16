@@ -8,6 +8,9 @@ const CAU = {
   'Mỗi bạn đứng một bên nhé': 'dung-mot-ben', 'Mỗi bạn đứng một bên, đứng xa nhau nhé': 'dung-xa-nhau', 'Con đứng vào giữa nhé': 'dung-giua', 'Đánh thử nào. Bóng tới thì vung tay nhé': 'danh-thu',
   'Giỏi quá': 'gioi-qua', 'Con giỏi quá': 'con-gioi-qua', 'Hai bạn giỏi quá': 'hai-ban-gioi-qua', 'Giỏi quá. Nghỉ uống nước một chút nhé': 'nghi-uong-nuoc'
 }, clips = {};
+// Nhạc nền từ file (xem shared/music/README.md). lap: độ dài đoạn lặp, to: âm lượng
+const BAI = { menu: { lap: 59.99973, to: 1.2 }, chay: { lap: 50.08649, to: 2 } }, DEM = 0.25;
+let want = null, cur = null; // want: bài đang cần phát, cur: bài đang phát
 const N = n => 440 * 2 ** ((n - 69) / 12);
 export const audio = {
   muted: false,
@@ -19,14 +22,19 @@ export const audio = {
         master = ac.createGain(); master.gain.value = audio.muted ? 0 : 0.9;
         const c = ac.createDynamicsCompressor(); master.connect(c).connect(ac.destination);
         musicGain = ac.createGain(); musicGain.gain.value = 0.22; musicGain.connect(master);
-        loadClips();
+        loadClips(); for (const k of ['phao', 'votay', 'reo']) clips['_' + k] = VE[k]();
       }
       ac.resume();
     } catch (e) {}
   },
   setMuted(m) { audio.muted = m; if (master) master.gain.value = m ? 0 : 0.9; },
   sfx(k) { if (!ac || ac.state !== 'running') return; try { SFX[k]?.(ac.currentTime); } catch (e) {} },
-  music(on, fast = 0) { tempo = [0.165, 0.15, 0.138][fast] || 0.165; clearInterval(timer); timer = null; if (on && ac) { nextT = ac.currentTime + 0.08; timer = setInterval(sched, 60); } },
+  // bai: tên trong BAI; bỏ trống thì dùng giai điệu tự tạo
+  music(on, fast = 0, bai = null) {
+    want = on && bai && BAI[bai] && !BAI[bai].hong ? { bai, rate: [1, 1.03, 1.06][fast] || 1 } : null; playFile();
+    if (want) on = false;
+    tempo = [0.165, 0.15, 0.138][fast] || 0.165; clearInterval(timer); timer = null; if (on && ac) { nextT = ac.currentTime + 0.08; timer = setInterval(sched, 60); }
+  },
   clips,
   say(t) { // đọc câu ghi sẵn cho bé chưa biết chữ; câu mới cắt câu cũ
     if (!CAU[t]) { console.warn('Chưa có giọng đọc:', t); return; }
@@ -36,7 +44,21 @@ export const audio = {
     const now = ac.currentTime, m = musicGain.gain; m.cancelScheduledValues(now); m.setTargetAtTime(0.09, now, 0.04); m.setTargetAtTime(0.22, now + b.duration, 0.15); // nhạc nhỏ lại khi đọc
   }
 };
+function playFile() {
+  if (!ac) return; const b = want && BAI[want.bai];
+  if (cur && (!want || cur.bai !== want.bai)) { // dừng, nhớ chỗ để lần sau phát tiếp
+    BAI[cur.bai].pos = (cur.pos + (ac.currentTime - cur.t) * cur.rate) % BAI[cur.bai].lap;
+    cur.g.gain.setTargetAtTime(0, ac.currentTime, 0.08); cur.s.stop(ac.currentTime + 0.4); cur = null;
+  }
+  if (!want || !b.buf) return;
+  if (cur) { if (cur.rate !== want.rate) { cur.pos = (cur.pos + (ac.currentTime - cur.t) * cur.rate) % b.lap; cur.t = ac.currentTime; cur.rate = want.rate; cur.s.playbackRate.value = want.rate; } return; }
+  const s = ac.createBufferSource(), g = ac.createGain(), pos = b.pos || 0; s.buffer = b.buf; s.loop = true; s.loopStart = DEM; s.loopEnd = DEM + b.lap; s.playbackRate.value = want.rate;
+  g.gain.setValueAtTime(0, ac.currentTime); g.gain.linearRampToValueAtTime(b.to, ac.currentTime + 0.3); s.connect(g).connect(musicGain); s.start(0, DEM + pos); cur = { bai: want.bai, s, g, t: ac.currentTime, pos, rate: want.rate };
+}
 function loadClips() {
+  for (const k in BAI) fetch(new URL(`./music/${k}.aac`, import.meta.url)).then(r => r.ok ? r.arrayBuffer() : Promise.reject(new Error(r.status)))
+    .then(a => new Promise((res, rej) => ac.decodeAudioData(a, res, rej))).then(b => { BAI[k].buf = b; playFile(); })
+    .catch(e => { console.warn('Không tải được nhạc', k, e); BAI[k].hong = true; if (want?.bai === k) audio.music(k !== 'menu'); }); // game: lùi về giai điệu tự tạo
   for (const k of Object.values(CAU)) fetch(new URL(`./voice/${k}.wav`, import.meta.url)).then(r => r.ok ? r.arrayBuffer() : Promise.reject(new Error(r.status)))
     .then(a => new Promise((res, rej) => ac.decodeAudioData(a, res, rej))).then(b => clips[k] = b).catch(e => console.warn('Không tải được giọng', k, e));
 }
@@ -54,6 +76,22 @@ let nbuf; function noise(t, d, v, hp = 800, out = master) {
   const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = nbuf; f.type = 'highpass'; f.frequency.value = hp;
   g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d); s.connect(f).connect(g).connect(out); s.start(t); s.stop(t + d);
 }
+// Tiếng dài tính sẵn một lần lúc mở, khi chơi chỉ phát lại nên không nặng
+function ve(giay, f) { const sr = ac.sampleRate, b = ac.createBuffer(1, giay * sr | 0, sr), d = b.getChannelData(0); f(d, sr); let pk = 0; for (const v of d) pk = Math.max(pk, Math.abs(v)); for (let i = 0; i < d.length; i++) d[i] *= 0.9 / pk; return b; }
+const R = () => Math.random() * 2 - 1;
+const VE = {
+  phao: () => ve(1.5, (d, sr) => { // ùng, rồi lách tách
+    let a = 0, p = 0; for (let i = 0; i < d.length; i++) { const t = i / sr; p += 2 * Math.PI * (45 + 110 * Math.exp(-t * 14)) / sr; a += (R() - a) * (0.04 + 0.3 * Math.exp(-t * 22)); d[i] = Math.sin(p) * Math.exp(-t * 7) * 0.9 + a * Math.exp(-t * 5) * 1.5; }
+    for (let k = 0; k < 46; k++) { const t0 = 0.16 + Math.random() ** 1.4 * 1.15, n = (0.004 + Math.random() * 0.012) * sr | 0, v = (0.5 + Math.random() * 0.5) * (1.35 - t0) * 0.55; let q = 0; for (let i = 0, s = t0 * sr | 0; i < n * 4 && s + i < d.length; i++) { const r = R(); d[s + i] += (r - q) * v * Math.exp(-i / n); q = r; } }
+  }),
+  votay: () => ve(2.2, (d, sr) => { // nhiều tiếng vỗ chồng nhau
+    for (let k = 0; k < 190; k++) { const t0 = Math.random() * 2.05, env = Math.min(1, t0 * 5) * Math.min(1, (2.1 - t0) * 1.2), n = (0.005 + Math.random() * 0.006) * sr, v = (0.25 + Math.random() * 0.75) * env, f = 900 + Math.random() * 1500, w = 2 * Math.PI * f / sr; let y1 = 0, y2 = 0; const r = 0.93; for (let i = 0, s = t0 * sr | 0; i < n * 5 && s + i < d.length; i++) { const y = R() * Math.exp(-i / n) + 2 * r * Math.cos(w) * y1 - r * r * y2; y2 = y1; y1 = y; d[s + i] += y * v * 0.2; } }
+  }),
+  reo: () => ve(1.9, (d, sr) => { // đám đông "ồ!": nhiễu lọc qua vài dải giọng người
+    for (const [f, v] of [[520, 1], [900, 0.8], [1500, 0.4], [2500, 0.2]]) { let y1 = 0, y2 = 0; const r = 0.985; for (let i = 0; i < d.length; i++) { const t = i / sr, w = 2 * Math.PI * f * (1 + 0.12 * Math.sin(Math.min(1, t / 0.9) * Math.PI)) / sr, y = R() * 0.02 + 2 * r * Math.cos(w) * y1 - r * r * y2; y2 = y1; y1 = y; d[i] += y * v * Math.min(1, t * 7) * Math.min(1, (1.9 - t) * 1.3) * (0.8 + 0.2 * Math.sin(t * 31)); } }
+  })
+};
+function shot(k, t, v, rate = 1) { const b = clips['_' + k]; if (!b) return; const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = b; s.playbackRate.value = rate; g.gain.value = v; s.connect(g).connect(master); s.start(t); }
 const SFX = {
   tich: t => tone(520, t, .07, { v: .1 }),
   chon: t => { tone(660, t, .1); tone(990, t + .08, .18); },
@@ -64,12 +102,15 @@ const SFX = {
   qua: t => { tone(784, t, .09, { v: .16 }); tone(1047, t + .07, .14, { v: .16 }); },
   va: t => { tone(170, t, .3, { type: 'sawtooth', to: 55, v: .28 }); noise(t, .18, .25, 300); },
   vut: t => noise(t, .12, .07, 2500),
-  vot: t => { tone(900, t, .06, { to: 520, v: .3 }); noise(t, .03, .22, 2000); },
-  ban: t => { tone(1250, t, .045, { to: 900, v: .16 }); noise(t, .02, .1, 3000); },
-  dap: t => { tone(420, t, .22, { type: 'sawtooth', to: 110, v: .3 }); noise(t, .16, .4, 900); tone(1400, t, .08, { v: .25 }); },
+  vot: t => { const k = 1 + R() * .06; noise(t, .018, .5, 1500); tone(1180 * k, t, .05, { type: 'sine', to: 980 * k, v: .42 }); tone(2350 * k, t, .03, { type: 'sine', v: .2 }); tone(330, t, .06, { to: 190, v: .3 }); }, // cốc
+  ban: t => { const k = 1 + R() * .05; noise(t, .01, .2, 2500); tone(1650 * k, t, .04, { type: 'sine', to: 1450 * k, v: .24 }); tone(620, t, .035, { v: .14 }); }, // tóc
+  dap: t => { noise(t, .05, .9, 900); tone(1250, t, .06, { type: 'sine', to: 800, v: .5 }); tone(190, t, .3, { type: 'sine', to: 48, v: .7 }); noise(t + .03, .3, .16, 3500); }, // đập mạnh: chát + ùm + vút
   hut: t => tone(330, t, .26, { to: 196, v: .13 }),
   vang: t => [79, 84, 88, 91].forEach((n, i) => tone(N(n), t + i * .07, .22, { v: .18 })),
-  reo: t => { for (let i = 0; i < 4; i++) noise(t + i * .16, .45, .1, 900 + i * 250); [76, 79, 84].forEach((n, i) => tone(N(n), t + i * .09, .35, { v: .2 })); },
+  reo: t => shot('reo', t, .5, .95 + Math.random() * .12),
+  votay: t => shot('votay', t, .42, .95 + Math.random() * .1),
+  phao: t => shot('phao', t, .62, .9 + Math.random() * .3),
+  rit: t => tone(480, t, .42, { type: 'sine', to: 1900, v: .07 }), // pháo bay lên
   dem: t => tone(523, t, .18, { v: .3 }),
   di: t => { tone(784, t, .12, { v: .3 }); tone(1047, t + .1, .4, { v: .3 }); },
   cong: t => [67, 72, 76, 79, 84].forEach((n, i) => tone(N(n), t + i * .08, .3, { v: .22 })),

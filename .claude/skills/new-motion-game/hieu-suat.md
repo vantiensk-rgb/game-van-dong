@@ -10,6 +10,9 @@ Mức chắc chắn: **[iPad]** đã đo trên iPad thật, **[Máy]** mới ki�
 **Âm thanh**
 - Không dùng `speechSynthesis`: mỗi lần đọc làm hình khựng khoảng 0,3 giây. [iPad]
 - Câu đọc là file WAV trong `shared/voice/`, phát qua Web Audio bằng `audio.say('câu')`. Câu mới: tạo file bằng `tao-giong.mjs`, thêm 1 dòng vào `CAU` trong `shared/audio.js`. [iPad]
+- Nhạc nền là file AAC trong `shared/music/`, mono, khoảng 1 phút, lặp đúng số nhịp, có đệm 0,25 giây hai đầu để độ trễ bộ nén không lộ chỗ nối. Gọi `audio.music(true, 0, 'tên')`. [Máy]
+- Tiếng dài nhiều lớp (pháo hoa, vỗ tay, reo): tính sẵn một lần lúc mở rồi phát lại, không tạo hàng chục nốt lúc đang chơi. [Máy]
+- Nhạc và giọng của người khác: kiểm giấy phép từng bài, ghi nguồn trong README của thư mục và ở menu nếu giấy phép yêu cầu.
 
 **Vòng lặp và AI**
 - Vòng vẽ tách khỏi AI. AI chạy ở worker, tối đa khoảng 20 lần/giây. [iPad]

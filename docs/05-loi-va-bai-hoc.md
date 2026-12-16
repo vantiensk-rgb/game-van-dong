@@ -23,3 +23,4 @@ Cột "Xác nhận": **iPad** = đã thấy trên iPad thật; **Máy** = đã k
 | 16 | Bé vung tay hơi sớm hoặc muộn, AI lại trễ | Cho sớm 0,5–0,8 giây, muộn 0,36–0,55 giây; bóng bay tiếp qua người rồi mới tính trượt | Phòng ngừa |
 | 17 | Video, hình xem thử nặng hàng chục MB lọt vào repo | Để trong `xem-thu/`, đã chặn bằng `.gitignore` | Máy |
 | 18 | Giọng đọc của Safari (`speechSynthesis`) làm hình khựng khoảng 0,3 giây mỗi lần đọc | Đọc bằng file ghi sẵn trong `shared/voice/`, phát qua Web Audio, không gọi `speechSynthesis` nữa | iPad |
+| 19 | File nhạc nén AAC có khoảng trễ ở đầu, lặp lại dễ bị hở tiếng | Cắt đúng số nhịp, thêm 0,25 giây nhạc ở hai đầu, đặt `loopStart`/`loopEnd` bên trong | Máy, chưa nghe trên iPad |

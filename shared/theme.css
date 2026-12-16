@@ -55,3 +55,4 @@ body.doc #turn{display:flex}
 #rep div{display:flex;gap:2cqw;justify-content:center}#rep .btn{font-size:3.6cqh}
 @media (prefers-reduced-motion:reduce){.bar i{animation-duration:4s}}
 #view:has(#menu)~#stats{bottom:auto;top:1cqh}
+#tools small{flex-basis:100%;text-align:center;font:600 max(10px,1.7cqh)/1 "Be Vietnam Pro",sans-serif;color:#2a2257cc}

@@ -66,7 +66,7 @@ export async function mount(app) {
   // ---- các màn hình ----
   const kid = c => `<g fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round"><circle cx="0" cy="-34" r="10" fill="${c}"/><path d="M0-18V14M0-10l-20-16M0-10l20-16M0 14l-13 28M0 14l13 28"/></g>`;
   function choose() {
-    state = 'choose'; P = null; app.cam('hide'); hand.enabled = true; audio.music(false); over.innerHTML = ''; newRuns(); pose.setPlayers(2);
+    state = 'choose'; P = null; app.cam('hide'); hand.enabled = true; audio.music(true, 0, 'menu'); over.innerHTML = ''; newRuns(); pose.setPlayers(2);
     view.innerHTML = `<div class="bb scr col"><button class="btn alt back" id="bk" data-hand>← Menu</button><h1 class="title">Mấy bạn chơi?</h1><div class="two">
       <button class="pick" data-n="1" data-hand><svg viewBox="-40 -50 80 100">${kid(COLORS[0])}</svg>1 bạn</button>
       <button class="pick" data-n="2" data-hand><svg viewBox="-75 -50 150 100"><g transform="translate(-35)">${kid(COLORS[0])}</g><g transform="translate(35)">${kid(COLORS[1])}</g></svg>2 bạn</button></div></div>`;
@@ -112,6 +112,7 @@ export async function mount(app) {
   }
   function show(text, cls = '', d = .9) { const b = $('#big'); if (!b) return; b.className = 'big ' + cls; b.textContent = text; b.style.setProperty('--d', d + 's'); void b.offsetWidth; b.classList.add('show'); }
   function pop(text, p, c = '#fff') { const el = $('#pops'); if (!el) return; const v = p.clone().project(cam), d = document.createElement('div'); d.className = 'pop'; d.textContent = text; d.style.cssText = `left:${clamp(v.x * 50 + 50, 8, 92)}cqw;top:${clamp(50 - v.y * 50, 20, 88)}cqh;color:${c}`; el.append(d); later(() => d.remove(), 900); }
+  function fireworks(m, gap = 650) { for (let i = 0; i < m; i++) later(() => audio.sfx('rit'), i * gap); for (let i = 0; i < m; i++) later(() => { audio.sfx('phao'); burst(V(rnd(-4.5, 4.5), rnd(3.6, 5.2), state === 'result' ? 3 : -3), RB, 42, 6); }, i * gap + 420); } // tiếng nổ trùng lúc pháo bung
   const score = (R, v) => { R.pts += v; const e = $('#c' + R.i); if (e) { e.textContent = R.pts; e.parentNode.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.16)' }, { transform: 'scale(1)' }], 250); } };
   const setStreak = v => { streak = v; bestStreak = Math.max(bestStreak, v); const e = $('#sk'); if (!e) return; e.hidden = v < 2; e.innerHTML = `Liên tiếp ${v} ${LUA}`; };
   function pause(by) {
@@ -121,7 +122,7 @@ export async function mount(app) {
   }
   function resume() { paused = false; over.innerHTML = ''; hand.enabled = false; lostAt = 0; audio.music(true, t > 50 ? 2 : t > 25 ? 1 : 0); }
   function finish() {
-    state = 'result'; ball = { ph: 'none' }; audio.music(false); audio.sfx('het'); audio.sfx('reo'); hand.enabled = true; app.cam('hide'); rounds++; chars.forEach(c => { c.plan = null; });
+    state = 'result'; ball = { ph: 'none' }; audio.music(false); audio.sfx('het'); audio.sfx('votay'); fireworks(5, 700); later(() => audio.sfx('votay'), 2000); hand.enabled = true; app.cam('hide'); rounds++; chars.forEach(c => { c.plan = null; });
     const sum = runs.reduce((s, R) => s + R.pts, 0), key = `04-diem-${n}-${ages.slice(0, n).join('-')}`, best = store.get(key, 0), rec = sum > best; if (rec) store.set(key, sum);
     const k = runs.reduce((s, R) => s + R.ok, 0) / Math.max(1, runs.reduce((s, R) => s + R.all, 0)), stars = k >= .7 ? 3 : k >= .35 ? 2 : 1; rest = rounds % 3 === 0 ? 20 : 0;
     app.lastResult = `Game 04 Bóng bàn, ${n} người, tổng ${sum}, liên tiếp dài nhất ${bestStreak}${runs.map(R => `\nP${R.i + 1} (mức ${muc(R.i).ten}): ${R.pts} điểm, trúng ${R.ok}/${R.all}, bóng vàng ${R.gold}. Trượt: vung sớm ${R.early}, vung muộn ${R.late}, không thấy vung ${R.none}. Tốc độ vung: ${R.speeds.length ? `trung bình ${(R.speeds.reduce((a, b) => a + b, 0) / R.speeds.length).toFixed(1)}, lớn nhất ${Math.max(...R.speeds).toFixed(1)}` : '–'}`).join('')}`;
@@ -151,7 +152,7 @@ export async function mount(app) {
     audio.sfx(smash ? 'dap' : 'vot'); burst(from, b.g ? [gold, white] : [pc[R.i], white], b.g ? 50 : 16, b.g ? 6 : 3); if (smash) shake = 1;
     if (state === 'try') { R.thu++; show('Giỏi!', '', .8); audio.sfx('qua'); return; }
     R.ok++; sinceGold++; setStreak(streak + 1); let v = DIEM.danh; if (b.g) { v = smash ? DIEM.vang : DIEM.vangNhe; R.gold += smash; } score(R, v); pop('+' + v, from, b.g ? '#ffe14d' : '#fff');
-    if (streak % 5 === 0) { runs.forEach(q => score(q, DIEM.chuoi)); hype = 1; audio.sfx('cong'); if (!b.g) show(`${streak} quả liên tiếp!`, 'gold', 1.1); }
+    if (streak % 5 === 0) { runs.forEach(q => score(q, DIEM.chuoi)); hype = 1; audio.sfx('cong'); audio.sfx('votay'); if (!b.g) show(`${streak} quả liên tiếp!`, 'gold', 1.1); }
   }
   function rules() {
     const b = ball; if (b.ph === 'none') return; const e = T - b.t0;
@@ -161,7 +162,7 @@ export async function mount(app) {
     if (b.ph === 'out') {
       if (e < b.T) return;
       if (b.win) { // thú đỡ không được
-        chars[b.k].spin = T; hype = 1; audio.sfx('reo'); burst(V(-2, 3, 0), RB, 40, 6); burst(V(2, 3, 0), RB, 40, 6); show(b.smash ? 'TUYỆT VỜI!' : 'ĂN ĐIỂM!', 'gold', 1.2); if (!b.smash) { score(runs[b.i], DIEM.thang); } ball = { ...b, ph: 'dead', t0: T, T: 1.2, s0: b.t0, T0: b.T }; return;
+        chars[b.k].spin = T; hype = 1; audio.sfx('reo'); audio.sfx('phao'); burst(V(-2, 3, 0), RB, 40, 6); burst(V(2, 3, 0), RB, 40, 6); if (b.smash) fireworks(2, 300); show(b.smash ? 'TUYỆT VỜI!' : 'ĂN ĐIỂM!', 'gold', 1.2); if (!b.smash) { score(runs[b.i], DIEM.thang); } ball = { ...b, ph: 'dead', t0: T, T: 1.2, s0: b.t0, T0: b.T }; return;
       }
       if ((state === 'play' && t >= TOTAL) || (state === 'try' && runs.every(R => R.thu >= (n === 1 ? 3 : 2)))) { ball = { ph: 'dead', t0: T, T: .5 }; return; }
       sendIn(b.D, b.k); return;
