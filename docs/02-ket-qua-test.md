@@ -46,8 +46,10 @@
 
 - Lần khựng giây 15: **nghi** do chữ "🌟 Tuyệt vời!" hiện lần đầu. Mức Trung bình có chướng ngại thứ 4 ở giây 14,5, vượt đủ 4 cái liên tiếp thì hiện chữ này; các lần sau không khựng. Chưa thử tắt để so sánh.
 - Người lớn chơi, thấy độ khó tạm ổn, giữ nguyên.
-- Đã thay 🌟 bằng ảnh tự vẽ `sao.webp`, đặt sẵn trong trang từ lúc bắt đầu chạy. Chờ đo lại để biết hết khựng chưa.
+- Đã thay 🌟 bằng ảnh tự vẽ `sao.webp`, đặt sẵn trong trang từ lúc bắt đầu chạy. Đã đo lại, xem lượt 2.
 - Đo trên máy, 2 người, số tam giác mỗi nhóm ở Biển khơi (tổng 65–67 nghìn): cọc cầu 9.152, ván cầu 6.624, đảo dừa 5.856, cá heo khoảng 600 mỗi con. Đã bỏ cá heo, thêm cá, mực, tôm, cua (khoảng 150–420 mỗi con), làm nhẹ cọc, ván, đảo: riêng phần cảnh từ 29,3 nghìn còn khoảng 28 nghìn, ngang hai map kia (khoảng 30 nghìn).
+- **Lượt 2, ngôi sao mới và Biển khơi mới** (16/12/2026, 11:29, sau khi đưa lên `1f8b503`, 1 người, người lớn, Trung bình): FPS 60.0 / 59.8, khung chậm nhất 33 ms, **không khựng**, AI 20.0 / 20.0 lần/giây, nét 1600×900. 1550 điểm, 103 xu, vượt 23/23.
+- Vượt 23 cái liên tiếp nên lời khen hiện 5 lần mà không khựng. Lượt này đổi cả ngôi sao lẫn cảnh biển nên ngôi sao vẫn là nguyên nhân "rất có thể", chưa tách riêng.
 
 # Kết quả test game 04 – Bóng bàn
 
@@ -67,3 +69,11 @@
 - Dòng "Đồ họa" bị trống vì về menu là xóa số đo độ nét.
 - Cả 2 lượt do **người lớn** chơi, đánh giá mức này là "trung bình" → mức `nho` cũ đổi tên thành Trung bình, thêm Dễ và Khó.
 - **Lượt 3, bật tiếng, giọng ghi sẵn** (16/12/2026, commit `401d4e6`, người lớn, mức Khó): FPS 60.0 / 59.9, khung chậm nhất 27 ms, **không khựng**, AI 20.1 / 20.0 lần/giây, nét 1600×900. 430 điểm, trúng 26/29, liên tiếp 15, bóng vàng 2; trượt 3 quả đều do vung sớm. → Đã sửa xong lỗi khựng.
+
+# Kết quả test game 06 – Xuyên tường
+
+## Máy tính (16/12/2026), chưa test iPad
+- Chạy trọn lượt 2 người, Dễ và Khó: 202 giây, 18 tường, không lỗi. Người giả cố tình sai 3 tường mỗi bạn, game chấm đúng cả.
+- Độ nặng: 2 người khoảng 17–25 lần vẽ (đã bỏ luồng đèn sân khấu), 37–40 nghìn tam giác (Bóng bàn 2 người: 61 lần vẽ, 69 nghìn).
+- AI MediaPipe thật nhìn người 3D, chế độ video, 7 góc máy, ngưỡng mức Khó: cả 12 dáng (16 tính cả lật trái phải) đều qua 7/7. Thấp nhất: đứng một chân phía trái, 90% số khung hình đạt.
+- Chưa biết: trẻ em thật, phòng thật, camera thật, và FPS trên iPad.

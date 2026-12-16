@@ -85,7 +85,7 @@ function tools() {
   add(audio.muted ? '🔇 Tiếng: tắt' : '🔊 Tiếng: bật', () => { audio.setMuted(!audio.muted); store.set('tat-tieng', audio.muted); tools(); });
   add(stats.hidden ? '📊 Số đo: ẩn' : '📊 Số đo: hiện', () => { stats.hidden = !stats.hidden; store.set('so-do', !stats.hidden); tools(); });
   add('📋 Lấy kết quả', () => report());
-  const a = document.createElement('a'); a.href = 'games/00-test-camera/'; a.textContent = '📷 Test camera'; t.append(a); const nh = document.createElement('small'); nh.textContent = 'Nhạc: “Carefree”, “Pixelland” – Kevin MacLeod (incompetech.com), CC BY 4.0'; t.append(nh);
+  const a = document.createElement('a'); a.href = 'games/00-test-camera/'; a.textContent = '📷 Test camera'; t.append(a); const nh = document.createElement('small'); nh.textContent = 'Nhạc: “Carefree”, “Pixelland”, “Flying Kerfuffle” – Kevin MacLeod (incompetech.com), CC BY 4.0'; t.append(nh);
 }
 async function open(it) {
   if (opening) return; opening = true;

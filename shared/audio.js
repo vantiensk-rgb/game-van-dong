@@ -6,10 +6,13 @@ const CAU = {
   'Nhảy': 'nhay', 'Ngồi': 'ngoi', 'Sang trái': 'sang-trai', 'Sang phải': 'sang-phai', 'Vào giữa': 'vao-giua', 'Tuyệt vời': 'tuyet-voi',
   'Đập mạnh': 'dap-manh', 'Vung tay nào': 'vung-tay-nao', 'Chờ bóng tới nhé': 'cho-bong-toi',
   'Mỗi bạn đứng một bên nhé': 'dung-mot-ben', 'Mỗi bạn đứng một bên, đứng xa nhau nhé': 'dung-xa-nhau', 'Con đứng vào giữa nhé': 'dung-giua', 'Đánh thử nào. Bóng tới thì vung tay nhé': 'danh-thu',
-  'Giỏi quá': 'gioi-qua', 'Con giỏi quá': 'con-gioi-qua', 'Hai bạn giỏi quá': 'hai-ban-gioi-qua', 'Giỏi quá. Nghỉ uống nước một chút nhé': 'nghi-uong-nuoc'
+  'Giỏi quá': 'gioi-qua', 'Con giỏi quá': 'con-gioi-qua', 'Hai bạn giỏi quá': 'hai-ban-gioi-qua', 'Giỏi quá. Nghỉ uống nước một chút nhé': 'nghi-uong-nuoc',
+  'Đứng thẳng': 'dang-dung-thang', 'Dang hai tay ra': 'dang-ngang', 'Giơ hai tay lên': 'dang-y', 'Giơ một tay lên': 'dang-mot', 'Làm ngôi sao': 'dang-sao', 'Ngồi xuống': 'dang-xom', 'Chống hông': 'dang-hong', 'Một tay lên, một tay ngang': 'dang-l',
+  'Đứng một chân': 'dang-chan', 'Gồng tay lên': 'dang-luc', 'Đá chân sang bên': 'dang-da', 'Ngồi xuống, giơ tay lên': 'dang-xom-tay', 'Tạo dáng giống bức tường nhé': 'tao-dang', 'Nghỉ một chút, lắc tay nào': 'nghi-chut', 'Tường vàng, nhân đôi điểm': 'tuong-vang',
+  'Bạn Xanh thắng rồi': 'xanh-thang', 'Bạn Cam thắng rồi': 'cam-thang', 'Hòa rồi, hai bạn giỏi quá': 'hoa-roi', 'Lùi lại để thấy cả chân nhé': 'lui-thay-chan', 'Gần đúng rồi': 'gan-dung'
 }, clips = {};
 // Nhạc nền từ file (xem shared/music/README.md). lap: độ dài đoạn lặp, to: âm lượng
-const BAI = { menu: { lap: 59.99973, to: 1.2 }, chay: { lap: 50.08649, to: 2 } }, DEM = 0.25;
+const BAI = { menu: { lap: 59.99973, to: 1.2 }, chay: { lap: 50.08649, to: 2 }, tuong: { lap: 53.33333, to: 1.55 } }, DEM = 0.25;
 let want = null, cur = null; // want: bài đang cần phát, cur: bài đang phát
 const N = n => 440 * 2 ** ((n - 69) / 12);
 export const audio = {
@@ -35,6 +38,8 @@ export const audio = {
     if (want) on = false;
     tempo = [0.165, 0.15, 0.138][fast] || 0.165; clearInterval(timer); timer = null; if (on && ac) { nextT = ac.currentTime + 0.08; timer = setInterval(sched, 60); }
   },
+  // Còn bao nhiêu giây tới phách nhạc kế tiếp (nhạc từ file). Không có nhạc thì trả 0
+  toiPhach(bpm) { if (!cur || !ac || ac.state !== 'running') return 0; const b = 60 / bpm, p = cur.pos + (ac.currentTime - cur.t) * cur.rate; return (b - p % b) % b / cur.rate; },
   clips,
   say(t) { // đọc câu ghi sẵn cho bé chưa biết chữ; câu mới cắt câu cũ
     if (!CAU[t]) { console.warn('Chưa có giọng đọc:', t); return; }
@@ -100,6 +105,7 @@ const SFX = {
   nhay: t => tone(280, t, .24, { to: 760, v: .22 }),
   ngoi: t => tone(520, t, .2, { to: 200, v: .2 }),
   qua: t => { tone(784, t, .09, { v: .16 }); tone(1047, t + .07, .14, { v: .16 }); },
+  vo: t => { noise(t, .28, .5, 250); tone(130, t, .34, { type: 'sine', to: 45, v: .6 }); [0, .07, .13, .2].forEach(d => noise(t + d, .05, .22, 900)); }, // tường xốp vỡ: bụp + lộp độp
   va: t => { tone(170, t, .3, { type: 'sawtooth', to: 55, v: .28 }); noise(t, .18, .25, 300); },
   vut: t => noise(t, .12, .07, 2500),
   vot: t => { const k = 1 + R() * .06; noise(t, .018, .5, 1500); tone(1180 * k, t, .05, { type: 'sine', to: 980 * k, v: .42 }); tone(2350 * k, t, .03, { type: 'sine', v: .2 }); tone(330, t, .06, { to: 190, v: .3 }); }, // cốc

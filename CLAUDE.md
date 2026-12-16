@@ -40,7 +40,7 @@ Dự án làm các game vận động kiểu Kinect (Xbox 360) chạy trên trì
 - AI chạy ở **luồng riêng** (`shared/pose-worker.js`), hỏng thì tự lùi về luồng chính.
 - Thiết kế cho **khung 16:9 (mặc định) và 4:3**, kích thước dùng đơn vị `cqh`/`cqw`: chữ to, màu tươi, nút to. **Điều khiển menu bằng giơ tay giữ yên trên nút khoảng 1 giây**, không cần chạm iPad.
 - Có âm thanh (Web Audio): tiếng trúng, tiếng kết thúc, nhạc nền nhẹ. Chỉ bật âm thanh sau lần chạm đầu tiên (quy định của Safari).
-- An toàn: lượt chơi 60–90 giây, nhắc nghỉ uống nước, cảnh báo khi bé đứng quá gần.
+- An toàn: lượt chơi 60–90 giây (riêng Xuyên tường khoảng 3 phút theo yêu cầu người dùng, có nghỉ 10 giây giữa chặng), nhắc nghỉ uống nước, cảnh báo khi bé đứng quá gần.
 - Lưu điểm cao bằng `localStorage`, bọc trong try/catch. Đổi tên khóa hay mức chơi thì phải giữ được dữ liệu cũ.
 - Mức chơi thống nhất ở mọi game: Dễ, Trung bình, Khó, chọn riêng từng bé.
 
@@ -58,7 +58,8 @@ Game/
 │  ├─ list.js              ← danh sách game trên menu
 │  ├─ 01-dap-bong-bong/    ← đặc tả, chưa làm
 │  ├─ 03-chay-vuot-chuong-ngai/ ← chạy 3D: 3 mức, mỗi map 1 file trong maps/
-│  └─ 04-bong-ban/         ← bóng bàn 3D, 2 bạn cùng phe
+│  ├─ 04-bong-ban/         ← bóng bàn 3D, 2 bạn cùng phe
+│  └─ 06-xuyen-tuong/      ← tạo dáng chui qua tường, 2 bạn thi đấu
 └─ .claude/skills/
    ├─ new-motion-game/     ← quy trình tạo game mới
    ├─ deploy-pages/        ← quy trình đưa lên GitHub Pages

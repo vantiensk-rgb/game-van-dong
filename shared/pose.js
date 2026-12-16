@@ -122,6 +122,7 @@ function fakePoses(now) {
   const out = [], T = 0.2, A = pose.aspect;
   for (let i = 0; i < pose.n; i++) {
     const f = fake[i]; if (f.off) continue;
+    if (f.ve) { out.push(f.ve(pose.n === 1 ? 0.5 : i ? 0.75 : 0.25, A, T)); continue; } // game 06 tự dựng dáng
     const j = (now - f.jumpAt) / 500, up = j > 0 && j < 1 ? 4 * j * (1 - j) * 0.45 * T : 0;
     const cx = (pose.n === 1 ? 0.5 : i ? 0.75 : 0.25) + f.dx * T / A, sy = 0.38 - up + f.squat * 0.6 * T, hy = 0.58 - up + f.squat * 0.5 * T;
     const P = (x, y) => ({ x: cx + x * T / A, y, s: 1 }), n = Math.sin(now / 300) * 0.002;

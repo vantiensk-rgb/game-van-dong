@@ -38,6 +38,7 @@ Kết thúc bằng: **"Bạn nói 'duyệt' thì mình làm."** Không viết co
 - Chạy nhanh cả luồng và chụp hình: `node --experimental-websocket .claude/skills/new-motion-game/choi-thu.mjs <mã-game> <số người> <số giây>`. Game mới cần có `debug` (`state`, `calls`, `tris`, `skip`) như game 04.
 - Game Chạy thêm map và mức: `... choi-thu.mjs 03-chay-vuot-chuong-ngai 2 75 bien-khoi de,kho`. Công cụ tua nhanh tới cuối nên các lần trượt ở giây 75 là giả, bỏ qua.
 - Chụp thử cả khung 16:9 và 4:3.
+- Game chấm tư thế: ngoài người giả, cho MediaPipe thật nhìn người 3D (`Nguoi` trong `games/06-xuyen-tuong/models.js`) ở nhiều góc máy, chế độ VIDEO.
 - Máy này không có Python, chỉ dùng Node. Lệnh quá dài không chạy được: ghi ra file rồi chạy.
 - Cần câu đọc mới: `node .claude/skills/new-motion-game/tao-giong.mjs <ten-file> "Câu!"`, gửi người dùng nghe trước khi đưa lên.
 - Không khẳng định "mượt" khi mới chạy trên máy tính.

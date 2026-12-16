@@ -5,7 +5,7 @@ Mức chắc chắn: **[iPad]** đã đo trên iPad thật, **[Máy]** mới ki�
 
 ## Mốc đã đạt (1 người, Bóng bàn)
 60 FPS, khung chậm nhất 27 ms, AI 20 lần/giây (29 ms/lần), nét 1600×900, cảnh khoảng 57 nghìn tam giác và 40 lần vẽ. Bản 2 người của cảnh này khoảng 69 nghìn tam giác, 63 lần vẽ, **chưa đo trên iPad**.
-Chạy cầu vồng, map Biển khơi, 1 người: 59,9 FPS, khựng 1 lần 146 ms, AI 20 lần/giây, nét 1600×900 (bản `acc8b82`). 2 người: **chưa đo trên iPad**.
+Chạy cầu vồng, map Biển khơi, 1 người: 60 FPS, khung chậm nhất 33 ms, không khựng, AI 20 lần/giây, nét 1600×900 (bản `1f8b503`). 2 người: **chưa đo trên iPad**.
 
 ## Quy tắc
 **Âm thanh**
@@ -21,6 +21,8 @@ Chạy cầu vồng, map Biển khơi, 1 người: 59,9 FPS, khựng 1 lần 146
 - Đo động tác theo "thân người" (vai tới hông), không theo điểm ảnh, để bé cao thấp, xa gần dùng chung ngưỡng.
 
 **Vẽ 3D**
+- Tường có lỗ: dựng hình học cắt sẵn từ đường viền (khoảng 6 ms mỗi dáng trên máy), làm hết trước khi đếm ngược, lúc chơi chỉ đổi hình. Không vẽ lại ảnh lớn lúc đang chơi. [Ngừa]
+- Người bằng ống và cầu: mọi tay chân của 2 bạn gộp vào 2 lô `InstancedMesh`, thêm 2 lô cho viền sáng. [Máy]
 - Vật giống nhau (khán giả, cây, xu, hạt): `Batch` hoặc `InstancedMesh`, một lần vẽ cho cả nhóm. [iPad]
 - Vật đứng yên (sân, khán đài): gộp bằng `merge()` thành một hình. [iPad]
 - Chuyển động lặp của đám đông: tính trong shader (`onBeforeCompile` + biến thời gian), không cập nhật từng con mỗi khung. [iPad]
@@ -36,7 +38,7 @@ Chạy cầu vồng, map Biển khơi, 1 người: 59,9 FPS, khựng 1 lần 146
 **Giao diện**
 - Icon động trên menu: chụp sẵn 24 hình 3D vào một ảnh WebP (khoảng 0,5 MB), vẽ từng hình ra `<canvas>` 15 lần/giây, không chạy Three.js ở menu. Tạo bằng `tao-icon.mjs`. [Máy]
 - Không để chiều cao phần tử chỉ dựa vào `aspect-ratio` khi con của nó cao theo `%`: Safari iPad lấy chiều cao theo nội dung, làm hình lệch. Đặt chiều cao rõ ràng hoặc dùng `<canvas>` với `object-fit: cover`. Chrome không bị nên thử trên máy tính không thấy. [iPad: lỗi]
-- Hình lớn bật lên lúc đang chơi: dùng ảnh WebP giải nén trước (`decode()`), đặt sẵn trong trang với `will-change` và độ mờ .001, không chèn emoji lớn lúc đó. [Ngừa, chờ đo lại]
+- Hình lớn bật lên lúc đang chơi: dùng ảnh WebP giải nén trước (`decode()`), đặt sẵn trong trang với `will-change` và độ mờ .001, không chèn emoji lớn lúc đó. [iPad, 1 lượt]
 - Chỉ sửa chữ trên màn hình khi giá trị đổi, không sửa mỗi khung.
 - CSS của mỗi game nằm trong một lớp riêng (ví dụ `.bb`), vì các game chung một trang.
 
