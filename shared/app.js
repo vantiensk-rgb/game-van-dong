@@ -96,7 +96,7 @@ function tools() {
   add('🔊 Thử tiếng', thuTieng);
   add('📋 Lấy kết quả', () => report());
   if (gui.co) add(gui.bat ? '📤 Tự gửi: bật' : '📤 Tự gửi: tắt', () => { gui.bat = !gui.bat; tools(); });
-  const a = document.createElement('a'); a.href = 'games/00-test-camera/'; a.textContent = '📷 Test camera'; t.append(a); const nh = document.createElement('small'); nh.textContent = 'Nhạc: “Carefree”, “Pixelland”, “Flying Kerfuffle” – Kevin MacLeod (incompetech.com), CC BY 4.0'; t.append(nh);
+  const a = document.createElement('a'); a.href = 'games/00-test-camera/'; a.textContent = '📷 Test camera'; t.append(a); const a2 = document.createElement('a'); a2.href = 'games/00-test-tieng/'; a2.textContent = '🔉 Test tiếng TV'; t.append(a2); const nh = document.createElement('small'); nh.textContent = 'Nhạc: “Carefree”, “Pixelland”, “Flying Kerfuffle” – Kevin MacLeod (incompetech.com), CC BY 4.0'; t.append(nh);
 }
 async function open(it) {
   if (opening) return; opening = true;
