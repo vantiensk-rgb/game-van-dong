@@ -22,7 +22,8 @@ export const audio = {
   unlock() {
     try {
       if (!ac) {
-        try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+        // Không dùng 'playback': qua adapter HDMI, iOS đưa kiểu này vào đường có bộ đệm, tiếng trễ ~2,5 giây và méo. 'play-and-record' đi đường thời gian thực (bài học 49)
+        try { if (navigator.audioSession) navigator.audioSession.type = 'play-and-record'; } catch (e) {}
         // 48 kHz giống HDMI và loa iPad: cắm TV không phải đổi tần số giữa chừng (méo tiếng)
         const AC = window.AudioContext || window.webkitAudioContext; try { ac = new AC({ sampleRate: 48000 }); } catch (e) { ac = new AC(); }
         master = ac.createGain(); master.gain.value = audio.muted ? 0 : TO;
