@@ -20,5 +20,5 @@ if (viec.length) {
   fs.writeFileSync(TAM + '/ds.txt', ds.join('\n')); const r = spawnSync('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', '.claude/skills/new-motion-game/nghe-thu.ps1', TAM + '/ds.txt'], { encoding: 'utf8', maxBuffer: 1e8 }); if (r.status) throw Error(r.stderr);
   for (const l of r.stdout.trim().split(/\r?\n/)) { const [p, nghe, ch] = l.split('\t'), u = UV[p]; u.nghe = nghe; u.diem = (nghe === u.v.dung ? +ch : -+ch) - Math.max(0, u.giay - 1.15) * 900 - Math.max(0, .5 - u.giay) * 2000; } // dài bất thường là bị kéo đuôi
   let ro = 0; for (const v of viec) { const b = Object.values(UV).filter(u => u.v === v).sort((a, c) => c.diem - a.diem), u = b[0], dung = b.filter(x => x.nghe === v.dung).length; ghi(`${dir}/${v.f}.wav`, u.d, u.sr); if (u.nghe === v.dung) ro++; if (dung < 4 || u.giay > 1.3) console.log(`${v.f}: nghe đúng ${dung}/8, chọn bản "${u.nghe}" ${u.giay.toFixed(2)} giây`); }
-  console.log(`${giong}: ${ro}/${viec.length} từ có bản nghe đúng`); fs.rmSync(TAM, { recursive: true, force: true });
+  console.log(`${giong}: ${ro}/${viec.length} từ có bản nghe đúng`); const { len48k } = await import('./len-48k.mjs'); for (const v of viec) len48k(`${dir}/${v.f}.wav`); // lên 48 kHz cho TV fs.rmSync(TAM, { recursive: true, force: true });
 }
