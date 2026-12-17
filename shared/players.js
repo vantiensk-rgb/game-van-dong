@@ -1,5 +1,6 @@
 // Gán P1/P2 theo vị trí đứng và nhận động tác: đổi làn, nhảy, ngồi.
 // Mọi ngưỡng tính theo chiều dài thân (vai→hông) nên bé cao thấp, đứng xa gần đều dùng được.
+import { theoKhoa, taoKhoa, vung } from './khoa-nguoi.js';
 export const COLORS = ['#2ec4ff', '#ff8a2b'];
 const MAC_DINH = { jump: 0.17, duck: 0.38, side: 0.42, grace: 0.18 }; // game truyền ngưỡng riêng theo mức chơi (xem MUC ở game 03)
 const mid = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
@@ -10,7 +11,7 @@ export function measure(p, aspect) {
 }
 
 class Player {
-  constructor(i, cfg) { this.i = i; this.setLevel(cfg); this.pose = null; this.lastSeen = -1e9; this.m = null; this.reset(); }
+  constructor(i, cfg) { this.i = i; this.setLevel(cfg); this.pose = null; this.khoa = this.cho = null; this.daMat = false; this.lastSeen = -1e9; this.m = null; this.reset(); }
   setLevel(cfg) { this.cfg = { ...MAC_DINH, ...cfg }; }
   reset() { this.base = null; this.lane = 0; this.duck = false; this.jumpAt = -1e9; this.duckAt = -1e9; this.armed = true; this.oddSince = 0; this.samples = []; this.jumps = 0; this.ducks = 0; }
   seen(now, ms = 900) { return now - this.lastSeen < ms; }
@@ -48,22 +49,27 @@ class Player {
     const s = this.samples; if (!s.length) return false;
     const med = f => { const a = s.map(f).sort((x, y) => x - y); return a[a.length >> 1]; };
     this.base = { x: med(q => q.m.x), sy: med(q => q.m.sy), hy: med(q => q.m.hy), torso: med(q => q.m.torso) };
+    if (this.seen(now) || !this.khoa) this.khoa = taoKhoa(this.base); // từ đây chỉ theo đúng bé này
     this.lane = 0; this.duck = false; this.armed = true; this.jumpAt = this.duckAt = -1e9; this.oddSince = now; return true;
   }
 }
+
+// Ai gần camera hơn: cổ chân nằm thấp hơn trong hình. Không dùng riêng cỡ người, vì người lớn phía sau có thể to hơn bé
+const gan = q => Math.min(1, Math.max(q.p[15].y, q.p[16].y)) + q.m.torso * .5;
 
 export class Players {
   constructor(n, cfgs = []) { this.list = Array.from({ length: n }, (_, i) => new Player(i, cfgs[i])); }
   update(poses, aspect, now) {
     const L = this.list, ps = poses.map(p => ({ p, m: measure(p, aspect) })).filter(q => q.m.ok);
-    if (!ps.length) return;
+    if (L.every(a => a.khoa)) return theoKhoa(L, ps, aspect, now);
+    vung.het = 0; if (!ps.length) return; // đang xếp chỗ: chưa khóa, cho AI thấy hết
     if (L.length === 1) {
-      // Giữ đúng người đang chơi: gần vị trí cũ nhất, chưa có thì lấy người to nhất (gần camera nhất)
-      const a = L[0]; ps.sort((u, v) => a.seen(now) ? Math.abs(u.m.cx - a.m.cx) - Math.abs(v.m.cx - a.m.cx) : v.m.torso - u.m.torso);
+      // Giữ đúng người đang chơi: gần vị trí cũ nhất, chưa có thì lấy người gần camera nhất
+      const a = L[0]; ps.sort((u, v) => a.seen(now) ? Math.abs(u.m.cx - a.m.cx) - Math.abs(v.m.cx - a.m.cx) : gan(v) - gan(u));
       a.feed(ps[0].p, aspect, now); return;
     }
     if (ps.length >= 2) { // người bên trái là P1, bên phải là P2
-      const two = ps.sort((u, v) => v.m.torso - u.m.torso).slice(0, 2).sort((u, v) => u.m.cx - v.m.cx);
+      const two = ps.sort((u, v) => gan(v) - gan(u)).slice(0, 2).sort((u, v) => u.m.cx - v.m.cx);
       const bothLeft = two[1].m.cx < 0.42, bothRight = two[0].m.cx > 0.58;
       if (!bothLeft && !bothRight) { L[0].feed(two[0].p, aspect, now); L[1].feed(two[1].p, aspect, now); return; }
       ps.length = 0; ps.push(bothLeft ? two[0] : two[1]);

@@ -5,6 +5,7 @@
 | `app.js` | Trang gốc: bật camera/AI/tiếng một lần, menu, mở và đóng game |
 | `pose.js`, `pose-worker.js` | Camera + MediaPipe ở luồng riêng, trả về 17 điểm COCO đã lật gương; người giả `?gialap` |
 | `players.js` | Gán P1/P2 theo vị trí, nhận đổi làn / nhảy / ngồi, ngưỡng động tác do game truyền vào |
+| `khoa-nguoi.js` | Khóa vào đúng bé từ lúc đếm ngược, bỏ qua người lạ, bôi đen phần hình ngoài các bé trước khi đưa cho AI |
 | `swing.js` | Nhận cú vung tay: tốc độ cổ tay so với vai, tay trái hoặc phải |
 | `hand-ui.js` | Bấm nút `[data-hand]` bằng cách giơ tay giữ khoảng 1 giây |
 | `tay-chon.js` | Con trỏ tay riêng từng bé trong lúc chơi, giữ trên ô để chọn (game 08) |

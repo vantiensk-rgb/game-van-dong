@@ -1,5 +1,6 @@
 // Camera + nhận dạng tư thế. Trả về danh sách người, mỗi người 17 điểm COCO, đã lật gương.
 // Vòng AI tách khỏi vòng vẽ. Ưu tiên luồng riêng (worker), hỏng thì lùi về luồng chính.
+import { vungChe } from './khoa-nguoi.js';
 const VER = '0.10.21';
 const BASE = `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${VER}`;
 const MODEL = 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task';
@@ -13,6 +14,7 @@ video.muted = true; video.playsInline = true; video.setAttribute('playsinline', 
 export const pose = {
   video, mode: 'none', backend: '–', n: 2, poses: [], aspect: 4 / 3, ms: 0, error: '', cameraOn: false,
   minGap: 45,               // mili giây tối thiểu giữa hai lần AI (~20 lần/giây)
+  cham: false,              // màn chọn bằng tay (menu, kết quả): AI chỉ cần ~10 lần/giây, đỡ nóng máy
   stamps: [],
   on(fn) { subs.add(fn); return () => subs.delete(fn); },
   rate() { const now = performance.now(); while (stamps()[0] < now - 2000) pose.stamps.shift(); return pose.stamps.length / 2; },
@@ -66,6 +68,13 @@ async function loadMain() {
   pose.mode = 'main'; pose.minGap = 62;
 }
 
+let cv = null;
+function cheHinh() { // luồng chính: bôi đen vùng ngoài các bé, giống pose-worker.js
+  const che = vungChe(performance.now()); if (!che) return video;
+  cv ||= document.createElement('canvas'); const W = video.videoWidth, H = video.videoHeight; if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+  const g = cv.getContext('2d'); g.drawImage(video, 0, 0); g.fillStyle = '#000'; for (const [a, b, c, d] of che) g.fillRect(a * W, b * H, (c - a) * W, (d - b) * H); return cv;
+}
+
 async function openCamera() {
   if (!navigator.mediaDevices?.getUserMedia) throw new Error('Trình duyệt không cho dùng camera. Hãy mở bằng link https.');
   video.srcObject?.getTracks().forEach(t => t.stop());
@@ -93,16 +102,16 @@ function tick(now) {
   if (!pose.cameraOn || video.readyState < 2 || !video.videoWidth) return;
   pose.aspect = video.videoWidth / video.videoHeight;
   if (busy) { if (now - busySince > (pose.stamps.length ? 6000 : 25000)) { pose.error = 'AI không trả lời'; dropWorker(); } return; }
-  if (now - lastSent < pose.minGap || video.currentTime === lastVideoTime) return;
+  if (now - lastSent < (pose.cham ? Math.max(95, pose.minGap) : pose.minGap) || video.currentTime === lastVideoTime) return;
   if (worker) {
     busy = true; busySince = lastSent = now; lastVideoTime = video.currentTime;
     const w = worker;
-    createImageBitmap(video).then(b => { if (w === worker) w.postMessage({ t: 'frame', bmp: b }, [b]); else b.close(); })
+    createImageBitmap(video).then(b => { if (w === worker) w.postMessage({ t: 'frame', bmp: b, che: vungChe(performance.now()) }, [b]); else b.close(); })
       .catch(e => { busy = false; pose.error = e.message; dropWorker(); });
   } else if (main) {
     lastSent = now; lastVideoTime = video.currentTime;
     const t0 = performance.now(); mainTs = Math.max(mainTs + 1, t0);
-    try { const r = main.detectForVideo(video, mainTs); emit(convert(r.landmarks || []), performance.now() - t0); }
+    try { const r = main.detectForVideo(cheHinh(), mainTs); emit(convert(r.landmarks || []), performance.now() - t0); }
     catch (e) { pose.error = e.message; }
   }
 }

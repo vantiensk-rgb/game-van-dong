@@ -5,8 +5,9 @@ import { measure } from './players.js';
 import { audio } from './audio.js';
 const HOLD = 1100;
 let stage, el, cur = { x: .5, y: .5 }, target = null, seenAt = -1e9, over = null, since = 0, coolUntil = 0;
+let bat = true;
 export const hand = {
-  enabled: true,
+  get enabled() { return bat; }, set enabled(v) { bat = !!v; pose.cham = bat; }, // đang chọn bằng tay thì AI chạy chậm lại
   init(stageEl) { stage = stageEl; el = document.createElement('div'); el.id = 'hand'; el.innerHTML = '<i></i><b>✋</b>'; stage.append(el); pose.on(onPose); requestAnimationFrame(tick); }
 };
 function onPose(list) {

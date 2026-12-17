@@ -257,7 +257,7 @@ export async function mount(app) {
     r.render(scene, cam);
   }
   function frame(now) {
-    if (!alive) return; raf = requestAnimationFrame(frame); const raw = (now - last) / 1000, dt = Math.min(.1, Math.max(0, raw)); last = now; Q.frame(raw);
+    if (!alive) return; raf = requestAnimationFrame(frame); if (Q.bo(now, !((state === 'try' || state === 'play') && !paused) && state !== 'count')) return; const raw = (now - last) / 1000, dt = Math.min(.1, Math.max(0, raw)); last = now; Q.frame(raw);
     if (state === 'try' || state === 'play') tickLive(dt, now); else if (state === 'ready') tickReady(now); else T += dt;
     draw(paused ? 0 : dt, now);
   }

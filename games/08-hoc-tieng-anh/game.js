@@ -102,7 +102,7 @@ export async function mount(app) {
     if (all) demNguoc();
   }
   function demNguoc() {
-    state = 'dem'; app.cam(pose.cameraOn ? 'small' : 'hide'); let k = 3;
+    state = 'dem'; P.list.forEach(p => p.calibrate(performance.now())); app.cam(pose.cameraOn ? 'small' : 'hide'); let k = 3;
     const go = () => { if (state !== 'dem') return; if (!k) return batDau(); view.innerHTML = `<div class="ta scr"><div class="num title f">${k}</div></div>`; audio.sfx('dem'); audio.say(['', 'Một', 'Hai', 'Ba'][k]); k--; later(go, 900); }; go();
   }
 
@@ -205,7 +205,7 @@ export async function mount(app) {
     for (const k in B) B[k].end(); r.render(scene, cam);
   }
   function frame(now) {
-    if (!alive) return; raf = requestAnimationFrame(frame); const raw = (now - last) / 1000, dt = Math.min(.1, Math.max(0, raw)); last = now; W = stage.w; H = stage.h; Q.frame(raw);
+    if (!alive) return; raf = requestAnimationFrame(frame); if (Q.bo(now, true)) return; const raw = (now - last) / 1000, dt = Math.min(.1, Math.max(0, raw)); last = now; W = stage.w; H = stage.h; Q.frame(raw);
     if (state === 'play') tickLive(dt, now); else if (state === 'ready') tickReady(now); draw(paused ? 0 : dt, now);
   }
   await taiCss; W = stage.w; H = stage.h; hinh.forEach(h => { h.material.map = texHoi; h.visible = true; }); chuDe(); draw(0, last); hinh.forEach(h => { h.visible = false; }); raf = requestAnimationFrame(frame); // vẽ thử một lần để dựng sẵn mọi vật liệu

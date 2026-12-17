@@ -18,6 +18,7 @@ Chạy cầu vồng, map Biển khơi, 1 người: 60 FPS, khung chậm nhất 3
 
 **Vòng lặp và AI**
 - Vòng vẽ tách khỏi AI. AI chạy ở worker, tối đa khoảng 20 lần/giây. [iPad]
+- Người lạ trong hình: `Players` tự khóa từng bé khi gọi `calibrate()` (lúc đếm ngược), AI chỉ được thấy vùng quanh các bé (`shared/khoa-nguoi.js`). Game mới chỉ cần gọi `calibrate()` trước khi chơi. Bôi đen hình tốn thêm vài ms mỗi lần AI, chưa đo trên iPad. Thử: `node .claude/skills/new-motion-game/thu-khoa-nguoi.mjs`. [Máy]
 - AI trễ, nên luật chơi phải cho sớm/muộn. Bóng bàn mức Khó: sớm 0,5 giây, muộn 0,36 giây; người lớn trúng 26/29. [iPad]
 - Đo động tác theo "thân người" (vai tới hông), không theo điểm ảnh, để bé cao thấp, xa gần dùng chung ngưỡng.
 
@@ -31,6 +32,7 @@ Chạy cầu vồng, map Biển khơi, 1 người: 60 FPS, khung chậm nhất 3
 - Vật ở xa dùng khối ít cạnh. Không dùng bóng đổ thật, dùng vệt tối mờ dưới chân. [iPad]
 - Khu vườn game 08: 24 nghìn tam giác, 7–10 lần vẽ, kể cả 2 người (cây, đồi, hàng rào, hoa gộp một hình). 1 người: 60 FPS, khung chậm nhất 86 ms. [iPad, 1 lượt]
 - Dùng `Quality` để tự hạ độ nét khi FPS thấp. [Ngừa]
+- Đỡ nóng máy: độ nét tối đa 1440×810 (TV không nhận hơn). Đầu vòng vẽ gọi `if (Q.bo(now, cham)) return;`, `cham` = màn ít chuyển động (menu, xếp chỗ, kết quả, tạm dừng) thì chỉ vẽ 30 hình/giây. Game ít chuyển động nhanh (08) luôn 30. `hand.enabled = true` tự hạ AI còn 10 lần/giây. "Lấy kết quả" có dòng "Hình 3D vẽ thật". [Máy]
 - Nhân vật mờ: vẽ lượt độ sâu trước rồi mới vẽ màu. [iPad]
 - Vật liệu cần mặt phẳng: `defines.KHONG_CONG`, vì `kit3d.js` mặc định uốn cong mặt đất. [Máy]
 - Game nhiều map: chỉ dựng map đang chọn, đổi map thì `dispose()` nhóm vật cũ. Chơi 2 người: riêng phần cảnh khoảng 30 nghìn tam giác, cả khung hình dưới khoảng 70 nghìn, 33–38 lần vẽ. [Máy]
