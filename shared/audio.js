@@ -1,4 +1,5 @@
 // Âm thanh tự tạo bằng Web Audio, không cần file. Chỉ bật sau lần chạm đầu tiên.
+const TO = 0.63; // âm lượng tổng: để dư khoảng trống, qua HDMI lên TV không bị vỡ tiếng
 let ac, master, musicGain, timer, step = 0, nextT = 0, tempo = 0.16, talk = [];
 // Câu đọc ghi sẵn trong shared/voice/ (xem README ở đó). Không dùng speechSynthesis: làm hình khựng ~0,3 giây trên iPad.
 const CAU = {
@@ -22,16 +23,19 @@ export const audio = {
     try {
       if (!ac) {
         try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
-        ac = new (window.AudioContext || window.webkitAudioContext)();
-        master = ac.createGain(); master.gain.value = audio.muted ? 0 : 0.9;
-        const c = ac.createDynamicsCompressor(); master.connect(c).connect(ac.destination);
+        // 48 kHz giống HDMI và loa iPad: cắm TV không phải đổi tần số giữa chừng (méo tiếng)
+        const AC = window.AudioContext || window.webkitAudioContext; try { ac = new AC({ sampleRate: 48000 }); } catch (e) { ac = new AC(); }
+        master = ac.createGain(); master.gain.value = audio.muted ? 0 : TO;
+        // Chỉ chặn đỉnh, không nén: bộ nén mặc định nén rất mạnh làm tiếng phập phồng, méo trên loa TV
+        const c = ac.createDynamicsCompressor(); c.threshold.value = -2; c.knee.value = 0; c.ratio.value = 20; c.attack.value = 0.002; c.release.value = 0.1;
+        master.connect(c).connect(ac.destination);
         musicGain = ac.createGain(); musicGain.gain.value = 0.22; musicGain.connect(master);
         loadClips(); for (const k of ['phao', 'votay', 'reo']) clips['_' + k] = VE[k]();
       }
       ac.resume();
     } catch (e) {}
   },
-  setMuted(m) { audio.muted = m; if (master) master.gain.value = m ? 0 : 0.9; },
+  setMuted(m) { audio.muted = m; if (master) master.gain.value = m ? 0 : TO; },
   sfx(k) { if (!ac || ac.state !== 'running') return; try { SFX[k]?.(ac.currentTime); } catch (e) {} },
   // bai: tên trong BAI; bỏ trống thì dùng giai điệu tự tạo
   music(on, fast = 0, bai = null) {

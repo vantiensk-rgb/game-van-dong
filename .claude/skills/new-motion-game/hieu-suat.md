@@ -13,6 +13,7 @@ Chạy cầu vồng, map Biển khơi, 1 người: 60 FPS, khung chậm nhất 3
 - Câu đọc là file WAV trong `shared/voice/`, phát qua Web Audio bằng `audio.say('câu')`. Câu mới: tạo file bằng `tao-giong.mjs`, thêm 1 dòng vào `CAU` trong `shared/audio.js`. [iPad]
 - Giọng riêng của game có nhiều từ: để trong thư mục game, nạp bằng `audio.nap()` khi chọn chủ đề, thoát game thì `audio.bo()`. Không dồn vào `CAU` vì mọi game sẽ phải tải. [Máy]
 - Nhạc nền là file AAC trong `shared/music/`, mono, khoảng 1 phút, lặp đúng số nhịp, có đệm 0,25 giây hai đầu để độ trễ bộ nén không lộ chỗ nối. Gọi `audio.music(true, 0, 'tên')`. [Máy]
+- Lên TV qua HDMI: không dùng bộ nén mặc định (`createDynamicsCompressor()` để nguyên) vì làm méo tiếng trên loa TV; để dư khoảng trống (âm lượng tổng 0,63); AudioContext 48 kHz. Xem `shared/audio.js`. [Máy, chờ nghe trên TV]
 - Tiếng dài nhiều lớp (pháo hoa, vỗ tay, reo): tính sẵn một lần lúc mở rồi phát lại, không tạo hàng chục nốt lúc đang chơi. [Máy]
 - Nhạc và giọng của người khác: kiểm giấy phép từng bài, ghi nguồn trong README của thư mục và ở menu nếu giấy phép yêu cầu.
 
