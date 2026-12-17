@@ -93,10 +93,10 @@ function tools() {
   add('📐 Căn TV', calib);
   add(audio.muted ? '🔇 Tiếng: tắt' : '🔊 Tiếng: bật', () => { audio.setMuted(!audio.muted); store.set('tat-tieng', audio.muted); tools(); });
   add(stats.hidden ? '📊 Số đo: ẩn' : '📊 Số đo: hiện', () => { stats.hidden = !stats.hidden; store.set('so-do', !stats.hidden); tools(); });
-  add('🔊 Thử tiếng', thuTieng);
   add('📋 Lấy kết quả', () => report());
   if (gui.co) add(gui.bat ? '📤 Tự gửi: bật' : '📤 Tự gửi: tắt', () => { gui.bat = !gui.bat; tools(); });
-  const a = document.createElement('a'); a.href = 'games/00-test-camera/'; a.textContent = '📷 Test camera'; t.append(a); const a2 = document.createElement('a'); a2.href = 'games/00-test-tieng/'; a2.textContent = '🔉 Test tiếng TV'; t.append(a2); const nh = document.createElement('small'); nh.textContent = 'Nhạc: “Carefree”, “Pixelland”, “Flying Kerfuffle” – Kevin MacLeod (incompetech.com), CC BY 4.0'; t.append(nh);
+  // Trang thử (không có nút, mở bằng link khi cần): games/00-test-camera/, games/00-test-tieng/
+  const nh = document.createElement('small'); nh.textContent = 'Nhạc: “Carefree”, “Pixelland”, “Flying Kerfuffle” – Kevin MacLeod (incompetech.com), CC BY 4.0'; t.append(nh);
 }
 async function open(it) {
   if (opening) return; opening = true;
@@ -106,15 +106,6 @@ async function open(it) {
   opening = false;
 }
 function message(t) { const d = document.createElement('div'); d.id = 'rep'; d.style.inset = '30cqh 20cqw'; const p = document.createElement('p'); p.textContent = t; const b = document.createElement('button'); b.className = 'btn'; b.textContent = 'Đóng'; b.onclick = () => d.remove(); d.append(p, b); over.append(d); }
-
-// Thử tiếng trên TV: vòng tròn chớp sáng đúng lúc phát tiếng tích. Tiếng nghe sau chớp sáng = độ trễ qua HDMI
-function thuTieng() {
-  audio.unlock(); const d = document.createElement('div'); d.id = 'rep'; d.style.inset = '12cqh 22cqw'; d.style.textAlign = 'center';
-  d.innerHTML = `<p style="font-size:4cqh">Nhìn vòng tròn, nghe tiếng tích</p><div id="chop" style="flex:none;width:22cqh;height:22cqh;margin:2cqh auto;border-radius:50%;background:#334"></div><p id="tre" style="font-size:3cqh"></p><button class="btn">Thử lại</button><button class="btn alt">Đóng</button>`;
-  over.append(d); const [lai, dong] = d.querySelectorAll('button'), c = d.querySelector('#chop');
-  const chay = () => { const t = audio.tre(); d.querySelector('#tre').textContent = t ? `${t.hz} Hz · Safari báo trễ: cơ bản ${t.base ?? '?'} ms, ra loa ${t.out ?? '?'} ms` : 'Chưa bật được tiếng, chạm lại nút Thử lại'; audio.thu(() => { c.style.background = '#fff'; setTimeout(() => c.style.background = '#334', 120); }); };
-  lai.onclick = chay; dong.onclick = () => d.remove(); chay();
-}
 
 function calib() {
   stage.setMode('tv'); tools();

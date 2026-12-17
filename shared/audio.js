@@ -49,12 +49,6 @@ export const audio = {
   clips,
   // Độ trễ tiếng Safari báo (ms). outputLatency có thể chưa có trên Safari: khi đó là null
   tre() { if (!ac) return null; const ms = x => x == null || isNaN(x) ? null : Math.round(x * 1000); return { hz: ac.sampleRate, base: ms(ac.baseLatency), out: ms(ac.outputLatency) }; },
-  // Thử tiếng: 4 tiếng tích, mỗi tiếng gọi chop() đúng lúc lẽ ra phải nghe thấy, rồi đọc một câu. Trả về số giây
-  thu(chop) {
-    if (!ac || ac.state !== 'running') return 0; const t0 = ac.currentTime + .3;
-    for (let i = 0; i < 4; i++) { const t = t0 + i * .8, o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = 1000; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.8, t + .004); g.gain.setTargetAtTime(0, t + .06, .02); o.connect(g).connect(master); o.start(t); o.stop(t + .2); setTimeout(() => chop(i), (t - ac.currentTime) * 1000); }
-    setTimeout(() => audio.say('Giỏi quá'), (t0 + 3.3 - ac.currentTime) * 1000); return 5;
-  },
   say(t) { // đọc câu ghi sẵn cho bé chưa biết chữ; câu mới cắt câu cũ
     if (!CAU[t]) { console.warn('Chưa có giọng đọc:', t); return; } audio.doc([t]);
   },
