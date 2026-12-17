@@ -30,6 +30,10 @@ a{color:#ffd23f}
   <button data-k="wa44"><b>B</b>Web Audio 44,1 kHz</button>
   <button data-k="wapb"><b>C</b>Web Audio, bộ đệm lớn</button>
   <button data-k="tag"><b>D</b>Thẻ &lt;audio&gt; thường</button>
+  <button data-k="wa48" data-s="ambient"><b>E</b>Web Audio, kiểu “ambient”</button>
+  <button data-k="wa48" data-s="transient"><b>F</b>Web Audio, kiểu “transient”</button>
+  <button data-k="wa48" data-s="play-and-record"><b>G</b>Web Audio, kiểu “play-and-record”</button>
+  <button data-k="tag" data-s="ambient"><b>H</b>Thẻ &lt;audio&gt;, kiểu “ambient”</button>
 </div>
 <div id="ghi">Kết quả từng lần bấm hiện ở đây. Chụp màn hình gửi lại nhé.</div>
 <p><a href="../../">← Về menu game</a></p>
@@ -81,7 +85,10 @@ async function theAudio() {
 
 const TEN = { wa48: 'A · Web Audio 48 kHz', wa44: 'B · Web Audio 44,1 kHz', wapb: 'C · Web Audio bộ đệm lớn', tag: 'D · Thẻ <audio>' };
 nut.forEach(b => b.onclick = async () => {
-  nut.forEach(x => x.disabled = true); viet(TEN[b.dataset.k] + ' (' + new Date().toLocaleTimeString('vi-VN') + ')');
+  nut.forEach(x => x.disabled = true);
+  // Kiểu phiên tiếng của Safari. Mặc định (auto) coi là phát nhạc, phim: có thể đi đường có bộ đệm, trễ vài giây qua adapter
+  if (navigator.audioSession) try { navigator.audioSession.type = b.dataset.s || 'auto'; } catch (e) {}
+  viet(b.querySelector('b').textContent + ' · ' + TEN[b.dataset.k].slice(4) + ' · kiểu phiên: ' + (navigator.audioSession ? navigator.audioSession.type : 'Safari không hỗ trợ') + ' (' + new Date().toLocaleTimeString('vi-VN') + ')');
   try { b.dataset.k === 'tag' ? await theAudio() : await webAudio(b.dataset.k); } catch (e) { viet('  lỗi: ' + (e.message || e)); }
   nut.forEach(x => x.disabled = false);
 });
