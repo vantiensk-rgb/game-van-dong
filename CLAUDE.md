@@ -25,6 +25,7 @@ Dự án làm các game vận động kiểu Kinect (Xbox 360) chạy trên trì
 ## Cách làm việc với người dùng
 - Trả lời bằng **tiếng Việt**, ngắn gọn, dùng gạch đầu dòng và bảng.
 - **Đề xuất trước, chỉ làm khi người dùng nói "duyệt".** Áp dụng cho cả game mới lẫn cập nhật game cũ. Game mới thì hỏi và trao đổi trước.
+- Người dùng nhắn **"chọn game PDF số X"** (tuyển tập 21 game) hoặc muốn làm/cập nhật game: dùng skill `new-motion-game`, theo đúng quy trình ở mục 0 (tóm tắt → gợi ý → câu hỏi kèm đề xuất → ~4 ảnh mô phỏng 3D → chờ "Duyệt").
 - Gặp lỗi hoặc rút ra quy tắc mới: **nhắc người dùng** và ghi vào `docs/05-loi-va-bai-hoc.md`. Liên quan hiệu suất thì ghi thêm vào `.claude/skills/new-motion-game/hieu-suat.md`. Tự làm, không đợi nhắc.
 - Repo là Public: **không đưa video, ảnh của các bé lên repo.** Hỏi trước khi push.
 - Thiếu dữ liệu thì hỏi ngắn, không đoán. Không bịa thông số, giá, tên.

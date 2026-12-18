@@ -1,2 +1,5 @@
 # Hình và video xem thử, chỉ để trên máy
 xem-thu/
+
+# Tuyển tập game (PDF), chỉ để trên máy
+*.pdf

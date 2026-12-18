@@ -1,19 +1,53 @@
 ---
 name: new-motion-game
-description: Quy trình tạo một game vận động mới (camera + nhận dạng tư thế) trong dự án D:\Dev\Game, từ đề xuất đến deploy và test trên iPad. Dùng khi người dùng muốn làm game mới hoặc sửa lớn một game.
+description: Quy trình tạo một game vận động mới (camera + nhận dạng tư thế) trong dự án D:\Dev\Game, từ đề xuất đến deploy và test trên iPad. Dùng khi người dùng muốn làm game mới, nhắn "chọn game PDF số X" (tuyển tập 21 game), hoặc muốn cập nhật/sửa một game.
 ---
 
 # Tạo game vận động mới
 
 Đọc `CLAUDE.md`, `docs/03-lo-trinh-game.md`, `docs/05-loi-va-bai-hoc.md` và **`hieu-suat.md`** (cùng thư mục skill này: quy tắc chạy mượt trên iPad, cách tìm chỗ khựng) trước.
 
+## 0. Quy trình chốt với người dùng (18/12/2026)
+Mỗi game làm trong **1 cửa sổ chat riêng**. Có **2 lần dừng** chờ người dùng. **Không viết code game trước khi người dùng nói "Duyệt".**
+
+| Bước | Việc | Chờ người dùng? |
+|---|---|---|
+| 1 | Người dùng nhắn "chọn game PDF số X" | |
+| 2 | Đọc PDF, tóm tắt game X: cách chơi, cơ chế, đồ họa trong ảnh mẫu | |
+| 3 | Gợi ý cách làm theo khuôn 4 game đã có (mục 1 bên dưới) | |
+| 4 | Liệt kê câu hỏi, **câu nào cũng kèm đề xuất** | **Dừng 1:** người dùng trả lời |
+| 5 | Làm khoảng 4 ảnh mô phỏng giao diện, kèm số đo hiệu suất | **Dừng 2:** người dùng nói "Duyệt" |
+| 6 | Viết game (mục 2), tự kiểm tra (mục 3), cập nhật tài liệu | |
+| 7 | **Hỏi trước khi push**, rồi deploy và hướng dẫn test iPad (mục 4) | Hỏi trước khi push |
+
+**Tuyển tập PDF:** `Tuyển Tập 21 Game Thực Tế Ảo Tương Tác Chuyển Động Cho Bé.pdf` ở thư mục gốc dự án, **không đưa lên git** (repo Public). Danh sách 21 game và ghi chú có trong `docs/03-lo-trinh-game.md`.
+- Đọc chữ: `pdftotext -enc UTF-8 -layout "<file>.pdf" <scratchpad>/pdf.txt` (không có `-enc UTF-8` thì hỏng dấu). Mỗi game bắt đầu bằng dòng `GAME NN / 21`. Read không đọc được PDF trên 20 MB, máy cũng không có `pdftoppm`.
+- Xem ảnh: người dùng sẽ cố gửi ảnh chụp. Không có thì mở PDF trong trình duyệt của app (`file:///D:/Dev/Game/<tên file>.pdf`) rồi chụp màn hình.
+- **Số thứ tự:** người dùng gọi theo số PDF (1–21). Thư mục game lấy số tiếp theo của dự án (09, 10…). Ghi đối chiếu ở cột "Số dự án" trong bảng tuyển tập ở `docs/03`.
+- **Game trùng** với game đã có hoặc đang để dành (vd PDF 13 = game 01): báo và hỏi người dùng gộp hay làm mới.
+
+**Đồ họa và ảnh mô phỏng:**
+- Ảnh mô phỏng chụp từ **cảnh 3D Three.js chạy thật**: trang demo trong `xem-thu/NN-ten-game/` (thư mục này không lên git), giống cách đã làm cho Bóng bàn, Xuyên tường. Lưu ảnh vào `xem-thu/NN-ten-game/`, gửi cho người dùng.
+- Cố gắng **đẹp gần như tranh trong PDF**: hoạt hình tươi sáng, trời mây, cầu vồng, lấp lánh. Được phép đơn giản hơn, mức như map Cầu vồng của game Chạy.
+- **Nhân vật giống người một chút** như trong tranh: đầu to, mặt có mắt mũi miệng, tóc, tay chân rõ. Không làm khối hình quá trừu tượng.
+- **Không chép nhân vật có bản quyền** (vd tranh mẫu có siêu nhân chữ S giống Superman): tự thiết kế màu, áo choàng, ký hiệu riêng (vd ngôi sao).
+- Kèm ảnh, báo số đo hiệu suất trên máy tính (draw calls, số tam giác) theo `hieu-suat.md`, để người dùng cân nhắc giữa đẹp và mượt.
+- Video mô phỏng chỉ làm khi người dùng yêu cầu.
+- Liệt kê các câu giọng đọc mới, tạo file tiếng (`tao-giong.mjs`) để người dùng nghe trước.
+
+**Duyệt kèm sửa:** "Duyệt, nhưng đổi X": sửa nhỏ (chữ, màu, số) thì làm luôn; sửa lớn (bố cục, cách chơi) thì làm lại ảnh và hỏi lại.
+
+**Cập nhật game cũ:** vẫn đề xuất trước và chờ "Duyệt". Ảnh mô phỏng chỉ làm khi đổi giao diện; sửa lỗi hay đổi thông số thì đề xuất bằng chữ là đủ.
+
 ## 1. Đề xuất (chưa viết code)
 Trình bày bằng tiếng Việt, dạng bảng/gạch đầu dòng:
 - Tên game, động tác chính, chế độ 1 người / 2 người chơi thế nào.
 - Luồng màn hình: chờ → chọn số người bằng tay → đếm ngược → chơi (60–90 giây) → kết quả.
+- Mức Dễ / Trung bình / Khó, chọn riêng từng bé (4 và 6 tuổi).
 - Cách nhận động tác từ các điểm COCO-17 (ví dụ đấm = cổ tay ra xa vai nhanh; nhảy = hông lên cao so với mức đứng; ngồi = hông xuống gần gối).
-- Rủi ro: động tác cần chiều sâu thì webcam không đo chính xác, phải ước lượng.
-Kết thúc bằng: **"Bạn nói 'duyệt' thì mình làm."** Không viết code trước khi người dùng duyệt.
+- Rủi ro: động tác cần chiều sâu thì webcam không đo chính xác, phải ước lượng hoặc đổi động tác.
+- Câu hỏi cho người dùng, mỗi câu kèm đề xuất.
+Kết thúc bằng: **"Bạn nói 'Duyệt' thì mình làm."** Không viết code game trước khi người dùng duyệt (trang demo cho ảnh mô phỏng thì được).
 
 ## 2. Làm
 - Tạo `games/NN-ten-game/game.js` (có `mount(app)` trả về `{ destroy() }`, xem game 03 làm mẫu) (NN là số thứ tự tiếp theo, tên không dấu, nối bằng gạch ngang) và `README.md` mô tả luật chơi.

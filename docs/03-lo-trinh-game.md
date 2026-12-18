@@ -54,6 +54,42 @@ Người dùng gửi ngày 16/12/2026 để tham khảo, **chưa duyệt làm ga
 | Phiêu lưu | Kinect: Disneyland Adventures | Khám phá công viên, trò chơi tương tác |
 | Phiêu lưu | Kinectimals | Nuôi thú ảo: vuốt ve, chơi bóng |
 
+**Tuyển tập 21 game AR** (người dùng gửi ngày 18/12/2026, file PDF để ngoài repo, không đưa lên vì repo Public)
+
+Người dùng gọi game theo **số PDF**. Khi bắt đầu làm game nào, ghi số thư mục dự án vào bảng đối chiếu dưới đây (quy trình ở skill `new-motion-game`, mục 0).
+
+| Số PDF | Số dự án (thư mục `games/`) |
+|---|---|
+| – | Chưa có game nào |
+
+| # | Nhóm | Game | Động tác chính | Trùng/gần game đã có | Ghi chú |
+|---|---|---|---|---|---|
+| 1 | Toàn thân | Bay Lượn Siêu Nhân | Dang tay, nghiêng người lái, nâng/hạ tay bay lên xuống | – | |
+| 2 | Toàn thân | Nhảy Dây Siêu Cấp | Bật nhảy đúng lúc dây quét qua | Gần ý tưởng 07 | |
+| 3 | Toàn thân | Võ Sĩ Kung Fu: Né Đòn | Ngồi xổm, nghiêng trái/phải, nhảy | Gần 03 | |
+| 4 | Toàn thân | Leo Núi Thám Hiểm | Với tay, nhấc gối chạm mỏm đá | – | Khó hơn: cần bắt cả đầu gối |
+| 5 | Toàn thân | Khiên Sao Bảo Vệ | Dang tay, bước ngang hứng sao, né thiên thạch | – | Dễ làm |
+| 6 | Toàn thân | Chèo Thuyền Vượt Thác | Kéo tay trái/phải như chèo | – | |
+| 7 | Toàn thân | Pháo Hoa Giậm Chân | Bước sang ô rồi giậm/nhảy | – | |
+| 8 | Toàn thân | Băng Qua Lưới Laser | Khom, nghiêng, ngồi xổm né tia | Gần 06 | Khó hơn: va chạm theo từng đoạn xương |
+| 9 | Toàn thân | Chạy Trốn Khủng Long | Chạy tại chỗ, nhảy | Gần 03, 07 | |
+| 10 | Toàn thân | Né Bóng Tuyết | Bước ngang giữa 3 làn | – | Dễ làm |
+| 11 | Toàn thân | Đi Trên Dây Thăng Bằng | Nghiêng người ngược chiều gió | – | |
+| 12 | Tay | Chém Hoa Quả | Vung tay chém, tránh bom | – | Dễ làm |
+| 13 | Tay | Đập Bong Bóng Đại Dương | Chạm tay vào bong bóng | **Trùng 01** | Dễ làm |
+| 14 | Tay | Thủ Môn Bắt Bóng | Vung tay, nhảy cản bóng | – | Bóng bay tới gần cần chiều sâu: tính theo thời gian, không theo độ xa tay |
+| 15 | Tay | Dàn Nhạc Không Khí | Gõ tay vào trống ảo | – | Cần âm thanh trễ thấp (bài học 49) |
+| 16 | Toàn thân | Đèn Xanh – Đèn Đỏ | Chạy tại chỗ rồi đứng im | – | Dễ làm. Búp bê phải tự vẽ |
+| 17 | Học tập | Phân Loại Rác | Hất rác vào 1 trong 3 thùng | – | Cần hình + giọng đọc cho bé 4 tuổi |
+| 18 | Học tập | Bắn Bóng Toán Học | Đập bóng mang đáp án cộng/trừ | Hợp kiểu 08 | Bé 4 tuổi: phạm vi 10, có giọng đọc |
+| 19 | Học tập | Đua Xe Nghiêng Người | Nghiêng vai lái, giơ 2 tay tăng tốc | – | 2 người cần tính thêm |
+| 20 | Hóa thân | Siêu Nhân Bắn Chưởng | Chụm tay nạp lực, đẩy tay bắn | – | Đẩy tay ra trước cần chiều sâu: đổi động tác (vd giơ 2 tay ngang ngực) |
+| 21 | Hóa thân | Nông Trại Thú Cưng | Vẫy tay, xoa đầu thú, ném bóng | – | 2 người cần tính thêm |
+
+Ghi chú về tuyển tập 21 game:
+- PDF gợi ý vẽ 2D (Canvas), dự án đã chốt **3D Three.js**: làm theo 3D.
+- Hình minh họa trong PDF là cảnh bé chơi trước TV với khung game 3D hoạt hình, khớp hướng dự án.
+
 Ghi chú khi phân tích:
 - Nhiều tựa trùng môn, nên chọn theo **môn hoặc kiểu chơi**, không theo tựa game.
 - Repo là Public: chỉ mượn ý tưởng cách chơi. Nhân vật, nhạc, hình ảnh phải tự làm hoặc dùng loại có giấy phép miễn phí.
