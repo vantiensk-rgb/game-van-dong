@@ -9,6 +9,7 @@ import { animal } from '/games/04-bong-ban/models.js';
 import { Nguoi, loChi, tuongLo } from '/games/06-xuyen-tuong/models.js';
 import { DANG } from '/games/06-xuyen-tuong/dang.js';
 import { CON } from '/games/08-hoc-tieng-anh/models.js';
+import { sieuNhan, tuThe, saoGeo } from '/games/09-bay-luon-sieu-nhan/models.js';
 const W = 400, H = 476, COT = 6, HANG = 4, N = COT * HANG, SS = 2, TAU = Math.PI * 2, X = Math.PI / 2;
 const r = new THREE.WebGLRenderer({ canvas: document.querySelector('#c'), antialias: true, preserveDrawingBuffer: true }); r.setPixelRatio(SS); r.setSize(W, H);
 const S = (a, w = 28, h = 20) => new THREE.SphereGeometry(a, w, h), Cy = (a, b, h, n = 28) => new THREE.CylinderGeometry(a, b, h, n), Bx = (x, y, z) => new THREE.BoxGeometry(x, y, z), V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -28,6 +29,16 @@ const band = (A, c1, c2, ao) => {
 const arm = (A, a, P) => { A.root.updateMatrixWorld(true); const v = P.clone(); A.body.worldToLocal(v); v.sub(a.position); const L = v.length(); a.quaternion.setFromUnitVectors(V(0, -1, 0), v.normalize()); a.scale.set(1, Math.min(2.2, Math.max(.8, L / .32)), 1); };
 
 const CANH = {
+  // Siêu nhân bay chéo qua vòng vàng giữa trời mây
+  '09-bay-luon-sieu-nhan'() {
+    const sc = base('#4fb8ff', '#fff0f8'), cam = new THREE.PerspectiveCamera(32, W / H, .1, 100); cam.position.set(0, .4, 7); cam.lookAt(0, .1, 0);
+    add(sc, [...RB.map((c, i) => [new THREE.TorusGeometry(5 - i * .26, .13, 8, 48, Math.PI), c, [0, -3.2, -9]]), ...[[-2.4, -2.3, 1.2], [2.3, -2.6, 1.4], [-1.2, 2.7, .8], [2.2, 2.2, .7]].flatMap(([x, y, s]) => [0, 1, 2, 3].map(k => [S(s * .6), 0xffffff, [x + (k - 1.5) * s * .55, y + (k % 2) * s * .2, -3], [0, 0, 0], [1, .7, .8]]))], flat(new THREE.MeshLambertMaterial({ vertexColors: true, emissive: 0x3a3a4a })));
+    const ring = add(sc, [[new THREE.TorusGeometry(1.05, .14, 16, 48), 0xffc21f], [new THREE.TorusGeometry(.86, .05, 8, 48), 0xffffff]], flat(new THREE.MeshPhongMaterial({ vertexColors: true, emissive: 0x6a4000, shininess: 90, specular: 0xffffff })));
+    const h = sieuNhan(0, 0, shiny, mat); sc.add(h); h.scale.setScalar(.95);
+    const sao = add(sc, [[saoGeo(.3, .1), 0xffe14d]], flat(new THREE.MeshPhongMaterial({ vertexColors: true, emissive: 0x7a5000, shininess: 80, specular: 0xffffff })));
+    return { sc, cam, at(u) { const a = u * TAU; tuThe(h, false, -2.2, Math.sin(a) * .18 - .2, .25 + Math.sin(a) * .05); h.position.set(.15 + Math.sin(a) * .08, -.35 + Math.sin(a) * .12, .4); h.userData.cape.rotation.x = Math.sin(a * 3) * .07;
+      ring.position.set(-.35, .05, -.6); ring.rotation.set(0, -.75, 0); ring.scale.setScalar(1 + Math.sin(a * 2) * .03); sao.position.set(-1.1, 1.25 + Math.sin(a) * .08, 0); sao.rotation.y = a; } };
+  },
   // Mèo nhảy giữa ba khối chữ A, B, C trong vườn
   '08-hoc-tieng-anh'() {
     const sc = base('#3db5ff', '#d6f5ff'), cam = new THREE.PerspectiveCamera(30, W / H, .1, 100); cam.position.set(0, 2.1, 7.6); cam.lookAt(0, 1.45, 0);

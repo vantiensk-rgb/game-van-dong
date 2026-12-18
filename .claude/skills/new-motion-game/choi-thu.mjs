@@ -32,6 +32,9 @@ try {
   // game 06: người giả tạo đúng dáng của tường (khoảng 1/6 số tường làm sai), lúc đếm thì đứng thẳng
   if (game.startsWith('06')) { for (const [i, k] of (mucs ? mucs.split(',') : []).entries()) await ev(`document.querySelector('.ages [data-i="${i}"][data-k="${k}"]')?.click()`);
     await ev(`(async()=>{const {fake}=await import('/shared/pose.js'),{DANG,diemGia}=await import('/games/06-xuyen-tuong/dang.js');for(const i of [0,1])fake[i].ve=(cx,A)=>{const d=__game.debug,b=d.state==='play'&&d.bai[i]?.[d.w],sai=(d.w*7+i*3)%6===4;let p=DANG.thang;if(b&&(d.pha.k==='toi'||d.pha.k==='qua')&&d.T-d.pha.t0>1)p=sai?(b.t==='thang'?DANG.y:DANG.thang):b.p;return diemGia(p,cx,A,.17+i*.04)}})()`); }
+  // game 09: người giả dang tay, nghiêng và giơ hạ tay để bay về vòng kế tiếp (khoảng 1/6 số vòng bỏ qua)
+  if (game.startsWith('09')) { for (const [i, k] of (mucs ? mucs.split(',') : []).entries()) await ev(`document.querySelector('.muc [data-i="${i}"][data-k="${k}"]')?.click()`);
+    await ev(`(async()=>{const {fake}=await import('/shared/pose.js'),{MUC,Y}=await import('/games/09-bay-luon-sieu-nhan/level.js'),c=x=>Math.max(-1,Math.min(1,x));setInterval(()=>{const d=__game.debug;if(d.state!=='play')return;d.runs.forEach((R,i)=>{const f=fake[i],D=d.dk[i],M=MUC[d.ages[i]],o=R.vongs.find(q=>!q.xet);if(!o||(o.d*7|0)%6===3)return;const x=o.x+o.lac*Math.sin(d.t*1.6+o.ph),L=c(x/R.vung.xm),A=M.haiTang?(o.y>.7?.8:0):c(o.y>Y.giua?(o.y-Y.giua)/Y.len:(o.y-Y.giua)/Y.xuong);f.nghieng=c(f.nghieng+.18*(L-D.L));f.tay=M.haiTang?(A>0?.75:0):c(f.tay+.18*(A-D.A))})},40)})()`); }
   await wait(400); await chup('2-xep-cho');
   // người giả vung tay đều đặn; game khác thì thêm động tác ở đây (fake[i].jumpAt, squat, dx, hand)
   await ev(`(async()=>{const {fake}=await import('/shared/pose.js');setInterval(()=>{const d=__game.debug,b=d.ball;if(!b||b.ph!=='in'||b.danh)return;if(d.T>b.t0+b.T-.16){b.danh=1;if(Math.random()>.12)fake[b.i].swingAt=performance.now();}},10)})()`);

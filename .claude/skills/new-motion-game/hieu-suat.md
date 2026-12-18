@@ -32,6 +32,8 @@ Chạy cầu vồng, map Biển khơi, 1 người: 60 FPS, khung chậm nhất 3
 - Con vật trang trí: dưới khoảng 400 tam giác mỗi con (cầu 7×5, ống rỗng hai đầu, bỏ mặt không thấy). Đứng yên hay chuyển động thì nặng như nhau, số khối mới quyết định. [Máy]
 - Vật ở xa dùng khối ít cạnh. Không dùng bóng đổ thật, dùng vệt tối mờ dưới chân. [iPad]
 - Khu vườn game 08: 24 nghìn tam giác, 7–10 lần vẽ, kể cả 2 người (cây, đồi, hàng rào, hoa gộp một hình). 1 người: 60 FPS, khung chậm nhất 86 ms. [iPad, 1 lượt]
+- Game bay (09): cảnh dài 110 đơn vị, vẽ 2 bản nối nhau dùng chung hình, dời theo quãng bay; trời là ảnh dải màu 2×256 làm nền, chỉ vẽ lại khi đổi chặng (20 bước). 1 người khoảng 48 nghìn tam giác, 11–13 lần vẽ; 2 người khoảng 54 nghìn, 18 lần vẽ. [Máy, chưa đo iPad]
+- Vật bay về phía máy quay (vòng, mây giông): thôi vẽ khi đã qua người khoảng 1,2 đơn vị, kẻo phóng to che màn hình. [Máy]
 - Dùng `Quality` để tự hạ độ nét khi FPS thấp. [Ngừa]
 - Đỡ nóng máy: độ nét tối đa 1440×810 (TV không nhận hơn). Đầu vòng vẽ gọi `if (Q.bo(now, cham)) return;`, `cham` = màn ít chuyển động (menu, xếp chỗ, kết quả, tạm dừng) thì chỉ vẽ 30 hình/giây. Game ít chuyển động nhanh (08) luôn 30. `hand.enabled = true` tự hạ AI còn 10 lần/giây. "Lấy kết quả" có dòng "Hình 3D vẽ thật". [Máy]
 - Nhân vật mờ: vẽ lượt độ sâu trước rồi mới vẽ màu. [iPad]

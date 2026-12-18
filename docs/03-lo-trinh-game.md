@@ -11,6 +11,7 @@
 | 06 | **Xuyên tường** | Tạo dáng khớp lỗ trên tường, 2 bạn thi đấu | Trung bình | 🧪 3 mức, 12 dáng, lượt 3 phút 20 giây. Xong trên máy, chờ test iPad |
 | 07 | Chạy tại chỗ / nhảy dây ảo | Nâng gối, bật nhảy | Dễ | Ý tưởng |
 | 08 | **Học tiếng Anh** | Giơ tay chọn từ, xếp chữ cái. Nhiều chủ đề, làm trước Con vật và Màu sắc | Trung bình | 🧪 Chọn đáp án và Xếp chữ, 3 mức, 51 từ. iPad 1 người Chọn đáp án đã mượt, chờ test Xếp chữ và 2 người. Để dành: Xe cộ, Nghề nghiệp, Cơ thể, Đồ gia đình |
+| 09 | **Bay lượn siêu nhân** (PDF số 1) | Dang tay, nghiêng người lượn, giơ/hạ tay bay cao thấp. 1 người hoặc 2 người chung bầu trời | Trung bình | 🧪 3 mức, 3 chặng, lượt 81 giây. Xong trên máy (người giả), chờ test iPad |
 | – | **Menu chọn game** (`index.html` gốc) | Giơ tay chọn. 5 game mỗi hàng, thấy 2 hàng; quá 10 game thì vuốt hoặc chọn nút "Xem thêm" | Dễ | 🧪 Bố cục mới, chờ test iPad |
 
 Lưu ý: webcam thường không có chiều sâu như Kinect. Tennis và bóng bàn sẽ ước lượng theo tốc độ vung tay. Boxing, chạy và đập bóng thì làm tốt.
@@ -60,11 +61,11 @@ Người dùng gọi game theo **số PDF**. Khi bắt đầu làm game nào, gh
 
 | Số PDF | Số dự án (thư mục `games/`) |
 |---|---|
-| – | Chưa có game nào |
+| 1 | 09 (`games/09-bay-luon-sieu-nhan/`) |
 
 | # | Nhóm | Game | Động tác chính | Trùng/gần game đã có | Ghi chú |
 |---|---|---|---|---|---|
-| 1 | Toàn thân | Bay Lượn Siêu Nhân | Dang tay, nghiêng người lái, nâng/hạ tay bay lên xuống | – | |
+| 1 | Toàn thân | Bay Lượn Siêu Nhân | Dang tay, nghiêng người lái, nâng/hạ tay bay lên xuống | – | 🧪 Đã làm (game 09), chờ test iPad |
 | 2 | Toàn thân | Nhảy Dây Siêu Cấp | Bật nhảy đúng lúc dây quét qua | Gần ý tưởng 07 | |
 | 3 | Toàn thân | Võ Sĩ Kung Fu: Né Đòn | Ngồi xổm, nghiêng trái/phải, nhảy | Gần 03 | |
 | 4 | Toàn thân | Leo Núi Thám Hiểm | Với tay, nhấc gối chạm mỏm đá | – | Khó hơn: cần bắt cả đầu gối |

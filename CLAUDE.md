@@ -63,7 +63,8 @@ Game/
 │  ├─ 03-chay-vuot-chuong-ngai/ ← chạy 3D: 3 mức, mỗi map 1 file trong maps/
 │  ├─ 04-bong-ban/         ← bóng bàn 3D, 2 bạn cùng phe
 │  ├─ 06-xuyen-tuong/      ← tạo dáng chui qua tường, 2 bạn thi đấu
-│  └─ 08-hoc-tieng-anh/    ← học từ vựng: chọn đáp án, xếp chữ; thêm chủ đề xem README ở đó
+│  ├─ 08-hoc-tieng-anh/    ← học từ vựng: chọn đáp án, xếp chữ; thêm chủ đề xem README ở đó
+│  └─ 09-bay-luon-sieu-nhan/ ← bay xuyên vòng (PDF số 1): nghiêng người lượn, giơ/hạ tay bay cao thấp
 └─ .claude/skills/
    ├─ new-motion-game/     ← quy trình tạo game mới
    ├─ deploy-pages/        ← quy trình đưa lên GitHub Pages

@@ -122,7 +122,10 @@ export const fake = [{ dx: 0, squat: 0, jumpAt: -1e9, hand: null, off: false }, 
 function useFake() {
   pose.mode = 'fake'; pose.backend = 'giả lập'; loading = Promise.resolve();
   const K = { ArrowLeft: [0, 'l'], ArrowRight: [0, 'r'], ArrowUp: [0, 'u'], ArrowDown: [0, 'd'], a: [1, 'l'], d: [1, 'r'], w: [1, 'u'], s: [1, 'd'] };
-  const set = (e, on) => { const v = { Enter: 0, e: 1 }[e.key]; if (v != null && on && !e.repeat) fake[v].swingAt = performance.now(); const k = K[e.key]; if (!k || e.repeat) return; const f = fake[k[0]];
+  const set = (e, on) => { const v = { Enter: 0, e: 1 }[e.key]; if (v != null && on && !e.repeat) fake[v].swingAt = performance.now();
+    const b = { i: [0, 'tay', .25], k: [0, 'tay', -.25], j: [0, 'nghieng', -.5], l: [0, 'nghieng', .5], t: [1, 'tay', .25], g: [1, 'tay', -.25], f: [1, 'nghieng', -.5], h: [1, 'nghieng', .5] }[e.key]; // game 09: I/K giơ hạ tay, J/L nghiêng (P2: T/G, F/H)
+    if (b && on) { const f = fake[b[0]]; f[b[1]] = Math.max(-1, Math.min(1, (f[b[1]] || 0) + b[2])); return; }
+    const k = K[e.key]; if (!k || e.repeat) return; const f = fake[k[0]];
     if (k[1] === 'l') f.dx = on ? -0.8 : 0; if (k[1] === 'r') f.dx = on ? 0.8 : 0;
     if (k[1] === 'd') f.squat = on ? 1 : 0; if (k[1] === 'u' && on) f.jumpAt = performance.now(); };
   addEventListener('keydown', e => set(e, true)); addEventListener('keyup', e => set(e, false));
@@ -138,6 +141,8 @@ function fakePoses(now) {
     const p = [P(0, sy - .5*T), P(-.08, sy - .55*T), P(.08, sy - .55*T), P(-.15, sy - .5*T), P(.15, sy - .5*T), P(-.35, sy + n), P(.35, sy + n),
       P(-.45, sy + .45*T), P(.45, sy + .45*T), P(-.45, sy + .9*T), P(.45, sy + .9*T), P(-.22, hy), P(.22, hy), P(-.24, .76), P(.24, .76), P(-.24, .93), P(.24, .93)];
     if (f.hand) { p[10] = { x: cx + f.hand.x * T / A, y: sy + f.hand.y * T, s: 1 }; p[8] = P(.5, sy); }
+    if (f.tay != null) { const g = f.tay * 0.96; for (const s of [-1, 1]) { const k = s < 0 ? 0 : 1; p[7 + k] = P(s * (.35 + .45 * Math.cos(g)), sy - .45 * Math.sin(g) * T); p[9 + k] = P(s * (.35 + .9 * Math.cos(g)), sy - .9 * Math.sin(g) * T); } } // game 09: dang tay, tay: -1 hạ, 0 ngang, 1 giơ cao
+    if (f.nghieng) { const a = f.nghieng * 0.35, c = Math.cos(a), si = Math.sin(a), ox = cx * A; for (let k = 0; k < 11; k++) { const X = p[k].x * A - ox, Y = p[k].y - hy; p[k] = { x: (ox + X * c - Y * si) / A, y: hy + X * si + Y * c, s: 1 }; } } // nghiêng người quanh hông, dương = sang phải màn hình
     const v = (now - (f.swingAt ?? -1e9)) / 280; // vung tay phải từ ngoài vào trong
     if (v > 0 && v < 1) { p[10] = P(1.2 - 1.5 * v, sy + (.5 - .9 * v) * T); p[8] = P(.6 - .3 * v, sy + .2 * T); }
     out.push(p);

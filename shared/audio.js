@@ -11,7 +11,9 @@ const CAU = {
   'Đứng thẳng': 'dang-dung-thang', 'Dang hai tay ra': 'dang-ngang', 'Giơ hai tay lên': 'dang-y', 'Giơ một tay lên': 'dang-mot', 'Làm ngôi sao': 'dang-sao', 'Ngồi xuống': 'dang-xom', 'Chống hông': 'dang-hong', 'Một tay lên, một tay ngang': 'dang-l',
   'Đứng một chân': 'dang-chan', 'Gồng tay lên': 'dang-luc', 'Đá chân sang bên': 'dang-da', 'Ngồi xuống, giơ tay lên': 'dang-xom-tay', 'Tạo dáng giống bức tường nhé': 'tao-dang', 'Nghỉ một chút, lắc tay nào': 'nghi-chut', 'Tường vàng, nhân đôi điểm': 'tuong-vang',
   'Bạn Xanh thắng rồi': 'xanh-thang', 'Bạn Cam thắng rồi': 'cam-thang', 'Hòa rồi, hai bạn giỏi quá': 'hoa-roi', 'Lùi lại để thấy cả chân nhé': 'lui-thay-chan', 'Gần đúng rồi': 'gan-dung',
-  'Con chọn chủ đề nhé': 'chon-chu-de', 'Con chọn cách chơi nhé': 'chon-cach-choi', 'Nghe và chọn từ đúng nhé': 'nghe-chon-tu', 'Nghe và xếp chữ nhé': 'nghe-xep-chu', 'Thử lại nhé': 'thu-lai', 'Nhảy nào': 'nhay-nao', 'Con được học nhóm từ mới rồi': 'mo-nhom-moi'
+  'Con chọn chủ đề nhé': 'chon-chu-de', 'Con chọn cách chơi nhé': 'chon-cach-choi', 'Nghe và chọn từ đúng nhé': 'nghe-chon-tu', 'Nghe và xếp chữ nhé': 'nghe-xep-chu', 'Thử lại nhé': 'thu-lai', 'Nhảy nào': 'nhay-nao', 'Con được học nhóm từ mới rồi': 'mo-nhom-moi',
+  'Dang tay ra như đôi cánh nào': 'dang-canh', 'Cất cánh': 'cat-canh', 'Nghiêng người để lượn nhé': 'nghieng-luon', 'Giơ tay lên để bay cao': 'gio-tay-bay-cao', 'Hạ tay xuống để bay thấp': 'ha-tay-bay-thap',
+  'Siêu tốc': 'sieu-toc', 'Tránh mây giông nhé': 'tranh-may-giong', 'Bay qua cầu vồng nào': 'chang-cau-vong', 'Bay về phía hoàng hôn nào': 'chang-hoang-hon', 'Siêu nhân giỏi quá': 'sieu-nhan-gioi-qua'
 }, clips = {};
 // Nhạc nền từ file (xem shared/music/README.md). lap: độ dài đoạn lặp, to: âm lượng
 const BAI = { menu: { lap: 59.99973, to: 1.2 }, chay: { lap: 50.08649, to: 2 }, tuong: { lap: 53.33333, to: 1.55 } }, DEM = 0.25;

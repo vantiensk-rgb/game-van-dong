@@ -12,7 +12,7 @@
 | `kit3d.js` | Three.js: mặt đường cong, gộp hình, vẽ theo lô, tự chỉnh độ nét |
 | `khan-dai.js` | Khán đài, chỗ ngồi, bảng đèn nhà thi đấu (game 04, 06) |
 | `stage.js` | Khung 16:9 cho TV full hoặc khung 4:3 |
-| `audio.js`, `voice/`, `music/` | Tiếng động, nhạc nền (file và tự tạo), 49 câu tiếng Việt ghi sẵn; `doc()` đọc nối nhiều câu, `nap()` nạp giọng riêng của game |
+| `audio.js`, `voice/`, `music/` | Tiếng động, nhạc nền (file và tự tạo), 59 câu tiếng Việt ghi sẵn; `doc()` đọc nối nhiều câu, `nap()` nạp giọng riêng của game |
 | `perf.js` | Đo FPS, đoạn chữ "Lấy kết quả" |
 | `gui.js` | Tự gửi kết quả về Google Sheet, mất mạng thì gửi bù |
 | `store.js` | Lưu cài đặt và điểm cao |
