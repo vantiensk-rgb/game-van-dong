@@ -15,6 +15,8 @@ const CAU = {
   'Con chọn chủ đề nhé': 'chon-chu-de', 'Con chọn cách chơi nhé': 'chon-cach-choi', 'Nghe và chọn từ đúng nhé': 'nghe-chon-tu', 'Nghe và xếp chữ nhé': 'nghe-xep-chu', 'Thử lại nhé': 'thu-lai', 'Nhảy nào': 'nhay-nao', 'Con được học nhóm từ mới rồi': 'mo-nhom-moi',
   'Dang tay ra như đôi cánh nào': 'dang-canh', 'Cất cánh': 'cat-canh', 'Nghiêng người để lượn nhé': 'nghieng-luon', 'Giơ tay lên để bay cao': 'gio-tay-bay-cao', 'Hạ tay xuống để bay thấp': 'ha-tay-bay-thap',
   'Cắt nào': 'cat-nao', 'Combo': 'combo', 'Cẩn thận, quả cay': 'can-than-qua-cay',
+  'Đèn xanh, chạy nào': 'den-xanh-chay-nao', 'Đèn vàng, chuẩn bị dừng': 'den-vang-chuan-bi-dung', 'Đèn đỏ, đứng im': 'den-do-dung-im',
+  'Đứng im giỏi quá': 'dung-im-gioi-qua', 'Ôi, động đậy rồi': 'oi-dong-day-roi', 'Hai bạn về đích rồi': 'hai-ban-ve-dich-roi',
   'Siêu tốc': 'sieu-toc', 'Tránh mây giông nhé': 'tranh-may-giong', 'Bay qua cầu vồng nào': 'chang-cau-vong', 'Bay về phía hoàng hôn nào': 'chang-hoang-hon', 'Siêu nhân giỏi quá': 'sieu-nhan-gioi-qua'
 }, clips = {};
 // Nhạc nền từ file (xem shared/music/README.md). lap: độ dài đoạn lặp, to: âm lượng

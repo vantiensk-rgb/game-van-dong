@@ -13,6 +13,7 @@
 | 08 | **Học tiếng Anh** | Giơ tay chọn từ, xếp chữ cái. Nhiều chủ đề, làm trước Con vật và Màu sắc | Trung bình | 🧪 Chọn đáp án và Xếp chữ, 3 mức, 51 từ. iPad 1 người Chọn đáp án đã mượt, chờ test Xếp chữ và 2 người. Để dành: Xe cộ, Nghề nghiệp, Cơ thể, Đồ gia đình |
 | 09 | **Bay lượn siêu nhân** (PDF số 1) | Dang tay, nghiêng người lượn, giơ/hạ tay bay cao thấp. 1 người hoặc 2 người chung bầu trời | Trung bình | 🧪 3 mức, 3 chặng, lượt 81 giây. Xong trên máy (người giả), chờ test iPad |
 | 10 | **Cắt hoa quả** (PDF số 12) | Vung tay cắt trái cây, tránh ớt cay. 2 bạn cùng phe, điểm đội chung | Dễ | 🧪 3 mức riêng từng bé, lượt 75 giây, nền tranh sân đình. Xong trên máy (logic), chờ test iPad |
+| 11 | **Đèn xanh đèn đỏ** (PDF số 16) | Chạy tại chỗ nâng gối khi đèn xanh, đóng băng khi đèn đỏ. 2 bạn cùng phe, điểm đội chung | Dễ | 🧪 3 mức riêng từng bé, lượt 80 giây, đích 45 m, nền tranh sân chơi, búp bê tự vẽ. Xong trên máy (logic), chờ test iPad |
 | – | **Menu chọn game** (`index.html` gốc) | Giơ tay chọn. 5 game mỗi hàng, thấy 2 hàng; quá 10 game thì vuốt hoặc chọn nút "Xem thêm" | Dễ | 🧪 Bố cục mới, chờ test iPad |
 
 Lưu ý: webcam thường không có chiều sâu như Kinect. Tennis và bóng bàn sẽ ước lượng theo tốc độ vung tay. Boxing, chạy và đập bóng thì làm tốt.
@@ -64,6 +65,7 @@ Người dùng gọi game theo **số PDF**. Khi bắt đầu làm game nào, gh
 |---|---|
 | 1 | 09 (`games/09-bay-luon-sieu-nhan/`) |
 | 12 | 10 (`games/10-cat-hoa-qua/`) |
+| 16 | 11 (`games/11-den-xanh-den-do/`) |
 
 | # | Nhóm | Game | Động tác chính | Trùng/gần game đã có | Ghi chú |
 |---|---|---|---|---|---|
@@ -82,7 +84,7 @@ Người dùng gọi game theo **số PDF**. Khi bắt đầu làm game nào, gh
 | 13 | Tay | Đập Bong Bóng Đại Dương | Chạm tay vào bong bóng | **Trùng 01** | Dễ làm |
 | 14 | Tay | Thủ Môn Bắt Bóng | Vung tay, nhảy cản bóng | – | Bóng bay tới gần cần chiều sâu: tính theo thời gian, không theo độ xa tay |
 | 15 | Tay | Dàn Nhạc Không Khí | Gõ tay vào trống ảo | – | Cần âm thanh trễ thấp (bài học 49) |
-| 16 | Toàn thân | Đèn Xanh – Đèn Đỏ | Chạy tại chỗ rồi đứng im | – | Dễ làm. Búp bê phải tự vẽ |
+| 16 | Toàn thân | Đèn Xanh – Đèn Đỏ | Chạy tại chỗ rồi đứng im | – | 🧪 Đã làm (game 11), búp bê tự vẽ váy xanh ngọc chấm bi, chờ test iPad |
 | 17 | Học tập | Phân Loại Rác | Hất rác vào 1 trong 3 thùng | – | Cần hình + giọng đọc cho bé 4 tuổi |
 | 18 | Học tập | Bắn Bóng Toán Học | Đập bóng mang đáp án cộng/trừ | Hợp kiểu 08 | Bé 4 tuổi: phạm vi 10, có giọng đọc |
 | 19 | Học tập | Đua Xe Nghiêng Người | Nghiêng vai lái, giơ 2 tay tăng tốc | – | 2 người cần tính thêm |
