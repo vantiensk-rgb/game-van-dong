@@ -10,8 +10,8 @@
 .dx.shade{background:#2a225799}
 .dx .rest{background:#fff;border-radius:3cqh;padding:1.4cqh 3cqh .9cqh;font-size:3.8cqh}
 
-/* khung camera tròn góc trên trái, viền phát sáng theo màu đèn (game đặt --den trên stage) */
-.ch11>#cam{left:2cqw;right:auto;top:3cqh;bottom:auto;height:25cqh;aspect-ratio:1;border-radius:50%;border:.8cqh solid var(--den,#2ee66b);box-shadow:0 0 3.2cqh var(--den,#2ee66b),0 1cqh 2cqh #0004}
+/* khung camera chữ nhật 4:3 bo góc như các game khác, góc trên trái, viền phát sáng theo màu đèn (game đặt --den trên stage) */
+.ch11>#cam{left:2cqw;right:auto;top:3cqh;bottom:auto;height:25cqh;aspect-ratio:4/3;border-radius:2.4cqh;border:.8cqh solid var(--den,#2ee66b);box-shadow:0 0 3.2cqh var(--den,#2ee66b),0 1cqh 2cqh #0004}
 .ch11>#cam.big{left:50%;right:auto;top:auto;bottom:17cqh;height:58cqh;aspect-ratio:4/3;border-radius:2.4cqh;transform:translateX(-50%);border-color:#fff;box-shadow:0 1cqh 2cqh #0004}
 .ch11>#cam.hide{opacity:0}
 
@@ -41,7 +41,7 @@
 .dx .tiendo{position:absolute;left:50%;top:17.5cqh;transform:translateX(-50%);width:44cqw;height:3.4cqh;border-radius:2cqh;background:#2a2257aa;border:.45cqh solid #fff;overflow:hidden;z-index:6}
 .dx .tiendo i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2ec4ff,#2ee66b,#ffd23f);border-radius:2cqh;transition:width .25s}
 .dx .tiendo b{position:absolute;right:.6cqw;top:50%;transform:translateY(-50%);font-size:2.6cqh;color:#fff;text-shadow:0 .3cqh .6cqh #0008}
-.dx .trangthai{position:absolute;left:2cqw;top:29.5cqh;width:25cqh;text-align:center;background:#0a7a34e6;color:#fff;border-radius:2.6cqh;padding:1.1cqh 0 .7cqh;font-size:3.6cqh;line-height:1.15;z-index:6;box-shadow:0 .8cqh 0 #0003}
+.dx .trangthai{position:absolute;left:2cqw;top:29.5cqh;width:33.3cqh;text-align:center;background:#0a7a34e6;color:#fff;border-radius:2.6cqh;padding:1.1cqh 0 .7cqh;font-size:3.6cqh;line-height:1.15;z-index:6;box-shadow:0 .8cqh 0 #0003}
 .dx .trangthai small{display:block;font-size:3cqh;opacity:.92}
 .dx .trangthai.do{background:#c81e1ee6}.dx .trangthai.vang{background:#d98a00e6}
 .dx .bang{position:absolute;left:2cqw;bottom:3cqh;background:#14102bd9;color:#fff;border-radius:2.8cqh;padding:1.8cqh 2.2cqw 1.4cqh;font-size:3.7cqh;line-height:1.35;z-index:6;min-width:30cqh}

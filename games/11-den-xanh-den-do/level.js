@@ -13,8 +13,8 @@ export const MUC = {
   // nguong: độ xê dịch (theo thân) vượt quá là tính động đậy · buoc: mét tiến mỗi bước chạy
   // nangGoi: gối nâng cao hơn mốc này (theo thân, âm = dưới hông) thì tính một bước
   // dong: Dễ tính cả cử động mạnh (nhún/vung tay) thành bước, theo năng lượng chuyển động thân/giây
-  de:   { ten: 'Dễ',         xanh: [4.5, 6.0], vang: 1.0, do: [2.2, 3.0], ham: 0.80, nguong: 0.16, buoc: 0.62, nangGoi: -0.38, dong: 1.1 },
-  tb:   { ten: 'Trung bình', xanh: [3.5, 5.0], vang: 0,   do: [2.5, 3.5], ham: 0.50, nguong: 0.11, buoc: 0.60, nangGoi: -0.42, dong: 0 },
+  de:   { ten: 'Dễ',         xanh: [4.5, 6.0], vang: 1.0, do: [2.2, 3.0], ham: 0.80, nguong: 0.20, buoc: 0.62, nangGoi: -0.38, dong: 1.1 },
+  tb:   { ten: 'Trung bình', xanh: [3.5, 5.0], vang: 0,   do: [2.5, 3.5], ham: 0.70, nguong: 0.14, buoc: 0.60, nangGoi: -0.42, dong: 0 },
   kho:  { ten: 'Khó',        xanh: [2.6, 4.0], vang: 0,   do: [2.8, 4.0], ham: 0.35, nguong: 0.08, buoc: 0.58, nangGoi: -0.45, dong: 0 }
 };
 export const THU_TU = ['de', 'tb', 'kho'];
@@ -105,7 +105,7 @@ export function doDongDay(moc, mau) {
 
 // Điểm đội: mỗi mét tiến +10, mỗi lần đứng im giỏi +150 và sao tượng đá, chuỗi đứng im giỏi
 // liên tiếp từ 3 lần thêm +50 mỗi lần. Động đậy ở Trung bình/Khó: lùi 1,2 m, mất chuỗi, không trừ điểm.
-export const LUI = 1.2;
+export const LUI = 0.6;
 export function diemDungIm(chuoi) { return 150 + (chuoi >= 3 ? 50 : 0); }
 export function saoCuoi(diem, veDich, n) {
   const moc = n === 1 ? [650, 950, 1250] : [1100, 1600, 2100];
