@@ -1,4 +1,5 @@
 // Âm thanh tự tạo bằng Web Audio, không cần file. Chỉ bật sau lần chạm đầu tiên.
+import { GIONG_NHUNG } from './voice-nhung.js';
 const TO = 0.63; // âm lượng tổng: để dư khoảng trống, qua HDMI lên TV không bị vỡ tiếng
 let ac, master, musicGain, timer, step = 0, nextT = 0, tempo = 0.16, talk = [];
 // Câu đọc ghi sẵn trong shared/voice/ (xem README ở đó). Không dùng speechSynthesis: làm hình khựng ~0,3 giây trên iPad.
@@ -13,6 +14,7 @@ const CAU = {
   'Bạn Xanh thắng rồi': 'xanh-thang', 'Bạn Cam thắng rồi': 'cam-thang', 'Hòa rồi, hai bạn giỏi quá': 'hoa-roi', 'Lùi lại để thấy cả chân nhé': 'lui-thay-chan', 'Gần đúng rồi': 'gan-dung',
   'Con chọn chủ đề nhé': 'chon-chu-de', 'Con chọn cách chơi nhé': 'chon-cach-choi', 'Nghe và chọn từ đúng nhé': 'nghe-chon-tu', 'Nghe và xếp chữ nhé': 'nghe-xep-chu', 'Thử lại nhé': 'thu-lai', 'Nhảy nào': 'nhay-nao', 'Con được học nhóm từ mới rồi': 'mo-nhom-moi',
   'Dang tay ra như đôi cánh nào': 'dang-canh', 'Cất cánh': 'cat-canh', 'Nghiêng người để lượn nhé': 'nghieng-luon', 'Giơ tay lên để bay cao': 'gio-tay-bay-cao', 'Hạ tay xuống để bay thấp': 'ha-tay-bay-thap',
+  'Cắt nào': 'cat-nao', 'Combo': 'combo', 'Cẩn thận, quả cay': 'can-than-qua-cay',
   'Siêu tốc': 'sieu-toc', 'Tránh mây giông nhé': 'tranh-may-giong', 'Bay qua cầu vồng nào': 'chang-cau-vong', 'Bay về phía hoàng hôn nào': 'chang-hoang-hon', 'Siêu nhân giỏi quá': 'sieu-nhan-gioi-qua'
 }, clips = {};
 // Nhạc nền từ file (xem shared/music/README.md). lap: độ dài đoạn lặp, to: âm lượng
@@ -82,7 +84,7 @@ function loadClips() {
   for (const k in BAI) fetch(new URL(`./music/${k}.aac`, import.meta.url)).then(r => r.ok ? r.arrayBuffer() : Promise.reject(new Error(r.status)))
     .then(a => new Promise((res, rej) => ac.decodeAudioData(a, res, rej))).then(b => { BAI[k].buf = b; playFile(); })
     .catch(e => { console.warn('Không tải được nhạc', k, e); BAI[k].hong = true; if (want?.bai === k) audio.music(k !== 'menu'); }); // game: lùi về giai điệu tự tạo
-  for (const k of Object.values(CAU)) fetch(new URL(`./voice/${k}.wav`, import.meta.url)).then(r => r.ok ? r.arrayBuffer() : Promise.reject(new Error(r.status)))
+  for (const k of Object.values(CAU)) fetch(GIONG_NHUNG[k] || new URL(`./voice/${k}.wav`, import.meta.url)).then(r => r.ok ? r.arrayBuffer() : Promise.reject(new Error(r.status)))
     .then(a => new Promise((res, rej) => ac.decodeAudioData(a, res, rej))).then(b => clips[k] = b).catch(e => console.warn('Không tải được giọng', k, e));
 }
 document.addEventListener('visibilitychange', () => { if (!ac) return; document.hidden ? ac.suspend() : ac.resume(); });

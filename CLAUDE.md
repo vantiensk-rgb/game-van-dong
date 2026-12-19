@@ -64,7 +64,8 @@ Game/
 │  ├─ 04-bong-ban/         ← bóng bàn 3D, 2 bạn cùng phe
 │  ├─ 06-xuyen-tuong/      ← tạo dáng chui qua tường, 2 bạn thi đấu
 │  ├─ 08-hoc-tieng-anh/    ← học từ vựng: chọn đáp án, xếp chữ; thêm chủ đề xem README ở đó
-│  └─ 09-bay-luon-sieu-nhan/ ← bay xuyên vòng (PDF số 1): nghiêng người lượn, giơ/hạ tay bay cao thấp
+│  ├─ 09-bay-luon-sieu-nhan/ ← bay xuyên vòng (PDF số 1): nghiêng người lượn, giơ/hạ tay bay cao thấp
+│  └─ 10-cat-hoa-qua/       ← cắt trái cây (PDF số 12): vung tay cắt quả, tránh ớt cay, 2 bạn cùng phe
 └─ .claude/skills/
    ├─ new-motion-game/     ← quy trình tạo game mới
    ├─ deploy-pages/        ← quy trình đưa lên GitHub Pages

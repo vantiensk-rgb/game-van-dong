@@ -1,0 +1,59 @@
+/* Mọi luật đều nằm trong .ch để không đụng game khác. Nền tranh sân đình vẽ bằng Three.js (nen.webp). */
+.ch.scr,.ch .scr{position:absolute;inset:0;gap:3cqh;text-align:center;z-index:5}
+.ch h1{font-size:min(11cqh,6.2cqw)}
+.ch .two{display:flex;gap:4cqw}
+.ch .pick{width:30cqw;height:46cqh;border-radius:6cqh;background:var(--card);box-shadow:0 1.6cqh 0 #4a37a855,0 2.6cqh 4cqh #0003;font-size:7cqh;transition:transform .2s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqh}
+.ch .pick.hover{transform:scale(1.06)}.ch .pick svg{height:24cqh}
+.ch .back{position:absolute;left:2cqw;top:3cqh;font-size:3.8cqh;z-index:7}
+.ch .tieu{position:absolute;left:50%;top:2.6cqh;transform:translateX(-50%);font-size:min(8cqh,4.4cqw);white-space:nowrap;text-shadow:0 .5cqh 0 #7a3b00,0 1cqh 2.4cqh #2a225799}
+.ch .tieu2{font-size:min(9cqh,5cqw);text-shadow:0 .5cqh 0 #7a3b00,0 1cqh 2.4cqh #2a225799}
+.ch.shade{background:#2a225799}
+.ch .rest{background:#fff;border-radius:3cqh;padding:1.4cqh 3cqh .9cqh;font-size:3.8cqh}
+
+/* xếp chỗ + cắt thử */
+.ch.ready .slots{position:absolute;bottom:17cqh;left:50%;transform:translateX(-50%);width:77.3cqh;height:58cqh;display:flex;z-index:6;pointer-events:none}
+.ch.ready .slots div{flex:1;display:flex;align-items:flex-end;justify-content:center;padding-bottom:2cqh}
+.ch.ready .slots div+div{border-left:.7cqh dashed #fff}
+.ch.ready .slots b{font-size:4.2cqh;color:#fff;background:var(--c);padding:1cqh 2.4cqh .5cqh;border-radius:3cqh;white-space:nowrap}
+.ch.ready .slots.nocam{bottom:30cqh;height:auto}
+.ch .tap{position:absolute;left:50%;top:15cqh;transform:translateX(-50%);background:#2a2257d0;color:#fff;font-size:4.6cqh;padding:1.4cqh 3.4cqh 1cqh;border-radius:4cqh;z-index:6;white-space:nowrap}
+.ch .the{position:absolute;bottom:4cqh;width:min(24cqw,44cqh);padding:1.6cqh 1cqw;border-radius:3cqh;background:#fffffff0;border:.8cqh solid var(--c);text-align:center;z-index:6}
+.ch .the.l{left:2.5cqw}.ch .the.r{right:2.5cqw}.ch .the.mot{left:50%;transform:translateX(-50%)}
+.ch .the h3{margin:0 0 1cqh;font:800 4.4cqh/1 "Baloo 2",sans-serif;color:var(--c)}
+.ch .muc{display:flex;gap:.5cqw;justify-content:center}
+.ch .muc button{font:800 3cqh/1 "Baloo 2",sans-serif;padding:1.3cqh .9cqw .8cqh;border-radius:2cqh;background:#ebe7ff;color:var(--ink);white-space:nowrap}
+.ch .muc button.on{background:var(--c);color:#fff}
+.ch .demso{font:800 30cqh/1 "Baloo 2",sans-serif;color:#ffd23f;text-shadow:0 1.2cqh 0 #c76b00,0 2cqh 4cqh #0006}
+
+/* lúc chơi: HUD kiểu TV, điểm đội ở giữa trên */
+.ch.hud{position:absolute;inset:0;z-index:5;pointer-events:none}
+.ch .diem{position:absolute;top:2.2cqh;left:50%;transform:translateX(-50%);text-align:center;line-height:1}
+.ch .diem small{display:block;font-size:3.2cqh;letter-spacing:.35cqh;color:#fff;text-shadow:0 .4cqh 0 #7a3b00,0 .7cqh 1.6cqh #0007}
+.ch .diem b{display:block;font-size:min(10.5cqh,6cqw);color:#ffd23f;text-shadow:0 .7cqh 0 #a85400,0 1.2cqh 2.4cqh #0007}
+.ch .diem span{display:block;font-size:4.6cqh;color:#fff;text-shadow:0 .5cqh 0 #c2185b,0 .9cqh 1.8cqh #0007;min-height:5cqh}
+.ch .chip{position:absolute;top:3cqh;font-size:3.8cqh;color:#fff;background:var(--c);padding:1.2cqh 2.4cqh .8cqh;border-radius:3cqh;box-shadow:0 .8cqh 0 #0003;white-space:nowrap}
+.ch .chip.l{left:2cqw}.ch .chip.r{right:2cqw}
+.ch .gio{position:absolute;bottom:3cqh;right:2.5cqw;width:13cqh;height:13cqh;border-radius:50%;background:conic-gradient(var(--sun) var(--k,100%),#fff8 0);display:flex;align-items:center;justify-content:center}
+.ch .gio b{width:10.2cqh;height:10.2cqh;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:5.6cqh;line-height:1;color:var(--ink)}
+.ch .dot{position:absolute;bottom:17.5cqh;right:2.6cqw;width:13cqh;display:flex;justify-content:center;gap:.8cqh}
+.ch .dot i{width:3.2cqh;height:3.2cqh;border-radius:50%;background:#fff8;border:.4cqh solid #fff}.ch .dot i.on{background:var(--sun)}
+.ch .bay{position:absolute;transform:translate(-50%,-50%);font-size:8.5cqh;line-height:1;color:#ffe14d;text-shadow:0 .6cqh 0 #c76b00,0 1cqh 2cqh #0005;white-space:nowrap;text-align:center;animation:chbay .95s both;z-index:6}
+.ch .bay small{display:block;font-size:4.4cqh;color:#fff;text-shadow:0 .4cqh 0 #c2185b}
+.ch .bay.cay{color:#fff;text-shadow:0 .6cqh 0 #c62828,0 1cqh 2cqh #0005}
+@keyframes chbay{0%{opacity:0;transform:translate(-50%,-30%) scale(.4)}20%{opacity:1;transform:translate(-50%,-60%) scale(1.12)}75%{opacity:1;transform:translate(-50%,-110%) scale(1)}100%{opacity:0;transform:translate(-50%,-140%) scale(1)}}
+.ch .banner{position:absolute;left:0;right:0;top:26cqh;text-align:center;font-size:12cqh;line-height:1;color:#fff;text-shadow:0 .7cqh 0 #a85400,0 1.4cqh 3cqh #2a2257aa;opacity:0;z-index:6}
+.ch .banner small{display:block;font-size:6.5cqh;color:#ffe14d;margin-top:1cqh}
+.ch .banner.show{animation:chban 2.6s both}
+@keyframes chban{0%{opacity:0;transform:scale(.4)}12%{opacity:1;transform:scale(1.1)}22%,85%{opacity:1;transform:scale(1)}100%{opacity:0}}
+.ch .miss{position:absolute;bottom:14cqh;left:50%;transform:translateX(-50%);max-width:60cqw;background:#ff4d6d;color:#fff;font-size:3.8cqh;padding:1.4cqh 2.6cqh 1cqh;border-radius:2.4cqh;white-space:nowrap;z-index:6}
+.ch .pause{position:absolute;left:1.5cqw;bottom:6cqh;pointer-events:auto;font-size:4cqh;width:8cqh;height:8cqh;border-radius:50%;background:#fffc;z-index:7}
+
+/* kết quả */
+.ch.end .kq{position:absolute;top:17cqh;left:50%;transform:translateX(-50%);width:min(38cqw,62cqh);padding:2.2cqh 1.6cqw;border-radius:3.6cqh;background:#fffffff2;border:.9cqh solid var(--sun);text-align:center;box-shadow:0 1.2cqh 0 #0002}
+.ch .kq .sao3{display:flex;justify-content:center;gap:1cqh}.ch .kq .sao3 svg{height:8.5cqh}
+.ch .kq .so{font:800 12cqh/1.05 "Baloo 2",sans-serif;color:var(--ink)}
+.ch .kq .nhan{font:800 3.6cqh/1 "Baloo 2",sans-serif;color:#a85400}
+.ch .kq ul{list-style:none;margin:1.2cqh 0 0;padding:0;display:flex;flex-direction:column;gap:.8cqh;font:800 3.8cqh/1 "Baloo 2",sans-serif;color:var(--ink)}
+.ch .kq .vm{display:inline-block;margin-top:1.4cqh;background:var(--sun);font:800 3.2cqh/1 "Baloo 2",sans-serif;padding:1cqh 2cqh .6cqh;border-radius:2cqh}
+.ch.end .rest{position:absolute;left:50%;bottom:19cqh;transform:translateX(-50%);white-space:nowrap}
+.ch.end .nut2{position:absolute;left:50%;bottom:4cqh;transform:translateX(-50%);display:flex;gap:3cqw}

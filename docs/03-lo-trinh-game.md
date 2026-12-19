@@ -12,6 +12,7 @@
 | 07 | Chạy tại chỗ / nhảy dây ảo | Nâng gối, bật nhảy | Dễ | Ý tưởng |
 | 08 | **Học tiếng Anh** | Giơ tay chọn từ, xếp chữ cái. Nhiều chủ đề, làm trước Con vật và Màu sắc | Trung bình | 🧪 Chọn đáp án và Xếp chữ, 3 mức, 51 từ. iPad 1 người Chọn đáp án đã mượt, chờ test Xếp chữ và 2 người. Để dành: Xe cộ, Nghề nghiệp, Cơ thể, Đồ gia đình |
 | 09 | **Bay lượn siêu nhân** (PDF số 1) | Dang tay, nghiêng người lượn, giơ/hạ tay bay cao thấp. 1 người hoặc 2 người chung bầu trời | Trung bình | 🧪 3 mức, 3 chặng, lượt 81 giây. Xong trên máy (người giả), chờ test iPad |
+| 10 | **Cắt hoa quả** (PDF số 12) | Vung tay cắt trái cây, tránh ớt cay. 2 bạn cùng phe, điểm đội chung | Dễ | 🧪 3 mức riêng từng bé, lượt 75 giây, nền tranh sân đình. Xong trên máy (logic), chờ test iPad |
 | – | **Menu chọn game** (`index.html` gốc) | Giơ tay chọn. 5 game mỗi hàng, thấy 2 hàng; quá 10 game thì vuốt hoặc chọn nút "Xem thêm" | Dễ | 🧪 Bố cục mới, chờ test iPad |
 
 Lưu ý: webcam thường không có chiều sâu như Kinect. Tennis và bóng bàn sẽ ước lượng theo tốc độ vung tay. Boxing, chạy và đập bóng thì làm tốt.
@@ -62,6 +63,7 @@ Người dùng gọi game theo **số PDF**. Khi bắt đầu làm game nào, gh
 | Số PDF | Số dự án (thư mục `games/`) |
 |---|---|
 | 1 | 09 (`games/09-bay-luon-sieu-nhan/`) |
+| 12 | 10 (`games/10-cat-hoa-qua/`) |
 
 | # | Nhóm | Game | Động tác chính | Trùng/gần game đã có | Ghi chú |
 |---|---|---|---|---|---|
@@ -76,7 +78,7 @@ Người dùng gọi game theo **số PDF**. Khi bắt đầu làm game nào, gh
 | 9 | Toàn thân | Chạy Trốn Khủng Long | Chạy tại chỗ, nhảy | Gần 03, 07 | |
 | 10 | Toàn thân | Né Bóng Tuyết | Bước ngang giữa 3 làn | – | Dễ làm |
 | 11 | Toàn thân | Đi Trên Dây Thăng Bằng | Nghiêng người ngược chiều gió | – | |
-| 12 | Tay | Chém Hoa Quả | Vung tay chém, tránh bom | – | Dễ làm |
+| 12 | Tay | Chém Hoa Quả | Vung tay chém, tránh bom | – | 🧪 Đã làm thành game 10 **Cắt hoa quả** (đổi tên nhẹ nhàng, bom → ớt cay, không mất mạng), chờ test iPad |
 | 13 | Tay | Đập Bong Bóng Đại Dương | Chạm tay vào bong bóng | **Trùng 01** | Dễ làm |
 | 14 | Tay | Thủ Môn Bắt Bóng | Vung tay, nhảy cản bóng | – | Bóng bay tới gần cần chiều sâu: tính theo thời gian, không theo độ xa tay |
 | 15 | Tay | Dàn Nhạc Không Khí | Gõ tay vào trống ảo | – | Cần âm thanh trễ thấp (bài học 49) |
