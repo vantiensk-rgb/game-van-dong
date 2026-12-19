@@ -284,7 +284,7 @@ export async function mount(app) {
       // vệt sáng theo tay: thêm điểm mỗi khung cho mượt (AI chỉ 20 lần/giây)
       for (let i = 0; i < 2; i++) for (let h = 0; h < 2; h++) {
         const tr = i < n ? tay[i][h] : null;
-        if (dangChoi && tr?.thay) { const [x, y] = W(tr.x, tr.y); const d = vet[i][h].diem[0]; if (!d || Math.hypot(x - d.x, y - d.y) > .07) vet[i][h].them(x, y, .55); }
+        if (dangChoi && tr?.thay) { const [x, y] = W(tr.x, tr.y); const d = vet[i][h].diem[0]; if (!d || Math.hypot(x - d.x, y - d.y) > .05) vet[i][h].them(x, y, .55); }
         vet[i][h].ve(dt);
       }
       // hạt nước ép

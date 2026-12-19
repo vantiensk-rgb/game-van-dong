@@ -151,34 +151,34 @@ export function taoNua(loai, ben) {
 }
 
 // Vệt sáng theo tay: dải cong mờ dần ở đuôi, lõi trắng. Cộng màu (additive) nên đuôi tự tan vào nền.
-const VET_MAX = 20;
+const VET_MAX = 34, VET_SONG = .38; // vệt dài, to, mờ chậm như ảnh mẫu TV
 export class VetSang {
   constructor(scene, mau) {
     this.diem = []; this.mau = new THREE.Color(mau);
-    this.lop = [1, .42].map((he, li) => {
+    this.lop = [1.9, 1, .45].map((he, li) => { // quầng sáng ngoài, thân vệt, lõi trắng
       const geo = new THREE.BufferGeometry();
       geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(VET_MAX * 2 * 3), 3));
       geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(VET_MAX * 2 * 3), 3));
       const idx = []; for (let i = 0; i < VET_MAX - 1; i++) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
       geo.setIndex(idx); geo.setDrawRange(0, 0);
-      const m = new THREE.Mesh(geo, flat(new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: li ? .95 : .55, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })));
+      const m = new THREE.Mesh(geo, flat(new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: [.16, .6, .95][li], blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })));
       m.frustumCulled = false; m.renderOrder = 5 + li; scene.add(m);
-      return { m, geo, he, trang: li === 1 };
+      return { m, geo, he, trang: li === 2 };
     });
   }
   them(x, y, z) { this.diem.unshift({ x, y, z, tuoi: 0 }); if (this.diem.length > VET_MAX) this.diem.pop(); }
   xoa() { this.diem.length = 0; this.ve(0); }
   ve(dt) {
     for (const d of this.diem) d.tuoi += dt;
-    while (this.diem.length && this.diem.at(-1).tuoi > .22) this.diem.pop();
+    while (this.diem.length && this.diem.at(-1).tuoi > VET_SONG) this.diem.pop();
     const n = this.diem.length;
     for (const L of this.lop) {
       const P = L.geo.attributes.position.array, C = L.geo.attributes.color.array;
       for (let i = 0; i < n; i++) {
         const d = this.diem[i], e = this.diem[Math.min(n - 1, i + 1)], f = this.diem[Math.max(0, i - 1)];
         let dx = f.x - e.x, dy = f.y - e.y; const L2 = Math.hypot(dx, dy) || 1; dx /= L2; dy /= L2;
-        const rong = .16 * L.he * (1 - i / Math.max(1, n)) * Math.max(0, 1 - d.tuoi / .22);
-        const sang = Math.pow(1 - i / Math.max(1, n), 1.4);
+        const rong = .34 * L.he * Math.pow(1 - i / Math.max(1, n), .55) * Math.max(0, 1 - d.tuoi / VET_SONG);
+        const sang = Math.pow(1 - i / Math.max(1, n), 1.1);
         for (const s of [-1, 1]) {
           const k = (i * 2 + (s + 1) / 2) * 3;
           P[k] = d.x - dy * rong * s; P[k + 1] = d.y + dx * rong * s; P[k + 2] = d.z;
