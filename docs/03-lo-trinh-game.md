@@ -14,6 +14,7 @@
 | 09 | **Bay lượn siêu nhân** (PDF số 1) | Dang tay, nghiêng người lượn, giơ/hạ tay bay cao thấp. 1 người hoặc 2 người chung bầu trời | Trung bình | 🧪 3 mức, 3 chặng, lượt 81 giây. Xong trên máy (người giả), chờ test iPad |
 | 10 | **Cắt hoa quả** (PDF số 12) | Vung tay cắt trái cây, tránh ớt cay. 2 bạn cùng phe, điểm đội chung | Dễ | 🧪 3 mức riêng từng bé, lượt 75 giây, nền tranh sân đình. Xong trên máy (logic), chờ test iPad |
 | 11 | **Đèn xanh đèn đỏ** (PDF số 16) | Chạy tại chỗ nâng gối khi đèn xanh, đóng băng khi đèn đỏ. 2 bạn cùng phe, điểm đội chung | Dễ | 🧪 3 mức riêng từng bé, lượt 80 giây, đích 45 m, nền tranh sân chơi, búp bê tự vẽ. Xong trên máy (logic), chờ test iPad |
+| 12 | **Né bóng tuyết** (PDF số 10) | Bước ngang giữa 3 làn né bóng tuyết, hứng sao và rương quà bí mật. 2 bạn cùng phe, điểm đội chung | Dễ | 🧪 3 mức riêng từng bé, lượt 75 giây, nền tranh làng Giáng sinh, nhân vật quay lưng. Xong trên máy (logic + giả lập), chờ test iPad |
 | – | **Menu chọn game** (`index.html` gốc) | Giơ tay chọn. 5 game mỗi hàng, thấy 2 hàng; quá 10 game thì vuốt hoặc chọn nút "Xem thêm" | Dễ | 🧪 Bố cục mới, chờ test iPad |
 
 Lưu ý: webcam thường không có chiều sâu như Kinect. Tennis và bóng bàn sẽ ước lượng theo tốc độ vung tay. Boxing, chạy và đập bóng thì làm tốt.
@@ -66,6 +67,7 @@ Người dùng gọi game theo **số PDF**. Khi bắt đầu làm game nào, gh
 | 1 | 09 (`games/09-bay-luon-sieu-nhan/`) |
 | 12 | 10 (`games/10-cat-hoa-qua/`) |
 | 16 | 11 (`games/11-den-xanh-den-do/`) |
+| 10 | 12 (`games/12-ne-bong-tuyet/`) |
 
 | # | Nhóm | Game | Động tác chính | Trùng/gần game đã có | Ghi chú |
 |---|---|---|---|---|---|
@@ -78,7 +80,7 @@ Người dùng gọi game theo **số PDF**. Khi bắt đầu làm game nào, gh
 | 7 | Toàn thân | Pháo Hoa Giậm Chân | Bước sang ô rồi giậm/nhảy | – | |
 | 8 | Toàn thân | Băng Qua Lưới Laser | Khom, nghiêng, ngồi xổm né tia | Gần 06 | Khó hơn: va chạm theo từng đoạn xương |
 | 9 | Toàn thân | Chạy Trốn Khủng Long | Chạy tại chỗ, nhảy | Gần 03, 07 | |
-| 10 | Toàn thân | Né Bóng Tuyết | Bước ngang giữa 3 làn | – | Dễ làm |
+| 10 | Toàn thân | Né Bóng Tuyết | Bước ngang giữa 3 làn | – | 🧪 Đã làm (game 12), rương quà bí mật mở quà bất ngờ, chờ test iPad |
 | 11 | Toàn thân | Đi Trên Dây Thăng Bằng | Nghiêng người ngược chiều gió | – | |
 | 12 | Tay | Chém Hoa Quả | Vung tay chém, tránh bom | – | 🧪 Đã làm thành game 10 **Cắt hoa quả** (đổi tên nhẹ nhàng, bom → ớt cay, không mất mạng), chờ test iPad |
 | 13 | Tay | Đập Bong Bóng Đại Dương | Chạm tay vào bong bóng | **Trùng 01** | Dễ làm |

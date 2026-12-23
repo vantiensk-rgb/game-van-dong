@@ -17,6 +17,10 @@ const CAU = {
   'Cắt nào': 'cat-nao', 'Combo': 'combo', 'Cẩn thận, quả cay': 'can-than-qua-cay',
   'Đèn xanh, chạy nào': 'den-xanh-chay-nao', 'Đèn vàng, chuẩn bị dừng': 'den-vang-chuan-bi-dung', 'Đèn đỏ, đứng im': 'den-do-dung-im',
   'Đứng im giỏi quá': 'dung-im-gioi-qua', 'Ôi, động đậy rồi': 'oi-dong-day-roi', 'Hai bạn về đích rồi': 'hai-ban-ve-dich-roi',
+  'Né bóng tuyết nào': 'ne-bong-tuyet-nao', 'Bước sang bên nào': 'buoc-sang-ben-nao', 'Mở được quà rồi': 'mo-duoc-qua-roi',
+  'Ôi, tuyết tung tóe': 'oi-tuyet-tung-toe', 'Nghỉ uống nước nhé': 'nghi-uong-nuoc-nhe',
+  'Ô tô đồ chơi': 'qua-o-to', 'Rubik': 'qua-rubik', 'Bánh cupcake': 'qua-cupcake', 'Kẹo mút': 'qua-keo-mut',
+  'Gấu bông': 'qua-gau-bong', 'Tên lửa đồ chơi': 'qua-ten-lua',
   'Siêu tốc': 'sieu-toc', 'Tránh mây giông nhé': 'tranh-may-giong', 'Bay qua cầu vồng nào': 'chang-cau-vong', 'Bay về phía hoàng hôn nào': 'chang-hoang-hon', 'Siêu nhân giỏi quá': 'sieu-nhan-gioi-qua'
 }, clips = {};
 // Nhạc nền từ file (xem shared/music/README.md). lap: độ dài đoạn lặp, to: âm lượng
