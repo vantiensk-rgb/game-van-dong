@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { getRenderer, Batch, Quality } from '../../shared/kit3d.js';
 import { Players, COLORS } from '../../shared/players.js';
-import { MUC, TONG, QUA, NhanLan, SinhVat, BocQua, DiemBe, sideTuDo, dot, saoCuoi } from './level.js';
+import { MUC, TONG, QUA, NhanLan, SinhVat, BocQua, DiemBe, sideTuDo, dot, saoCuoi, P_CHAM, P_RA, pVe } from './level.js';
 import { taoBe, taoRuong, taoQua, texBongTuyet, hinhBong, hinhSao, hinhGiay, hinhHat, hinhBongMo, phong, basic } from './models.js';
 import { NEN } from './nen-nhung.js';
 
@@ -16,11 +16,26 @@ const tamLan = (i, n) => n === 1 ? 0 : i ? 4.05 : -4.05;
 const buocLan = n => n === 1 ? 2.5 : 2.05;
 const xGan = (i, n, lan) => tamLan(i, n) + lan * buocLan(n);
 const xXa = (i, n, lan) => tamLan(i, n) * .42 + lan * .78;
-const yDat = p => lerp(-.78, -4.02, Math.pow(clamp(p, 0, 1.15), 1.25));
-const viTriVat = (i, n, lan, p) => ({
-  x: lerp(xXa(i, n, lan), xGan(i, n, lan), Math.pow(clamp(p, 0, 1.15), 1.12)),
-  y: yDat(p), s: lerp(.34, 1.22, Math.pow(clamp(p, 0, 1.15), 1.15))
-});
+// Lớp vẽ theo chiều sâu (máy quay ở z = 10, bé ở z = 0): vật lăn từ làng tới nên nằm
+// PHÍA TRƯỚC bé, tức xa máy quay hơn bé. Để vật ở z âm thì thân bé luôn che vật khi
+// chồng hình, vật không bao giờ đè qua thân; nhân tọa độ/cỡ với K = (10 - z)/10 để
+// vị trí và độ to trên màn hình giữ nguyên như ở mặt phẳng z = 0 (vẫn to rõ trên TV).
+// Làn tuyết và vệt tối nằm sau vật nữa, kẻo lớp trong suốt của làn nhuộm hồng lên bóng.
+const Z_VAT = -1.1, K_VAT = (10 - Z_VAT) / 10;
+const Z_LAN = -1.9, K_LAN = (10 - Z_LAN) / 10;
+const Z_MO = -1.75, K_MO = (10 - Z_MO) / 10;
+// p ở đây là tiến trình vẽ (pVe trong level.js): tới P_CHAM thì dừng chờ chấm, chấm
+// xong vật né/trượt mới đi tiếp. Qua chân bé (p > 1) vật lăn thẳng xuống theo đúng
+// cột làn của nó (không trôi chéo sang làn bên), chìm nhanh ra khỏi khung dưới và
+// chỉ to thêm chút ít, nên không phình ra che bé ở làn kề.
+const yDat = p => p <= 1 ? lerp(-.78, -4.02, Math.pow(clamp(p, 0, 1), 1.25)) : -4.02 - (p - 1) * 5.4;
+const viTriVat = (i, n, lan, p) => {
+  const q = clamp(p, 0, P_RA);
+  return {
+    x: lerp(xXa(i, n, lan), xGan(i, n, lan), Math.pow(Math.min(q, 1), 1.12)),
+    y: yDat(q), s: q <= 1 ? lerp(.34, 1.22, Math.pow(q, 1.15)) : 1.22 + (q - 1) * .5
+  };
+};
 
 export async function mount(app) {
   const { view, over, audio, pose, hand, store, perf } = app, khung = app.gl.parentNode; khung.classList.add('ch12');
@@ -43,7 +58,7 @@ export async function mount(app) {
   for (let i = 0; i < 2; i++) for (let lan = -1; lan <= 1; lan++) {
     const m = new THREE.Mesh(new THREE.BufferGeometry(),
       basic({ color: COLORS[i], transparent: true, opacity: .16, depthWrite: false, side: THREE.DoubleSide }));
-    m.position.z = -.12; m.userData = { i, lan }; scene.add(m); lanMesh.push(m);
+    m.position.z = Z_LAN; m.scale.set(K_LAN, K_LAN, 1); m.userData = { i, lan }; scene.add(m); lanMesh.push(m);
   }
   function dungLan() {
     for (const m of lanMesh) {
@@ -67,6 +82,7 @@ export async function mount(app) {
   const bongBatch = new Batch(scene, hinhBong(), phong({ map: texBongTuyet() }), 14);
   const saoBatch = new Batch(scene, hinhSao(), basic({ color: 0xffd23f }), 10);
   const moBatch = new Batch(scene, hinhBongMo(), basic({ color: 0x2a4a7a, transparent: true, opacity: .28, depthWrite: false }), 20);
+  moBatch.mesh.position.z = Z_MO; moBatch.mesh.scale.set(K_MO, K_MO, 1); // vệt tối trên mặt tuyết, sau vật và sau bé
   const giayBatch = new Batch(scene, hinhGiay(), basic({ side: THREE.DoubleSide }), 170);
   const hatBatch = new Batch(scene, hinhHat(), basic({ color: 0xffffff, transparent: true, opacity: .92, depthWrite: false }), 240);
   const hat = [], tuyetNo = [], saoBay = [];
@@ -75,15 +91,15 @@ export async function mount(app) {
   const tuyetRoi = Array.from({ length: 80 }, () => ({ x: rnd(-8.2, 8.2), y: rnd(-4.6, 4.6), v: rnd(.35, .8), s: rnd(.35, .8), ph: rnd(0, 6) }));
   function phaoGiay(x, y, so = 60) {
     for (let i = 0; i < so && hat.length < 168; i++)
-      hat.push({ x: x + rnd(-.3, .3), y, z: rnd(-.2, .6), vx: rnd(-2.6, 2.6), vy: rnd(2.2, 5.2), l: rnd(1.1, 2.0), a: rnd(0, 6), w: rnd(-7, 7), c: MAU_GIAY[Math.random() * 6 | 0] });
+      hat.push({ x: x + rnd(-.3, .3), y, z: rnd(-.55, -.15), vx: rnd(-2.6, 2.6), vy: rnd(2.2, 5.2), l: rnd(1.1, 2.0), a: rnd(0, 6), w: rnd(-7, 7), c: MAU_GIAY[Math.random() * 6 | 0] });
   }
   function saoNo(x, y, so = 8) {
     for (let i = 0; i < so && saoBay.length < 26; i++)
-      saoBay.push({ x, y, z: .5, vx: rnd(-1.3, 1.3), vy: rnd(.9, 2.3), l: rnd(.7, 1.15), a: rnd(0, 6) });
+      saoBay.push({ x, y, z: -.35, vx: rnd(-1.3, 1.3), vy: rnd(.9, 2.3), l: rnd(.7, 1.15), a: rnd(0, 6) });
   }
   function noTuyet(x, y, s = 1) { // tuyết tung tóe to khi chạm bóng
     for (let i = 0; i < 26 && tuyetNo.length < 150; i++)
-      tuyetNo.push({ x, y, z: .45, vx: rnd(-2.4, 2.4) * s, vy: rnd(.6, 3.4) * s, l: rnd(.55, 1.05), s: rnd(.7, 1.7) * s });
+      tuyetNo.push({ x, y, z: -.35, vx: rnd(-2.4, 2.4) * s, vy: rnd(.6, 3.4) * s, l: rnd(.55, 1.05), s: rnd(.7, 1.7) * s });
   }
 
   // ---- trạng thái ----
@@ -139,31 +155,39 @@ export async function mount(app) {
   });
 
   // ---- vật tới chỗ bé: chấm né / chạm / hứng ----
+  // Vật đã dừng ở điểm chạm (P_CHAM, ngay phía trước chân bé) suốt lúc chờ ham; chấm
+  // xong ghi v.ket để phần vẽ biết: 'cham' bóng vỡ tại chỗ, 'hung' sao biến mất/rương
+  // mở tại chỗ, 'ne'/'truot' vật mới lăn tiếp qua bên cạnh ra khỏi khung dưới.
   function chamVat(v) {
     const R = runs[v.i], dungLan = R.nhan.lan === v.lan;
-    const x = xGan(v.i, n, v.lan);
+    const x = xGan(v.i, n, v.lan), vt = viTriVat(v.i, n, v.lan, P_CHAM);
     if (v.loai === 'bong') {
       if (dungLan) {
+        v.ket = 'cham';
         R.diemBe.chamBong(); R.lac = 1;
-        noTuyet(x, -3.1, 1.15); audio.sfx('vo');
+        noTuyet(vt.x, vt.y + .5 * vt.s, 1.15); audio.sfx('vo');
         popup(x, -1.7, 'Tuyết tung tóe!<small>mất combo</small>', 'tuyet');
         noi('Ôi, tuyết tung tóe');
       } else {
+        v.ket = 'ne';
         const d = R.diemBe.neDuoc(); diem += d;
-        saoNo(x, -3.3, 4); audio.sfx('qua');
+        saoNo(vt.x, vt.y + .45, 4); audio.sfx('qua');
         popup(x, -2.2, `+${d}${R.diemBe.combo % 5 === 0 ? `<small>Combo ×${R.diemBe.combo}!</small>` : ''}`);
         if (R.diemBe.combo === 5) noi('Combo');
       }
     } else if (!dungLan) {
-      return; // sao/rương trôi qua, không phạt
+      v.ket = 'truot';
+      return; // sao/rương lăn qua bên cạnh, không phạt
     } else if (v.loai === 'sao') {
-      diem += R.diemBe.hungSao(); saoNo(x, -2.6, 10); audio.sfx('xu');
+      v.ket = 'hung';
+      diem += R.diemBe.hungSao(); saoNo(vt.x, vt.y + .85 * vt.s, 10); audio.sfx('xu');
       popup(x, -1.9, '+50<small>Ngôi sao!</small>');
-    } else { // rương quà bí mật bật mở
+    } else { // rương quà bí mật bật mở ngay tại điểm chạm, quà bật lên phía trên rương
+      v.ket = 'hung';
       diem += R.diemBe.moRuong();
       const qua = boc.mo();
-      v.moLuc = t; quaHien = { id: qua.id, t0: T, x, y: -2.15 };
-      saoNo(x, -2.4, 12); phaoGiay(x, -2.2, 30); audio.sfx('vang');
+      v.moLuc = t; quaHien = { id: qua.id, t0: T, x: vt.x, y: vt.y + 1.2, dir: n === 1 ? 1 : v.i ? -1 : 1 };
+      saoNo(vt.x, vt.y + 1.15, 12); phaoGiay(vt.x, vt.y + 1.25, 30); audio.sfx('vang');
       popup(x, -1.35, `+100<small>${qua.ten}</small>`);
       noiLuc = T; audio.doc(['Mở được quà rồi', qua.cau]);
     }
@@ -174,7 +198,7 @@ export async function mount(app) {
     for (const R of runs) {
       const cuaBe = vat.filter(v => v.i === R.i && !v.xet);
       for (const s of R.sinh.buoc(t, cuaBe)) {
-        const v = { ...s, i: R.i, sinhLuc: t, di: s.toi - t, xet: false, moLuc: 0, mesh: null };
+        const v = { ...s, i: R.i, sinhLuc: t, di: s.toi - t, xet: false, ket: null, pv: 0, moLuc: 0, mesh: null };
         if (s.loai === 'ruong') {
           v.mesh = ruongPool.find(g => !g.visible) || null;
           if (v.mesh) { v.mesh.visible = true; v.mesh.userData.nap.rotation.x = 0; v.mesh.userData.hoi.visible = true; }
@@ -186,7 +210,14 @@ export async function mount(app) {
       const v = vat[k], p = (t - v.sinhLuc) / v.di;
       v.p = p;
       if (!v.xet && t >= v.toi + muc(v.i).ham) { v.xet = true; chamVat(v); }
-      if (p > 1.28 || (v.xet && t - v.toi > 1.15)) {
+      // tiến trình vẽ: chưa chấm thì dừng ở điểm chạm; né/trượt mới lăn tiếp ra khung dưới,
+      // chạm/hứng thì đứng yên tại điểm chạm (bóng/sao đã ẩn, rương mở nắp tại chỗ)
+      v.pv = v.xet && (v.ket === 'ne' || v.ket === 'truot')
+        ? pVe(p, t - (v.toi + muc(v.i).ham), v.di) : pVe(p);
+      const xong = v.xet && ((v.ket === 'ne' || v.ket === 'truot')
+        ? v.pv >= P_RA
+        : t - v.toi > (v.loai === 'ruong' ? 1.15 : .45));
+      if (xong) {
         if (v.mesh) v.mesh.visible = false;
         vat.splice(k, 1);
       }
@@ -373,18 +404,21 @@ export async function mount(app) {
     bongBatch.begin(); saoBatch.begin(); moBatch.begin();
     vs.forEach((v, i) => { if (v && be[i].visible) moBatch.put(v.x, v.y + .04, .05, 0, 1.25, .55, 1); });
     for (const v of vat) {
-      const p = v.p ?? 0, vt = viTriVat(v.i, n, v.lan, p);
+      const pv = v.pv ?? 0, vt = viTriVat(v.i, n, v.lan, pv);
       if (v.loai === 'bong') {
-        if (v.xet && runs[v.i].nhan.lan === v.lan && t - v.toi < .3) { /* bóng vỡ thành tuyết, không vẽ nữa */ }
-        else bongBatch.put(vt.x, vt.y + .5 * vt.s, .1, 0, vt.s, vt.s, vt.s, null, -p * 9, 0);
-        moBatch.put(vt.x, vt.y + .04, .02, 0, vt.s * 1.05, vt.s * .42, 1);
+        if (v.ket !== 'cham') { // chạm là vỡ thành tuyết tại điểm chạm, không hiện lại nữa
+          bongBatch.put(vt.x * K_VAT, (vt.y + .5 * vt.s) * K_VAT, Z_VAT, 0, vt.s * K_VAT, vt.s * K_VAT, vt.s * K_VAT, null, -pv * 9, 0);
+          moBatch.put(vt.x, vt.y + .04, .02, 0, vt.s * 1.05, vt.s * .42, 1);
+        }
       } else if (v.loai === 'sao') {
-        if (!v.xet) saoBatch.put(vt.x, vt.y + .85 * vt.s + Math.sin(T * 4 + v.toi) * .07, .15, Math.sin(T * 3 + v.toi) * .5, vt.s, vt.s, vt.s, VANG);
-        moBatch.put(vt.x, vt.y + .04, .02, 0, vt.s * .7, vt.s * .3, 1);
+        if (v.ket !== 'hung') { // hứng được là biến mất tại điểm chạm; trượt thì lăn qua bên cạnh
+          saoBatch.put(vt.x * K_VAT, (vt.y + .85 * vt.s + Math.sin(T * 4 + v.toi) * .07) * K_VAT, Z_VAT, Math.sin(T * 3 + v.toi) * .5, vt.s * K_VAT, vt.s * K_VAT, vt.s * K_VAT, VANG);
+          moBatch.put(vt.x, vt.y + .04, .02, 0, vt.s * .7, vt.s * .3, 1);
+        }
       } else if (v.mesh) {
         const mo = v.moLuc ? clamp((t - v.moLuc) / .35, 0, 1) : 0;
-        v.mesh.position.set(vt.x, vt.y, .12);
-        v.mesh.scale.setScalar(vt.s * (v.moLuc ? 1 + Math.sin(mo * Math.PI) * .18 : 1 + Math.sin(T * 5 + v.toi) * .03));
+        v.mesh.position.set(vt.x * K_VAT, vt.y * K_VAT, Z_VAT);
+        v.mesh.scale.setScalar(vt.s * K_VAT * (v.moLuc ? 1 + Math.sin(mo * Math.PI) * .18 : 1 + Math.sin(T * 5 + v.toi) * .03));
         v.mesh.rotation.y = Math.sin(T * 2.2 + v.toi) * .12;
         v.mesh.userData.nap.rotation.x = -1.9 * mo;
         v.mesh.userData.hoi.visible = !v.moLuc;
@@ -400,8 +434,11 @@ export async function mount(app) {
       else {
         g.visible = true;
         const pop = k < .22 ? .3 + (k / .22) * .95 : 1.25 - (k - .22) * .25;
-        g.position.set(quaHien.x, quaHien.y + Math.sin(k * Math.PI) * .55, .55);
-        g.scale.setScalar(pop);
+        // quà bật từ rương ở phía trước bé (lớp sau bé như rương), tung lên và lệch
+        // sang phía giữa sân, cạnh đầu bé: thấy rõ món quà mà không che thân bé
+        const lech = quaHien.dir * 1.18 * Math.sin(Math.min(k * 1.7, 1) * Math.PI / 2);
+        g.position.set((quaHien.x + lech) * K_VAT, (quaHien.y + Math.sin(k * Math.PI) * 1.0) * K_VAT, Z_VAT);
+        g.scale.setScalar(pop * K_VAT);
         g.rotation.y = Math.sin(T * 3.2) * .45;
       }
     }
@@ -478,7 +515,7 @@ export async function mount(app) {
       return {
         state, t, T, n, ages, diem, tap,
         runs: runs.map(R => ({ i: R.i, lan: R.nhan.lan, x: R.nhan.x, combo: R.diemBe.combo, ne: R.diemBe.ne, cham: R.diemBe.cham, sao: R.diemBe.sao, ruong: R.diemBe.ruong })),
-        vat: vat.map(v => ({ i: v.i, loai: v.loai, lan: v.lan, p: v.p ?? 0, toi: v.toi })),
+        vat: vat.map(v => ({ i: v.i, loai: v.loai, lan: v.lan, p: v.p ?? 0, pv: v.pv ?? 0, ket: v.ket, toi: v.toi })),
         quaDaMo: [...boc.daMo],
         calls: r.info.render.calls, tris: r.info.render.triangles,
         skip(s) { if (state === 'play') t = s ?? TONG - .3; else if (state === 'ready') { tap = 99; readyLuc = T - 99; } }

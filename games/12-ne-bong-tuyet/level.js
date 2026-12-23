@@ -20,6 +20,19 @@ export function dot(t) {
 }
 export const thoiGianDi = (M, t) => M.di / dot(t).toc;
 
+// ---- Tiến trình VẼ vật tới chân bé (chỉ hình ảnh, không đổi thời điểm chấm) ----
+// p là tiến trình logic: p = 1 lúc vật tới chỗ bé, chấm lúc p ứng với toi + ham.
+// Hình vẽ chỉ đi tới P_CHAM (ngay phía trước chân bé) rồi DỪNG ở đó suốt lúc chờ ham,
+// cho bé kịp bước mà bóng/sao/rương không lăn đè qua thân. Chấm xong, vật né/trượt mới
+// lăn tiếp ra khỏi khung dưới: tăng tốc dần (gần máy quay thì trôi nhanh hơn) tới P_RA.
+// Vật chạm/hứng được thì game giữ nguyên ở P_CHAM để vỡ/mở tại điểm chạm, không gọi nhánh sau.
+export const P_CHAM = 0.97, P_RA = 1.5;
+export function pVe(p, sauCham = null, di = 1) {
+  if (sauCham == null || sauCham <= 0) return Math.min(Math.max(p, 0), 1) * P_CHAM;
+  const tau = 0.1, quang = sauCham - tau * (1 - Math.exp(-sauCham / tau)); // rời điểm chạm êm, không giật
+  return Math.min(P_RA, P_CHAM + 1.9 * quang / Math.max(di, 0.1));
+}
+
 // ---- Đổi làn theo vị trí hông ----
 // side: độ lệch ngang của bé so với chỗ đứng giữa, tính theo chiều dài thân (dương = sang phải màn hình).
 // Vào làn bên khi |side| > VAO, về giữa khi |side| < RA (khoảng trễ chống rung làn), nhảy thẳng
